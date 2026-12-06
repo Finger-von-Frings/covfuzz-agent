@@ -1,0 +1,86 @@
+
+Dictionary: 7 entries
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 17
+INFO: Loaded 1 modules   (44385 inline 8-bit counters): 44385 [0x563c2dbd17e0, 0x563c2dbdc541), 
+INFO: Loaded 1 PC tables (44385 PCs): 44385 [0x563c2dbdc548,0x563c2dc89b58), 
+INFO:       73 files found in /home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/05_full_deepseek/iter_03/eval_corpus
+INFO: seed corpus: files: 73 min: 10b max: 507b total: 4427b rss: 84Mb
+#79	INITED cov: 3584 ft: 7570 corp: 43/2312b exec/s: 0 rss: 84Mb
+#81	NEW    cov: 3585 ft: 7571 corp: 44/2329b lim: 507 exec/s: 0 rss: 84Mb L: 17/507 MS: 2 CrossOver-CrossOver-
+	NEW_FUNC[1/12]: 0x563c2d8a7c30 in xmlTextReaderPreservePattern agent_build_cache/build/./libxml2/xmlreader.c:3853
+	NEW_FUNC[2/12]: 0x563c2d8a93d0 in xmlTextReaderSchemaValidateCtxt agent_build_cache/build/./libxml2/xmlreader.c:4312
+#84	NEW    cov: 3697 ft: 8064 corp: 45/2349b lim: 507 exec/s: 0 rss: 84Mb L: 20/507 MS: 3 ChangeByte-EraseBytes-EraseBytes-
+	NEW_FUNC[1/2]: 0x563c2d760ef0 in xmlGrowCapacity agent_build_cache/build/./libxml2/include/private/memory.h:32
+	NEW_FUNC[2/2]: 0x563c2d7c4460 in xmlCtxtErrIO agent_build_cache/build/./libxml2/parserInternals.c:221
+#85	NEW    cov: 3714 ft: 8104 corp: 46/2451b lim: 507 exec/s: 0 rss: 84Mb L: 102/507 MS: 1 InsertRepeatedBytes-
+#87	NEW    cov: 3714 ft: 8142 corp: 47/2507b lim: 507 exec/s: 0 rss: 84Mb L: 56/507 MS: 1 ChangeByte-
+#90	NEW    cov: 3714 ft: 8144 corp: 48/2654b lim: 507 exec/s: 0 rss: 84Mb L: 147/507 MS: 3 ChangeByte-CrossOver-InsertRepeatedBytes-
+#92	NEW    cov: 3716 ft: 8151 corp: 49/2710b lim: 507 exec/s: 0 rss: 84Mb L: 56/507 MS: 1 ChangeBit-
+	NEW_FUNC[1/1]: 0x563c2d7a3000 in xmlCleanSpecialAttr agent_build_cache/build/./libxml2/parser.c:1231
+#98	NEW    cov: 3727 ft: 8165 corp: 50/2754b lim: 507 exec/s: 0 rss: 84Mb L: 44/507 MS: 1 EraseBytes-
+#101	NEW    cov: 3727 ft: 8166 corp: 51/2816b lim: 507 exec/s: 0 rss: 84Mb L: 62/507 MS: 2 ManualDict-ChangeASCIIInt- DE: "xmlns:"-
+#102	NEW    cov: 3728 ft: 8169 corp: 52/2953b lim: 507 exec/s: 0 rss: 84Mb L: 137/507 MS: 1 InsertRepeatedBytes-
+#105	NEW    cov: 3730 ft: 8171 corp: 53/3045b lim: 507 exec/s: 0 rss: 84Mb L: 92/507 MS: 2 ChangeBit-CrossOver-
+#114	NEW    cov: 3730 ft: 8174 corp: 54/3111b lim: 507 exec/s: 0 rss: 84Mb L: 66/507 MS: 3 InsertByte-InsertByte-CrossOver-
+... (519 lines omitted) ...
+    #23 0x77e37902a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #24 0x563c2d648b34 in _start (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/05_full_deepseek/iter_03/bin/libxml2-fuzz+0x185b34) (BuildId: d3882c60e0b5a0061147d4b910177e0d6d32a666)
+
+Indirect leak of 4 byte(s) in 1 object(s) allocated from:
+    #0 0x563c2d718f63 in malloc (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/05_full_deepseek/iter_03/bin/libxml2-fuzz+0x255f63) (BuildId: d3882c60e0b5a0061147d4b910177e0d6d32a666)
+    #1 0x563c2d856027 in xmlStrndup agent_build_cache/build/./libxml2/xmlstring.c:54:11
+    #2 0x563c2d856027 in xmlStrdup agent_build_cache/build/./libxml2/xmlstring.c:77:12
+    #3 0x563c2d7e974f in xmlNewDoc agent_build_cache/build/./libxml2/tree.c:895:20
+    #4 0x563c2d7d7be0 in xmlSAX2StartDocument agent_build_cache/build/./libxml2/SAX2.c:812:22
+    #5 0x563c2d7a0fd8 in xmlParseDocument agent_build_cache/build/./libxml2/parser.c:10457:9
+    #6 0x563c2d7b300b in xmlCtxtParseDocument agent_build_cache/build/./libxml2/parser.c:13382:5
+    #7 0x563c2d923b70 in xmlSchemaAddSchemaDoc agent_build_cache/build/./libxml2/xmlschemas.c:10303:12
+    #8 0x563c2d921c88 in xmlSchemaParse agent_build_cache/build/./libxml2/xmlschemas.c:20905:11
+    #9 0x563c2d75a3ff in exercise_schemas agent_build_cache/build/./fuzz/driver.c:168:35
+    #10 0x563c2d75a3ff in run_reader agent_build_cache/build/./fuzz/driver.c:263:23
+    #11 0x563c2d75a3ff in LLVMFuzzerTestOneInput agent_build_cache/build/./fuzz/driver.c:588:9
+    #12 0x563c2d664e34 in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/05_full_deepseek/iter_03/bin/libxml2-fuzz+0x1a1e34) (BuildId: d3882c60e0b5a0061147d4b910177e0d6d32a666)
+    #13 0x563c2d664529 in fuzzer::Fuzzer::RunOne(unsigned char const*, unsigned long, bool, fuzzer::InputInfo*, bool, bool*) (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/05_full_deepseek/iter_03/bin/libxml2-fuzz+0x1a1529) (BuildId: d3882c60e0b5a0061147d4b910177e0d6d32a666)
+    #14 0x563c2d665d15 in fuzzer::Fuzzer::MutateAndTestOne() (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/05_full_deepseek/iter_03/bin/libxml2-fuzz+0x1a2d15) (BuildId: d3882c60e0b5a0061147d4b910177e0d6d32a666)
+    #15 0x563c2d666875 in fuzzer::Fuzzer::Loop(std::vector<fuzzer::SizedFile, std::allocator<fuzzer::SizedFile>>&) (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/05_full_deepseek/iter_03/bin/libxml2-fuzz+0x1a3875) (BuildId: d3882c60e0b5a0061147d4b910177e0d6d32a666)
+    #16 0x563c2d653b4f in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/05_full_deepseek/iter_03/bin/libxml2-fuzz+0x190b4f) (BuildId: d3882c60e0b5a0061147d4b910177e0d6d32a666)
+    #17 0x563c2d67e1d6 in main (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/05_full_deepseek/iter_03/bin/libxml2-fuzz+0x1bb1d6) (BuildId: d3882c60e0b5a0061147d4b910177e0d6d32a666)
+    #18 0x77e37902a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #19 0x77e37902a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #20 0x563c2d648b34 in _start (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/05_full_deepseek/iter_03/bin/libxml2-fuzz+0x185b34) (BuildId: d3882c60e0b5a0061147d4b910177e0d6d32a666)
+
+Indirect leak of 3 byte(s) in 1 object(s) allocated from:
+    #0 0x563c2d718f63 in malloc (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/05_full_deepseek/iter_03/bin/libxml2-fuzz+0x255f63) (BuildId: d3882c60e0b5a0061147d4b910177e0d6d32a666)
+    #1 0x563c2d856027 in xmlStrndup agent_build_cache/build/./libxml2/xmlstring.c:54:11
+    #2 0x563c2d856027 in xmlStrdup agent_build_cache/build/./libxml2/xmlstring.c:77:12
+    #3 0x563c2d7e6964 in xmlNewNs agent_build_cache/build/./libxml2/tree.c:538:16
+    #4 0x563c2d7dbc49 in xmlSAX2StartElementNs agent_build_cache/build/./libxml2/SAX2.c:2250:7
+    #5 0x563c2d7bf149 in xmlParseStartTag2 agent_build_cache/build/./libxml2/parser.c:9379:6
+    #6 0x563c2d79a684 in xmlParseElementStart agent_build_cache/build/./libxml2/parser.c:9771:16
+    #7 0x563c2d799f73 in xmlParseElement agent_build_cache/build/./libxml2/parser.c:9708:9
+    #8 0x563c2d7a1c67 in xmlParseDocument agent_build_cache/build/./libxml2/parser.c:10507:2
+    #9 0x563c2d7b300b in xmlCtxtParseDocument agent_build_cache/build/./libxml2/parser.c:13382:5
+    #10 0x563c2d923b70 in xmlSchemaAddSchemaDoc agent_build_cache/build/./libxml2/xmlschemas.c:10303:12
+    #11 0x563c2d921c88 in xmlSchemaParse agent_build_cache/build/./libxml2/xmlschemas.c:20905:11
+    #12 0x563c2d75a3ff in exercise_schemas agent_build_cache/build/./fuzz/driver.c:168:35
+    #13 0x563c2d75a3ff in run_reader agent_build_cache/build/./fuzz/driver.c:263:23
+    #14 0x563c2d75a3ff in LLVMFuzzerTestOneInput agent_build_cache/build/./fuzz/driver.c:588:9
+    #15 0x563c2d664e34 in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/05_full_deepseek/iter_03/bin/libxml2-fuzz+0x1a1e34) (BuildId: d3882c60e0b5a0061147d4b910177e0d6d32a666)
+    #16 0x563c2d664529 in fuzzer::Fuzzer::RunOne(unsigned char const*, unsigned long, bool, fuzzer::InputInfo*, bool, bool*) (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/05_full_deepseek/iter_03/bin/libxml2-fuzz+0x1a1529) (BuildId: d3882c60e0b5a0061147d4b910177e0d6d32a666)
+    #17 0x563c2d665d15 in fuzzer::Fuzzer::MutateAndTestOne() (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/05_full_deepseek/iter_03/bin/libxml2-fuzz+0x1a2d15) (BuildId: d3882c60e0b5a0061147d4b910177e0d6d32a666)
+    #18 0x563c2d666875 in fuzzer::Fuzzer::Loop(std::vector<fuzzer::SizedFile, std::allocator<fuzzer::SizedFile>>&) (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/05_full_deepseek/iter_03/bin/libxml2-fuzz+0x1a3875) (BuildId: d3882c60e0b5a0061147d4b910177e0d6d32a666)
+    #19 0x563c2d653b4f in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/05_full_deepseek/iter_03/bin/libxml2-fuzz+0x190b4f) (BuildId: d3882c60e0b5a0061147d4b910177e0d6d32a666)
+    #20 0x563c2d67e1d6 in main (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/05_full_deepseek/iter_03/bin/libxml2-fuzz+0x1bb1d6) (BuildId: d3882c60e0b5a0061147d4b910177e0d6d32a666)
+    #21 0x77e37902a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #22 0x77e37902a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #23 0x563c2d648b34 in _start (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/05_full_deepseek/iter_03/bin/libxml2-fuzz+0x185b34) (BuildId: d3882c60e0b5a0061147d4b910177e0d6d32a666)
+
+SUMMARY: AddressSanitizer: 3892 byte(s) leaked in 26 allocation(s).
+INFO: to ignore leaks on libFuzzer side use -detect_leaks=0.
+
+MS: 1 InsertRepeatedBytes-; base unit: 9421506892caa49599145e3762c88eb34387b123
+0xf7,0x7f,0xff,0xff,0xf,0xff,0x61,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0x3e,0x31,0x3c,0x2f,0x61,0x3e,0x3c,0x62,0x3e,0x32,0x2f,0x72,0x3e,
+\367\177\377\377\017\377a\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377>1</a><b>2/r>
+artifact_prefix='/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/05_full_deepseek/iter_03/crashes/'; Test unit written to /home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/05_full_deepseek/iter_03/crashes/leak-f37deae3863326a8a08c1c2a35bf89957e6657c7
+Base64: 93///w//Yf///////////////////////////////////////////////////////////z4xPC9hPjxiPjIvcj4=

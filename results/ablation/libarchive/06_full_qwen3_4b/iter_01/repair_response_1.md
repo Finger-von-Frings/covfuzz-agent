@@ -1,0 +1,157 @@
+```c
+#include <archive.h>
+#include <archive_entry.h>
+#include <stddef.h>
+#include <stdint.h>
+#include <stdlib.h>
+#include <string.h>
+
+int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+    // Reject empty or oversized inputs
+    if (size < 4 || size > 4096) {
+        return 0;
+    }
+
+    struct archive *reader = archive_read_new();
+    if (!reader) {
+        return 0;
+    }
+
+    int result = ARCHIVE_OK;
+
+    // Try direct parsing (no control prefix) first
+    if (archive_read_support_format_tar(reader) == ARCHIVE_OK) {
+        if (archive_read_open_memory(reader, data, size) != ARCHIVE_OK) {
+            goto cleanup;
+        }
+
+        struct archive_entry *entry = NULL;
+        for (unsigned i = 0; i < 16; ++i) {
+            int err = archive_read_next_header(reader, &entry);
+            if (err != ARCHIVE_OK) {
+                break;
+            }
+
+            if (archive_entry_filetype(entry) == AE_IFREG) {
+                char buf[512];
+                if (archive_read_data(reader, buf, sizeof(buf)) < 0) {
+                    break;
+                }
+            } else if (archive_entry_filetype(entry) == AE_IFLNK) {
+                // Skip link data
+                if (archive_read_data(reader, buf, sizeof(buf)) < 0) {
+                    break;
+                }
+            } else if (archive_entry_filetype(entry) == AE_IFDIR) {
+                continue;
+            } else if (archive_entry_filetype(entry) == AE_IFSOCK || 
+                       archive_entry_filetype(entry) == AE_IFCHR || 
+                       archive_entry_filetype(entry) == AE_IFBLK) {
+                continue;
+            }
+
+            // Test skip behavior
+            if (i % 3 == 0 && archive_read_data_skip(reader) != ARCHIVE_OK) {
+                break;
+            }
+        }
+    }
+
+    // Try control-byte prefix mode: slice first 4 bytes as control flags
+    uint8_t control_flags = 0;
+    if (size >= 4) {
+        control_flags = data[0];
+        const uint8_t *payload = data + 4;
+        size_t payload_size = size - 4;
+
+        // Reset reader
+        archive_read_reset(reader);
+
+        // Set format based on control flags
+        int format = (control_flags >> 0) & 0x03;
+        int skip = (control_flags >> 2) & 0x01;
+        int extract = (control_flags >> 3) & 0x01;
+        int sparse = (control_flags >> 4) & 0x01;
+
+        if (format == 0) {
+            // Raw mode: just read data
+            if (archive_read_open_memory(reader, payload, payload_size) != ARCHIVE_OK) {
+                goto cleanup;
+            }
+            for (unsigned i = 0; i < 8; ++i) {
+                struct archive_entry *entry = NULL;
+                if (archive_read_next_header(reader, &entry) != ARCHIVE_OK) break;
+                if (archive_entry_filetype(entry) == AE_IFREG) {
+                    char buf[1024];
+                    if (archive_read_data(reader, buf, sizeof(buf)) >= 0) {
+                        if (sparse && i % 2 == 0) {
+                            if (archive_read_data_skip(reader) != ARCHIVE_OK) break;
+                        }
+                    }
+                }
+            }
+        } else if (format == 1) {
+            // ustar mode: test header parsing
+            if (archive_read_open_memory(reader, payload, payload_size) != ARCHIVE_OK) {
+                goto cleanup;
+            }
+            for (unsigned i = 0; i < 10; ++i) {
+                struct archive_entry *entry = NULL;
+                if (archive_read_next_header(reader, &entry) != ARCHIVE_OK) break;
+
+                if (skip && i % 3 == 0) {
+                    if (archive_read_data_skip(reader) != ARCHIVE_OK) break;
+                }
+
+                if (extract && i % 5 == 0) {
+                    if (archive_read_extract(reader, entry, 0) != ARCHIVE_OK) {
+                        break;
+                    }
+                }
+            }
+        } else if (format == 2 || format == 3) {
+            // Pax/GNU mode: test extended attributes
+            if (archive_read_open_memory(reader, payload, payload_size) != ARCHIVE_OK) {
+                goto cleanup;
+            }
+
+            for (unsigned i = 0; i < 12; ++i) {
+                struct archive_entry *entry = NULL;
+                if (archive_read_next_header(reader, &entry) != ARCHIVE_OK) break;
+
+                if (sparse && i % 4 == 0) {
+                    if (archive_read_data_skip(reader) != ARCHIVE_OK) break;
+                }
+
+                // Test entry cloning and attribute handling
+                struct archive_entry *clone = NULL;
+                if (archive_entry_clone(entry, &clone) == ARCHIVE_OK) {
+                    if (archive_entry_xattr_next(clone) != ARCHIVE_OK) {
+                        // Skip if xattr fails
+                    }
+                }
+            }
+        }
+    }
+
+    // Test format options and callbacks
+    if (size >= 8 && data[0] == 0x01) {
+        archive_read_set_option(reader, "format", "tar", NULL);
+        archive_read_set_option(reader, "filter", "none", NULL);
+    }
+
+    // Test skip and seek behavior
+    if (size >= 12 && data[0] == 0x02) {
+        if (archive_read_set_skip_callback(reader, NULL) != ARCHIVE_OK) {
+            goto cleanup;
+        }
+        if (archive_read_set_seek_callback(reader, NULL) != ARCHIVE_OK) {
+            goto cleanup;
+        }
+    }
+
+cleanup:
+    archive_read_free(reader);
+    return 0;
+}
+```

@@ -1,0 +1,86 @@
+
+Dictionary: 70 entries
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 17
+INFO: Loaded 1 modules   (12830 inline 8-bit counters): 12830 [0x5c5bb65e9738, 0x5c5bb65ec956), 
+INFO: Loaded 1 PC tables (12830 PCs): 12830 [0x5c5bb65ec958,0x5c5bb661eb38), 
+INFO:       53 files found in /home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libarchive/05_full_deepseek/iter_01/eval_corpus
+INFO: seed corpus: files: 53 min: 4096b max: 10240b total: 235520b rss: 105Mb
+#54	INITED cov: 953 ft: 2122 corp: 26/104Kb exec/s: 0 rss: 105Mb
+#58	NEW    cov: 962 ft: 2138 corp: 27/108Kb lim: 4096 exec/s: 0 rss: 105Mb L: 4096/4096 MS: 4 ChangeBinInt-CMP-ChangeBit-ChangeBinInt- DE: "\000\000\000r"-
+#60	REDUCE cov: 962 ft: 2138 corp: 27/106Kb lim: 4096 exec/s: 0 rss: 105Mb L: 2251/4096 MS: 2 CopyPart-EraseBytes-
+#61	NEW    cov: 967 ft: 2150 corp: 28/110Kb lim: 4096 exec/s: 0 rss: 105Mb L: 4096/4096 MS: 1 ChangeByte-
+#64	NEW    cov: 969 ft: 2153 corp: 29/114Kb lim: 4096 exec/s: 0 rss: 105Mb L: 4096/4096 MS: 3 ChangeByte-CrossOver-ChangeByte-
+#72	REDUCE cov: 969 ft: 2153 corp: 29/113Kb lim: 4096 exec/s: 0 rss: 105Mb L: 3291/4096 MS: 3 CrossOver-ChangeBinInt-EraseBytes-
+	NEW_FUNC[1/1]: 0x5c5bb6430e70 in close_filters agent_build_cache/build/./libarchive/libarchive/archive_read.c:1080
+#76	NEW    cov: 976 ft: 2200 corp: 30/116Kb lim: 4096 exec/s: 0 rss: 105Mb L: 3475/4096 MS: 4 ChangeBinInt-ChangeBit-CopyPart-EraseBytes-
+#77	NEW    cov: 976 ft: 2206 corp: 31/120Kb lim: 4096 exec/s: 0 rss: 105Mb L: 4096/4096 MS: 1 ChangeBinInt-
+#86	REDUCE cov: 976 ft: 2206 corp: 31/120Kb lim: 4096 exec/s: 0 rss: 105Mb L: 3639/4096 MS: 4 CrossOver-CrossOver-ShuffleBytes-EraseBytes-
+#87	NEW    cov: 978 ft: 2220 corp: 32/123Kb lim: 4096 exec/s: 0 rss: 105Mb L: 3699/4096 MS: 1 CrossOver-
+#94	NEW    cov: 978 ft: 2221 corp: 33/127Kb lim: 4096 exec/s: 0 rss: 105Mb L: 4096/4096 MS: 2 CrossOver-ChangeByte-
+#108	NEW    cov: 978 ft: 2223 corp: 34/131Kb lim: 4096 exec/s: 0 rss: 105Mb L: 3513/4096 MS: 4 ShuffleBytes-PersAutoDict-ManualDict-EraseBytes- DE: "\000\000\000r"-"GNU.sparse.size"-
+#109	NEW    cov: 978 ft: 2225 corp: 35/135Kb lim: 4096 exec/s: 0 rss: 105Mb L: 4096/4096 MS: 1 PersAutoDict- DE: "\000\000\000r"-
+#114	NEW    cov: 979 ft: 2226 corp: 36/138Kb lim: 4096 exec/s: 0 rss: 105Mb L: 3662/4096 MS: 5 PersAutoDict-ChangeByte-ManualDict-EraseBytes-InsertRepeatedBytes- DE: "GNU.sparse.size"-"charset="-
+#122	NEW    cov: 979 ft: 2239 corp: 37/142Kb lim: 4096 exec/s: 0 rss: 105Mb L: 4096/4096 MS: 3 ManualDict-CopyPart-ChangeBinInt- DE: "charset="-
+#127	REDUCE cov: 979 ft: 2239 corp: 37/141Kb lim: 4096 exec/s: 0 rss: 105Mb L: 3061/4096 MS: 5 CrossOver-ChangeByte-ShuffleBytes-ChangeByte-CrossOver-
+... (645 lines omitted) ...
+"\000\000\000\000" # Uses: 25
+"\003\000" # Uses: 15
+"bigs" # Uses: 18
+"\012Y" # Uses: 8
+"\023\000\000\000\000\000\000\000" # Uses: 9
+"070727" # Uses: 21
+"\005\000\000\000" # Uses: 11
+"@\000\000\000\000\000\000\000" # Uses: 11
+"\353\377\377\377" # Uses: 16
+"A\000\000\000\000\000\000\000" # Uses: 13
+"\376\377\377\347" # Uses: 16
+"7\000" # Uses: 10
+"\007\000" # Uses: 20
+"\000\000\000*" # Uses: 9
+"././@P" # Uses: 20
+"Rar!\032\007\000" # Uses: 15
+"UTF16LE" # Uses: 14
+"\366\377\377\377" # Uses: 15
+"Rar!\032\007\001\000" # Uses: 23
+"7z\274\257'\034" # Uses: 11
+"\001\000\000\006" # Uses: 11
+"!<arch>\012" # Uses: 17
+"\000\000\000\001\000\000\000\000" # Uses: 11
+"070701" # Uses: 6
+"PK\005\006" # Uses: 9
+"\005\000\000\000\000\000\000\000" # Uses: 15
+">\000\000\000\000\000\000\000" # Uses: 13
+"\000\010" # Uses: 12
+"ANSI_X3." # Uses: 11
+"\377\377\377\354" # Uses: 13
+"\002\000\000\000\000\000\000\000" # Uses: 8
+"\377\377\377\371" # Uses: 12
+"t\000\000\000" # Uses: 14
+"\377\377\377\342" # Uses: 8
+"WARC/" # Uses: 8
+"\001\000\0007" # Uses: 5
+"070702" # Uses: 6
+"MSCF" # Uses: 5
+"\177ELF" # Uses: 9
+"ANSI_" # Uses: 1
+"\306\260\336\000" # Uses: 6
+"\001\000\000\000\000\000\000@" # Uses: 1
+"\377\377\377\000\000\000\000\000" # Uses: 7
+"\025'\000\000" # Uses: 3
+"\000\000\000\000\000\000\000\020" # Uses: 4
+"\006\000\000\000" # Uses: 2
+"\000\000\000\000\000\000\000\023" # Uses: 3
+"././" # Uses: 4
+"\231\017\000\000" # Uses: 3
+"070707" # Uses: 3
+"\030\000\000\000" # Uses: 2
+"\377\377\377\377" # Uses: 1
+"#mtree" # Uses: 0
+"ustar" # Uses: 0
+"\001\000\000\000" # Uses: 0
+"\355\377\377\377" # Uses: 0
+"\011\000\000\000\000\000\000\000" # Uses: 1
+"ANSI_X3" # Uses: 0
+###### End of recommended dictionary. ######
+Done 15000 runs in 1 second(s)

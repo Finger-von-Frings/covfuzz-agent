@@ -1,0 +1,297 @@
+
+Dictionary: 7 entries
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 17
+INFO: Loaded 1 modules   (44201 inline 8-bit counters): 44201 [0x618839e450e0, 0x618839e4fd89), 
+INFO: Loaded 1 PC tables (44201 PCs): 44201 [0x618839e4fd90,0x618839efc820), 
+INFO:        8 files found in /home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/04_naive_proto_deepseek/iter_02/smoke_corpus
+INFO: seed corpus: files: 8 min: 22b max: 78b total: 461b rss: 84Mb
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+#10	INITED cov: 1454 ft: 1505 corp: 8/461b exec/s: 0 rss: 84Mb
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+#11	NEW    cov: 1454 ft: 1506 corp: 9/504b lim: 78 exec/s: 0 rss: 84Mb L: 43/78 MS: 1 ChangeBit-
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+#12	NEW    cov: 1454 ft: 1507 corp: 10/550b lim: 78 exec/s: 0 rss: 84Mb L: 46/78 MS: 1 EraseBytes-
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+#13	NEW    cov: 1454 ft: 1510 corp: 11/595b lim: 78 exec/s: 0 rss: 84Mb L: 45/78 MS: 1 ChangeASCIIInt-
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+#14	NEW    cov: 1454 ft: 1511 corp: 12/639b lim: 78 exec/s: 0 rss: 84Mb L: 44/78 MS: 1 EraseBytes-
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+#18	NEW    cov: 1455 ft: 1512 corp: 13/640b lim: 78 exec/s: 0 rss: 84Mb L: 1/78 MS: 4 CrossOver-ChangeBinInt-EraseBytes-CrossOver-
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+#19	NEW    cov: 1455 ft: 1513 corp: 14/690b lim: 78 exec/s: 0 rss: 84Mb L: 50/78 MS: 1 ManualDict- DE: "</root>"-
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+	NEW_FUNC[1/6]: 0x618839a4aae0 in xmlIOErr agent_build_cache/build/./libxml2/xmlIO.c:407
+	NEW_FUNC[2/6]: 0x618839a4b240 in xmlInputFromFd agent_build_cache/build/./libxml2/xmlIO.c:1185
+#26	NEW    cov: 1492 ft: 1692 corp: 15/729b lim: 78 exec/s: 8 rss: 84Mb L: 39/78 MS: 2 InsertByte-InsertRepeatedBytes-
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+#27	NEW    cov: 1492 ft: 1694 corp: 16/773b lim: 78 exec/s: 9 rss: 84Mb L: 44/78 MS: 1 ChangeBinInt-
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+#32	pulse  cov: 1492 ft: 1694 corp: 16/773b lim: 78 exec/s: 10 rss: 84Mb
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+#33	NEW    cov: 1492 ft: 1695 corp: 17/816b lim: 78 exec/s: 11 rss: 84Mb L: 43/78 MS: 1 ChangeBinInt-
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+	NEW_FUNC[1/1]: 0x618839cd7910 in xmlParseLookupGt agent_build_cache/build/./libxml2/parser.c:10714
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+#43	NEW    cov: 1544 ft: 1912 corp: 18/868b lim: 78 exec/s: 14 rss: 84Mb L: 52/78 MS: 4 InsertByte-InsertRepeatedBytes-InsertByte-InsertByte-
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+#44	NEW    cov: 1544 ft: 1913 corp: 19/931b lim: 78 exec/s: 14 rss: 84Mb L: 63/78 MS: 1 InsertRepeatedBytes-
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+#64	pulse  cov: 1544 ft: 1913 corp: 19/931b lim: 78 exec/s: 3 rss: 84Mb
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+#69	NEW    cov: 1544 ft: 1914 corp: 20/1003b lim: 78 exec/s: 4 rss: 84Mb L: 72/78 MS: 5 ChangeBinInt-ManualDict-CopyPart-PersAutoDict-ShuffleBytes- DE: "]]>"-"</root>"-
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+#79	NEW    cov: 1544 ft: 1915 corp: 21/1026b lim: 78 exec/s: 4 rss: 84Mb L: 23/78 MS: 5 EraseBytes-ChangeBit-ChangeByte-PersAutoDict-EraseBytes- DE: "</root>"-
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+#82	REDUCE cov: 1544 ft: 1915 corp: 21/1013b lim: 78 exec/s: 4 rss: 84Mb L: 37/78 MS: 3 ManualDict-EraseBytes-ShuffleBytes- DE: "&amp;"-
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+#113	NEW    cov: 1546 ft: 2083 corp: 22/1052b lim: 78 exec/s: 6 rss: 84Mb L: 39/78 MS: 1 ChangeByte-
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+#122	REDUCE cov: 1546 ft: 2083 corp: 22/1041b lim: 78 exec/s: 4 rss: 84Mb L: 28/78 MS: 4 ShuffleBytes-CopyPart-InsertByte-EraseBytes-
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+	NEW_FUNC[1/1]: 0x618839cd9780 in xmlFatalErr agent_build_cache/build/./libxml2/parserInternals.c:481
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+#124	NEW    cov: 1553 ft: 2109 corp: 23/1108b lim: 78 exec/s: 4 rss: 84Mb L: 67/78 MS: 1 InsertRepeatedBytes-
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+#128	pulse  cov: 1553 ft: 2109 corp: 23/1108b lim: 78 exec/s: 4 rss: 84Mb
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+#143	NEW    cov: 1569 ft: 2140 corp: 24/1156b lim: 78 exec/s: 3 rss: 84Mb L: 48/78 MS: 3 ChangeByte-ShuffleBytes-EraseBytes-
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+	NEW_FUNC[1/28]: 0x6188399d1480 in xmlSAX2GetLineNumber agent_build_cache/build/./libxml2/SAX2.c:169
+	NEW_FUNC[2/28]: 0x6188399d9f00 in xmlSAX2AttributeNs agent_build_cache/build/./libxml2/SAX2.c:1908
+#149	NEW    cov: 1754 ft: 2381 corp: 25/1200b lim: 78 exec/s: 3 rss: 84Mb L: 44/78 MS: 1 ShuffleBytes-
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+#150	REDUCE cov: 1754 ft: 2381 corp: 25/1190b lim: 78 exec/s: 3 rss: 84Mb L: 62/78 MS: 1 EraseBytes-
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+#153	NEW    cov: 1754 ft: 2384 corp: 26/1259b lim: 78 exec/s: 3 rss: 84Mb L: 69/78 MS: 2 CrossOver-CopyPart-
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+	NEW_FUNC[1/5]: 0x618839c74f00 in xmlFatalErrMsg agent_build_cache/build/./libxml2/parser.c:259
+	NEW_FUNC[2/5]: 0x618839c9f060 in xmlParseVersionInfo agent_build_cache/build/./libxml2/parser.c:9976
+#162	NEW    cov: 1789 ft: 2455 corp: 27/1268b lim: 78 exec/s: 3 rss: 84Mb L: 9/78 MS: 4 ChangeBinInt-ShuffleBytes-ChangeBit-CrossOver-
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+#179	REDUCE cov: 1789 ft: 2455 corp: 27/1266b lim: 78 exec/s: 3 rss: 84Mb L: 46/78 MS: 1 EraseBytes-
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+	NEW_FUNC[1/40]: 0x6188399dba20 in xmlSAX2Characters agent_build_cache/build/./libxml2/SAX2.c:2606
+	NEW_FUNC[2/40]: 0x6188399dba50 in xmlSAX2Text agent_build_cache/build/./libxml2/SAX2.c:2473
+in_memory_buffer:1: element empty: Relax-NG parser error : expecting name, anyName, nsName or choice : got empty
+
+=================================================================
+==17290==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 255 byte(s) in 5 object(s) allocated from:
+    #0 0x61883998ef53 in malloc (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/04_naive_proto_deepseek/iter_02/bin/libxml2-fuzz+0x254f53) (BuildId: 3073148b47f889b42386616f04a64902d90648b3)
+    #1 0x618839c4b64f in xmlBufCreate agent_build_cache/build/./libxml2/buf.c:100:16
+    #2 0x618839a97ce8 in xmlTextReaderReadString agent_build_cache/build/./libxml2/xmlreader.c:1758:11
+    #3 0x6188399cfdb1 in LLVMFuzzerTestOneInput agent_build_cache/build/./fuzz/driver.c:93:19
+    #4 0x6188398dae24 in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/04_naive_proto_deepseek/iter_02/bin/libxml2-fuzz+0x1a0e24) (BuildId: 3073148b47f889b42386616f04a64902d90648b3)
+    #5 0x6188398da519 in fuzzer::Fuzzer::RunOne(unsigned char const*, unsigned long, bool, fuzzer::InputInfo*, bool, bool*) (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/04_naive_proto_deepseek/iter_02/bin/libxml2-fuzz+0x1a0519) (BuildId: 3073148b47f889b42386616f04a64902d90648b3)
+    #6 0x6188398dbd05 in fuzzer::Fuzzer::MutateAndTestOne() (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/04_naive_proto_deepseek/iter_02/bin/libxml2-fuzz+0x1a1d05) (BuildId: 3073148b47f889b42386616f04a64902d90648b3)
+    #7 0x6188398dc865 in fuzzer::Fuzzer::Loop(std::vector<fuzzer::SizedFile, std::allocator<fuzzer::SizedFile>>&) (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/04_naive_proto_deepseek/iter_02/bin/libxml2-fuzz+0x1a2865) (BuildId: 3073148b47f889b42386616f04a64902d90648b3)
+    #8 0x6188398c9b3f in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/04_naive_proto_deepseek/iter_02/bin/libxml2-fuzz+0x18fb3f) (BuildId: 3073148b47f889b42386616f04a64902d90648b3)
+    #9 0x6188398f41c6 in main (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/04_naive_proto_deepseek/iter_02/bin/libxml2-fuzz+0x1ba1c6) (BuildId: 3073148b47f889b42386616f04a64902d90648b3)
+    #10 0x706fca82a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #11 0x706fca82a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #12 0x6188398beb24 in _start (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/04_naive_proto_deepseek/iter_02/bin/libxml2-fuzz+0x184b24) (BuildId: 3073148b47f889b42386616f04a64902d90648b3)
+
+Direct leak of 35 byte(s) in 5 object(s) allocated from:
+    #0 0x61883998ef53 in malloc (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/04_naive_proto_deepseek/iter_02/bin/libxml2-fuzz+0x254f53) (BuildId: 3073148b47f889b42386616f04a64902d90648b3)
+    #1 0x618839a52c97 in xmlStrndup agent_build_cache/build/./libxml2/xmlstring.c:54:11
+    #2 0x618839a52c97 in xmlStrdup agent_build_cache/build/./libxml2/xmlstring.c:77:12
+    #3 0x618839aa007c in readerStrdup agent_build_cache/build/./libxml2/xmlreader.c:228:12
+    #4 0x618839aa007c in xmlTextReaderName agent_build_cache/build/./libxml2/xmlreader.c:3095:10
+    #5 0x6188399cfd91 in LLVMFuzzerTestOneInput agent_build_cache/build/./fuzz/driver.c:89:19
+    #6 0x6188398dae24 in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/04_naive_proto_deepseek/iter_02/bin/libxml2-fuzz+0x1a0e24) (BuildId: 3073148b47f889b42386616f04a64902d90648b3)
+    #7 0x6188398da519 in fuzzer::Fuzzer::RunOne(unsigned char const*, unsigned long, bool, fuzzer::InputInfo*, bool, bool*) (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/04_naive_proto_deepseek/iter_02/bin/libxml2-fuzz+0x1a0519) (BuildId: 3073148b47f889b42386616f04a64902d90648b3)
+    #8 0x6188398dbd05 in fuzzer::Fuzzer::MutateAndTestOne() (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/04_naive_proto_deepseek/iter_02/bin/libxml2-fuzz+0x1a1d05) (BuildId: 3073148b47f889b42386616f04a64902d90648b3)
+    #9 0x6188398dc865 in fuzzer::Fuzzer::Loop(std::vector<fuzzer::SizedFile, std::allocator<fuzzer::SizedFile>>&) (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/04_naive_proto_deepseek/iter_02/bin/libxml2-fuzz+0x1a2865) (BuildId: 3073148b47f889b42386616f04a64902d90648b3)
+    #10 0x6188398c9b3f in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/04_naive_proto_deepseek/iter_02/bin/libxml2-fuzz+0x18fb3f) (BuildId: 3073148b47f889b42386616f04a64902d90648b3)
+    #11 0x6188398f41c6 in main (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/04_naive_proto_deepseek/iter_02/bin/libxml2-fuzz+0x1ba1c6) (BuildId: 3073148b47f889b42386616f04a64902d90648b3)
+    #12 0x706fca82a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #13 0x706fca82a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #14 0x6188398beb24 in _start (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/04_naive_proto_deepseek/iter_02/bin/libxml2-fuzz+0x184b24) (BuildId: 3073148b47f889b42386616f04a64902d90648b3)
+
+Direct leak of 6 byte(s) in 1 object(s) allocated from:
+    #0 0x61883998ef53 in malloc (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/04_naive_proto_deepseek/iter_02/bin/libxml2-fuzz+0x254f53) (BuildId: 3073148b47f889b42386616f04a64902d90648b3)
+    #1 0x618839a52c97 in xmlStrndup agent_build_cache/build/./libxml2/xmlstring.c:54:11
+    #2 0x618839a52c97 in xmlStrdup agent_build_cache/build/./libxml2/xmlstring.c:77:12
+    #3 0x618839a9b6d4 in readerStrdup agent_build_cache/build/./libxml2/xmlreader.c:228:12
+    #4 0x6188399cfd91 in LLVMFuzzerTestOneInput agent_build_cache/build/./fuzz/driver.c:89:19
+    #5 0x6188398dae24 in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/04_naive_proto_deepseek/iter_02/bin/libxml2-fuzz+0x1a0e24) (BuildId: 3073148b47f889b42386616f04a64902d90648b3)
+    #6 0x6188398da519 in fuzzer::Fuzzer::RunOne(unsigned char const*, unsigned long, bool, fuzzer::InputInfo*, bool, bool*) (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/04_naive_proto_deepseek/iter_02/bin/libxml2-fuzz+0x1a0519) (BuildId: 3073148b47f889b42386616f04a64902d90648b3)
+    #7 0x6188398dbd05 in fuzzer::Fuzzer::MutateAndTestOne() (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/04_naive_proto_deepseek/iter_02/bin/libxml2-fuzz+0x1a1d05) (BuildId: 3073148b47f889b42386616f04a64902d90648b3)
+    #8 0x6188398dc865 in fuzzer::Fuzzer::Loop(std::vector<fuzzer::SizedFile, std::allocator<fuzzer::SizedFile>>&) (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/04_naive_proto_deepseek/iter_02/bin/libxml2-fuzz+0x1a2865) (BuildId: 3073148b47f889b42386616f04a64902d90648b3)
+    #9 0x6188398c9b3f in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/04_naive_proto_deepseek/iter_02/bin/libxml2-fuzz+0x18fb3f) (BuildId: 3073148b47f889b42386616f04a64902d90648b3)
+    #10 0x6188398f41c6 in main (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/04_naive_proto_deepseek/iter_02/bin/libxml2-fuzz+0x1ba1c6) (BuildId: 3073148b47f889b42386616f04a64902d90648b3)
+    #11 0x706fca82a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #12 0x706fca82a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #13 0x6188398beb24 in _start (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/04_naive_proto_deepseek/iter_02/bin/libxml2-fuzz+0x184b24) (BuildId: 3073148b47f889b42386616f04a64902d90648b3)
+
+Direct leak of 4 byte(s) in 1 object(s) allocated from:
+    #0 0x61883998ef53 in malloc (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/04_naive_proto_deepseek/iter_02/bin/libxml2-fuzz+0x254f53) (BuildId: 3073148b47f889b42386616f04a64902d90648b3)
+    #1 0x618839a52c97 in xmlStrndup agent_build_cache/build/./libxml2/xmlstring.c:54:11
+    #2 0x618839a52c97 in xmlStrdup agent_build_cache/build/./libxml2/xmlstring.c:77:12
+    #3 0x618839aa3200 in readerStrdup agent_build_cache/build/./libxml2/xmlreader.c:228:12
+    #4 0x618839aa3200 in xmlTextReaderValue agent_build_cache/build/./libxml2/xmlreader.c:3483:20
+    #5 0x6188399cfda1 in LLVMFuzzerTestOneInput agent_build_cache/build/./fuzz/driver.c:91:19
+    #6 0x6188398dae24 in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/04_naive_proto_deepseek/iter_02/bin/libxml2-fuzz+0x1a0e24) (BuildId: 3073148b47f889b42386616f04a64902d90648b3)
+    #7 0x6188398da519 in fuzzer::Fuzzer::RunOne(unsigned char const*, unsigned long, bool, fuzzer::InputInfo*, bool, bool*) (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/04_naive_proto_deepseek/iter_02/bin/libxml2-fuzz+0x1a0519) (BuildId: 3073148b47f889b42386616f04a64902d90648b3)
+    #8 0x6188398dbd05 in fuzzer::Fuzzer::MutateAndTestOne() (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/04_naive_proto_deepseek/iter_02/bin/libxml2-fuzz+0x1a1d05) (BuildId: 3073148b47f889b42386616f04a64902d90648b3)
+    #9 0x6188398dc865 in fuzzer::Fuzzer::Loop(std::vector<fuzzer::SizedFile, std::allocator<fuzzer::SizedFile>>&) (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/04_naive_proto_deepseek/iter_02/bin/libxml2-fuzz+0x1a2865) (BuildId: 3073148b47f889b42386616f04a64902d90648b3)
+    #10 0x6188398c9b3f in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/04_naive_proto_deepseek/iter_02/bin/libxml2-fuzz+0x18fb3f) (BuildId: 3073148b47f889b42386616f04a64902d90648b3)
+    #11 0x6188398f41c6 in main (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/04_naive_proto_deepseek/iter_02/bin/libxml2-fuzz+0x1ba1c6) (BuildId: 3073148b47f889b42386616f04a64902d90648b3)
+    #12 0x706fca82a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #13 0x706fca82a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #14 0x6188398beb24 in _start (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/04_naive_proto_deepseek/iter_02/bin/libxml2-fuzz+0x184b24) (BuildId: 3073148b47f889b42386616f04a64902d90648b3)
+
+SUMMARY: AddressSanitizer: 300 byte(s) leaked in 12 allocation(s).
+INFO: to ignore leaks on libFuzzer side use -detect_leaks=0.
+
+MS: 1 CrossOver-; base unit: c4dd3c8cdd8d7c95603dd67f1cd873d5f9148b29
+0x3c,0x3c,0x69,0x6e,0x76,0x65,0x6e,0x74,0x6f,0x72,0x79,0x3e,0x3c,0x69,0x74,0x65,0x6d,0x20,0x63,0x6f,0x75,0x6e,0x74,0x3d,0x22,0x30,0x22,0x2f,0x3e,0x3c,0x69,0x74,0x65,0x6d,0x20,0x63,0x6f,0x75,0x6e,0x74,0x3d,0x22,0x34,0x22,0x3e,0x70,0x65,0x6e,0x3c,0x2f,0x69,0x74,0x65,0x6d,0x3e,0x3c,0x2f,0x69,0x6e,0x76,0x65,0x6e,0x74,0x6f,0x72,0x79,0x3e,0xa,
+<<inventory><item count=\"0\"/><item count=\"4\">pen</item></inventory>\012
+artifact_prefix='./'; Test unit written to ./leak-40fdc073bb7b98115d502d85c8f9a9f6a42743f0
+Base64: PDxpbnZlbnRvcnk+PGl0ZW0gY291bnQ9IjAiLz48aXRlbSBjb3VudD0iNCI+cGVuPC9pdGVtPjwvaW52ZW50b3J5Pgo=

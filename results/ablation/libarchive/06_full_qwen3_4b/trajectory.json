@@ -1,0 +1,209 @@
+{
+  "target": "libarchive",
+  "mode": "full",
+  "provider": "ollama",
+  "model": "qwen3:4b-instruct",
+  "runs_per_eval": 15000,
+  "seed": 17,
+  "max_iterations": 3,
+  "total_wall_sec": 541.18,
+  "total_llm_tokens": 63563,
+  "baseline_line_pct": 28.67,
+  "baseline_function_pct": 46.85,
+  "baseline_branch_pct": 21.2,
+  "final_line_pct": 28.67,
+  "final_lines_covered": 1048,
+  "final_lines_total": 3656,
+  "final_function_pct": 46.85,
+  "final_functions_covered": 52,
+  "final_functions_total": 111,
+  "final_region_pct": 26.63,
+  "final_branch_pct": 21.2,
+  "final_branches_covered": 388,
+  "final_branches_total": 1830,
+  "final_per_file": [
+    {
+      "filename": "archive_read.c",
+      "lines_total": 1160,
+      "lines_covered": 559,
+      "line_pct": 48.19,
+      "functions_total": 55,
+      "functions_covered": 32,
+      "function_pct": 58.18,
+      "regions_total": 939,
+      "regions_covered": 437,
+      "region_pct": 46.54,
+      "branches_total": 486,
+      "branches_covered": 178,
+      "branch_pct": 36.63
+    },
+    {
+      "filename": "archive_read_support_format_tar.c",
+      "lines_total": 2496,
+      "lines_covered": 489,
+      "line_pct": 19.59,
+      "functions_total": 56,
+      "functions_covered": 20,
+      "function_pct": 35.71,
+      "regions_total": 2193,
+      "regions_covered": 397,
+      "region_pct": 18.1,
+      "branches_total": 1344,
+      "branches_covered": 210,
+      "branch_pct": 15.62
+    }
+  ],
+  "best_artifact_dir": "/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libarchive/06_full_qwen3_4b/best_suite",
+  "iterations": [
+    {
+      "iteration": 1,
+      "compile_first_try_ok": false,
+      "final_smoke_ok": false,
+      "repair_attempts": [
+        {
+          "attempt": 1,
+          "failure_kind": "COMPILE_ERROR",
+          "diagnostics_excerpt": "/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libarchive/fuzz/driver.c:43:61: error: use of undeclared identifier 'chunk'\n/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libarchive/fuzz/driver.c:43:47: error: use of undeclared identifier 'chunk'\n/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libarchive/fuzz/driver.c:75:9: error: call to undeclared function 'archive_read_reset'; ISO C99 and later do not support implici",
+          "compile_sec": 0.056,
+          "llm_tokens": 4802,
+          "llm_latency_sec": 26.465
+        },
+        {
+          "attempt": 2,
+          "failure_kind": "COMPILE_ERROR",
+          "diagnostics_excerpt": "/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libarchive/fuzz/driver.c:41:59: error: use of undeclared identifier 'buf'\n/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libarchive/fuzz/driver.c:41:47: error: use of undeclared identifier 'buf'\n/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libarchive/fuzz/driver.c:67:9: error: call to undeclared function 'archive_read_reset'; ISO C99 and later do not support implicit fu",
+          "compile_sec": 0.05,
+          "llm_tokens": 5079,
+          "llm_latency_sec": 36.607
+        },
+        {
+          "attempt": 3,
+          "failure_kind": "COMPILE_ERROR",
+          "diagnostics_excerpt": "/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libarchive/fuzz/driver.c:137:48: error: too many arguments to function call, expected 1, have 2\n/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libarchive/fuzz/driver.c:138:55: error: too few arguments to function call, expected 4, have 1\n/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libarchive/fuzz/driver.c:148:60: error: too few arguments to function call, expected 4, h",
+          "compile_sec": 0.058,
+          "llm_tokens": 5325,
+          "llm_latency_sec": 38.15
+        }
+      ],
+      "generated_seeds": 0,
+      "llm_prompt_tokens": 13714,
+      "llm_completion_tokens": 7412,
+      "llm_latency_sec": 150.31,
+      "fuzz_wall_sec": 0.0,
+      "max_cov_edges": 0,
+      "line_pct": 0.0,
+      "lines_covered": 0,
+      "lines_total": 0,
+      "function_pct": 0.0,
+      "functions_covered": 0,
+      "functions_total": 0,
+      "region_pct": 0.0,
+      "branch_pct": 0.0,
+      "branches_covered": 0,
+      "branches_total": 0,
+      "per_file": [],
+      "kept_as_best": false,
+      "notes": "Failed after 3 repair attempts (COMPILE_ERROR)."
+    },
+    {
+      "iteration": 2,
+      "compile_first_try_ok": false,
+      "final_smoke_ok": false,
+      "repair_attempts": [
+        {
+          "attempt": 1,
+          "failure_kind": "SEED_SCRIPT_ERROR",
+          "diagnostics_excerpt": "gen_seeds.py failed (exit 1):\nTraceback (most recent call last):\n  File \"/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libarchive/06_full_qwen3_4b/iter_02/gen_seeds.py\", line 161, in <module>\n    generate_seeds()\n  File \"/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libarchive/06_full_qwen3_4b/iter_02/gen_seeds.py\", line 124, in generate_seeds\n    header = generate_tar_",
+          "compile_sec": 0.0,
+          "llm_tokens": 7640,
+          "llm_latency_sec": 70.822
+        },
+        {
+          "attempt": 2,
+          "failure_kind": "SEED_SCRIPT_ERROR",
+          "diagnostics_excerpt": "gen_seeds.py failed (exit 1):\nTraceback (most recent call last):\n  File \"/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libarchive/06_full_qwen3_4b/iter_02/gen_seeds.py\", line 174, in <module>\n    generate_test_vectors()\n  File \"/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libarchive/06_full_qwen3_4b/iter_02/gen_seeds.py\", line 155, in generate_test_vectors\n    pax = ge",
+          "compile_sec": 0.0,
+          "llm_tokens": 5683,
+          "llm_latency_sec": 32.754
+        },
+        {
+          "attempt": 3,
+          "failure_kind": "SEED_SCRIPT_ERROR",
+          "diagnostics_excerpt": "gen_seeds.py failed (exit 1):\nTraceback (most recent call last):\n  File \"/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libarchive/06_full_qwen3_4b/iter_02/gen_seeds.py\", line 179, in <module>\n    generate_test_vectors()\n  File \"/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libarchive/06_full_qwen3_4b/iter_02/gen_seeds.py\", line 160, in generate_test_vectors\n    pax = ge",
+          "compile_sec": 0.0,
+          "llm_tokens": 5658,
+          "llm_latency_sec": 32.352
+        }
+      ],
+      "generated_seeds": 0,
+      "llm_prompt_tokens": 14940,
+      "llm_completion_tokens": 10789,
+      "llm_latency_sec": 217.286,
+      "fuzz_wall_sec": 0.0,
+      "max_cov_edges": 0,
+      "line_pct": 0.0,
+      "lines_covered": 0,
+      "lines_total": 0,
+      "function_pct": 0.0,
+      "functions_covered": 0,
+      "functions_total": 0,
+      "region_pct": 0.0,
+      "branch_pct": 0.0,
+      "branches_covered": 0,
+      "branches_total": 0,
+      "per_file": [],
+      "kept_as_best": false,
+      "notes": "Failed after 3 repair attempts (SEED_SCRIPT_ERROR)."
+    },
+    {
+      "iteration": 3,
+      "compile_first_try_ok": false,
+      "final_smoke_ok": false,
+      "repair_attempts": [
+        {
+          "attempt": 1,
+          "failure_kind": "COMPILE_ERROR",
+          "diagnostics_excerpt": "/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libarchive/fuzz/driver.c:47:25: error: call to undeclared library function 'strlen' with type 'unsigned long (const char *)'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]\n/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libarchive/fuzz/driver.c:47:25: note: include the header <string.h> or explicitly provide a decl",
+          "compile_sec": 0.067,
+          "llm_tokens": 0,
+          "llm_latency_sec": 30.632
+        },
+        {
+          "attempt": 2,
+          "failure_kind": "COMPILE_ERROR",
+          "diagnostics_excerpt": "/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libarchive/fuzz/driver.c:53:51: error: use of undeclared identifier 'AE_IFHKL'\n/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libarchive/fuzz/driver.c:58:48: error: too few arguments to function call, expected 3, have 1\n/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libarchive/fuzz/driver.c:69:53: error: too few arguments to function call, expected 4, have 1\n/home/mr/src/",
+          "compile_sec": 0.067,
+          "llm_tokens": 5014,
+          "llm_latency_sec": 29.362
+        },
+        {
+          "attempt": 3,
+          "failure_kind": "SEED_SCRIPT_ERROR",
+          "diagnostics_excerpt": "gen_seeds.py failed (exit 1):\nTraceback (most recent call last):\n  File \"/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libarchive/06_full_qwen3_4b/iter_03/gen_seeds.py\", line 28, in <module>\n    seeds = generate_seeds()\n            ^^^^^^^^^^^^^^^^\n  File \"/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libarchive/06_full_qwen3_4b/iter_03/gen_seeds.py\", line 23, in genera",
+          "compile_sec": 0.0,
+          "llm_tokens": 4946,
+          "llm_latency_sec": 29.676
+        }
+      ],
+      "generated_seeds": 0,
+      "llm_prompt_tokens": 9752,
+      "llm_completion_tokens": 6956,
+      "llm_latency_sec": 171.252,
+      "fuzz_wall_sec": 0.0,
+      "max_cov_edges": 0,
+      "line_pct": 0.0,
+      "lines_covered": 0,
+      "lines_total": 0,
+      "function_pct": 0.0,
+      "functions_covered": 0,
+      "functions_total": 0,
+      "region_pct": 0.0,
+      "branch_pct": 0.0,
+      "branches_covered": 0,
+      "branches_total": 0,
+      "per_file": [],
+      "kept_as_best": false,
+      "notes": "Failed after 3 repair attempts (SEED_SCRIPT_ERROR)."
+    }
+  ]
+}

@@ -1,0 +1,598 @@
+## Self-Repair Required: `TARGET_CRASH`
+Your previous candidate failed during build/smoke verification.
+
+### Exact Diagnostics
+```text
+d9d2c2a
+0xf7,0x1,0x1,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0x0,0x0,0x0,0x0,0x0,0x3c,0x72,0x3e,0x3c,0x61,0x20,0x78,0x3d,0x22,0x31,0x22,0xd,0x22,0x68,0x65,0x6c,0x6c,0x6f,0x22,0x3e,0x5d,0x3e,0x3c,0x72,0x3e,0x70,0x72,0x65,0x26,0x78,0x3b,0x70,0x6f,0x73,0x74,0x3c,0x2f,0x72,0x3e,0x74,0x3c,0x2f,0x61,0x3e,0x3c,0x2f,0x72,0x3e,
+\367\001\001\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\000\000\000\000\000<r><a x=\"1\"\015\"hello\">]><r>pre&x;post</r>t</a></r>
+artifact_prefix='./'; Test unit written to ./crash-36655b65551b1c59e4c327eff5544b0a5ba06e91
+Base64: 9wEB////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////AAAAAAA8cj48YSB4PSIxIg0iaGVsbG8iPl0+PHI+cHJlJng7cG9zdDwvcj50PC9hPjwvcj4=
+```
+
+### Previous `driver.c`
+```c
+#include <libxml/xmlreader.h>
+#include <libxml/parser.h>
+#include <libxml/xmlmemory.h>
+#include <libxml/tree.h>
+#include <libxml/xmlschemas.h>
+#include <libxml/relaxng.h>
+#include <libxml/xmlIO.h>
+#include <stddef.h>
+#include <stdint.h>
+#include <string.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <fcntl.h>
+
+/* ---- silent error handlers ---- */
+static void silent_generic(void *ctx, const char *msg, ...) {
+    (void)ctx; (void)msg;
+}
+static void silent_structured(void *ctx, const xmlError *err) {
+    (void)ctx; (void)err;
+}
+
+static void free_xmlchar(xmlChar *p) { if (p) xmlFree(p); }
+
+/* ---- attribute cursor walk ---- */
+static void exercise_attributes(xmlTextReaderPtr reader, unsigned flags) {
+    int count = xmlTextReaderAttributeCount(reader);
+    if (count < 0) count = 0;
+    if (count > 32) count = 32;
+
+    if (xmlTextReaderMoveToFirstAttribute(reader) == 1) {
+        unsigned steps = 0;
+        do {
+            (void)xmlTextReaderNodeType(reader);
+            (void)xmlTextReaderConstName(reader);
+            (void)xmlTextReaderConstLocalName(reader);
+            (void)xmlTextReaderConstNamespaceUri(reader);
+            (void)xmlTextReaderConstPrefix(reader);
+            (void)xmlTextReaderConstValue(reader);
+            (void)xmlTextReaderIsDefault(reader);
+            (void)xmlTextReaderIsNamespaceDecl(reader);
+            (void)xmlTextReaderQuoteChar(reader);
+
+            if (flags & 1u)  free_xmlchar(xmlTextReaderName(reader));
+            if (flags & 2u)  free_xmlchar(xmlTextReaderLocalName(reader));
+            if (flags & 4u)  free_xmlchar(xmlTextReaderValue(reader));
+            if (flags & 8u)  free_xmlchar(xmlTextReaderNamespaceUri(reader));
+            if (flags & 16u) free_xmlchar(xmlTextReaderPrefix(reader));
+            if (flags & 32u) free_xmlchar(xmlTextReaderBaseUri(reader));
+            if (flags & 64u) free_xmlchar(xmlTextReaderXmlLang(reader));
+
+            if (xmlTextReaderReadAttributeValue(reader) == 1) {
+                (void)xmlTextReaderConstValue(reader);
+                (void)xmlTextReaderNodeType(reader);
+                (void)xmlTextReaderHasValue(reader);
+                if (flags & 128u) free_xmlchar(xmlTextReaderValue(reader));
+            }
+            if (++steps > 64) break;
+        } while (xmlTextReaderMoveToNextAttribute(reader) == 1);
+    }
+
+    if (count > 0) {
+        int idx = (int)(flags % (unsigned)count);
+        if (xmlTextReaderMoveToAttributeNo(reader, idx) == 1) {
+            (void)xmlTextReaderConstName(reader);
+            (void)xmlTextReaderConstValue(reader);
+            free_xmlchar(xmlTextReaderGetAttributeNo(reader, idx));
+        }
+    }
+
+    const xmlChar *nm = xmlTextReaderConstName(reader);
+    if (nm != NULL) {
+        free_xmlchar(xmlTextReaderGetAttribute(reader, nm));
+        if (xmlTextReaderMoveToAttribute(reader, nm) == 1) {
+            (void)xmlTextReaderConstValue(reader);
+        }
+    }
+
+    const xmlChar *ln = xmlTextReaderConstLocalName(reader);
+    const xmlChar *ns = xmlTextReaderConstNamespaceUri(reader);
+    if (ln != NULL) {
+        free_xmlchar(xmlTextReaderGetAttributeNs(reader, ln, ns));
+        (void)xmlTextReaderMoveToAttributeNs(reader, ln, ns);
+    }
+
+    (void)xmlTextReaderMoveToElement(reader);
+}
+
+/* ---- node extras ---- */
+static void exercise_node_extras(xmlTextReaderPtr reader, unsigned flags) {
+    if (flags & 1u)  free_xmlchar(xmlTextReaderLookupNamespace(reader, (const xmlChar *)"xml"));
+    if (flags & 2u)  free_xmlchar(xmlTextReaderLookupNamespace(reader, (const xmlChar *)"x"));
+    if (flags & 4u)  free_xmlchar(xmlTextReaderLookupNamespace(reader, NULL));
+    if (flags & 8u)  free_xmlchar(xmlTextReaderReadString(reader));
+    if (flags & 16u) free_xmlchar(xmlTextReaderReadInnerXml(reader));
+    if (flags & 32u) free_xmlchar(xmlTextReaderReadOuterXml(reader));
+    if (flags & 64u) {
+        /* Borrowed node — inspect only, do not free. */
+        xmlNodePtr n = xmlTextReaderExpand(reader);
+        if (n != NULL) {
+            (void)n->type;
+            (void)n->name;
+            (void)n->children;
+            (void)n->properties;
+            (void)n->ns;
+        }
+    }
+    if (flags & 128u) {
+        (void)xmlTextReaderCurrentNode(reader);
+    }
+}
+
+/* ---- parser props ---- */
+static void exercise_props(xmlTextReaderPtr reader, unsigned flags) {
+    int props[] = { XML_PARSER_LOADDTD, XML_PARSER_DEFAULTATTRS,
+                    XML_PARSER_VALIDATE, XML_PARSER_SUBST_ENTITIES };
+    for (unsigned i = 0; i < 4; ++i) {
+        (void)xmlTextReaderGetParserProp(reader, props[i]);
+    }
+    if (flags & 1u) (void)xmlTextReaderSetParserProp(reader, XML_PARSER_SUBST_ENTITIES, 1);
+    if (flags & 2u) (void)xmlTextReaderSetParserProp(reader, XML_PARSER_DEFAULTATTRS, 1);
+    if (flags & 4u) (void)xmlTextReaderSetParserProp(reader, XML_PARSER_LOADDTD, 1);
+    if (flags & 8u) (void)xmlTextReaderNormalization(reader);
+}
+
+/* ---- nav helpers ---- */
+static void exercise_nav(xmlTextReaderPtr reader, unsigned flags) {
+    if (flags & 1u)  (void)xmlTextReaderNext(reader);
+    if (flags & 2u)  (void)xmlTextReaderNextSibling(reader);
+    if (flags & 4u)  (void)xmlTextReaderIsEmptyElement(reader);
+    if (flags & 8u)  (void)xmlTextReaderIsValid(reader);
+    if (flags & 16u) (void)xmlTextReaderStandalone(reader);
+    if (flags & 32u) (void)xmlTextReaderByteConsumed(reader);
+    if (flags & 64u) {
+        (void)xmlTextReaderGetParserLineNumber(reader);
+        (void)xmlTextReaderGetParserColumnNumber(reader);
+    }
+    if (flags & 128u) (void)xmlTextReaderReadState(reader);
+}
+
+/* ---- locator probes (via error handler) ---- */
+static void locator_probe(void *arg, const char *msg, xmlParserSeverities sev,
+                          xmlTextReaderLocatorPtr loc) {
+    (void)arg; (void)msg; (void)sev;
+    if (loc != NULL) {
+        (void)xmlTextReaderLocatorLineNumber(loc);
+        free_xmlchar(xmlTextReaderLocatorBaseURI(loc));
+    }
+}
+
+/* ---- schema / relaxng probes ---- */
+static void exercise_schemas(xmlTextReaderPtr reader, unsigned flags) {
+    if (flags & 1u) {
+        /* Build a tiny inline schema doc and try to set it. */
+        static const char *xsd =
+            "<?xml version=\"1.0\"?>"
+            "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">"
+            "<xs:element name=\"r\" type=\"xs:anyType\"/>"
+            "</xs:schema>";
+        xmlSchemaParserCtxtPtr pctxt = xmlSchemaNewMemParserCtxt(xsd, (int)strlen(xsd));
+        if (pctxt != NULL) {
+            xmlSchemaPtr schema = xmlSchemaParse(pctxt);
+            xmlSchemaFreeParserCtxt(pctxt);
+            if (schema != NULL) {
+                (void)xmlTextReaderSetSchema(reader, schema);
+                xmlSchemaFree(schema);
+            }
+        }
+    }
+    if (flags & 2u) {
+        static const char *rng =
+            "<?xml version=\"1.0\"?>"
+            "<element name=\"r\" xmlns=\"http://relaxng.org/ns/structure/1.0\">"
+            "<zeroOrMore><text/></zeroOrMore></element>";
+        xmlRelaxNGParserCtxtPtr pctxt = xmlRelaxNGNewMemParserCtxt(rng, (int)strlen(rng));
+        if (pctxt != NULL) {
+            xmlRelaxNGPtr schema = xmlRelaxNGParse(pctxt);
+            xmlRelaxNGFreeParserCtxt(pctxt);
+            if (schema != NULL) {
+                (void)xmlTextReaderRelaxNGSetSchema(reader, schema);
+                xmlRelaxNGFree(schema);
+            }
+        }
+    }
+    if (flags & 4u) {
+        /* Schema validation context path. */
+        static const char *xsd =
+            "<?xml version=\"1.0\"?>"
+            "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">"
+            "<xs:element name=\"r\" type=\"xs:anyType\"/>"
+            "</xs:schema>";
+        xmlSchemaParserCtxtPtr pctxt = xmlSchemaNewMemParserCtxt(xsd, (int)strlen(xsd));
+        if (pctxt != NULL) {
+            xmlSchemaPtr schema = xmlSchemaParse(pctxt);
+            xmlSchemaFreeParserCtxt(pctxt);
+            if (schema != NULL) {
+                xmlSchemaValidCtxtPtr vctxt = xmlSchemaNewValidCtxt(schema);
+                if (vctxt != NULL) {
+                    (void)xmlTextReaderSchemaValidateCtxt(reader, vctxt, 0);
+                    xmlSchemaFreeValidCtxt(vctxt);
+                }
+                xmlSchemaFree(schema);
+            }
+        }
+    }
+    if (flags & 8u) {
+        (void)xmlTextReaderSetMaxAmplification(reader, 100);
+    }
+    if (flags & 16u) {
+        (void)xmlTextReaderPreservePattern(reader, (const xmlChar *)"*", NULL);
+    }
+    if (flags & 32u) {
+        xmlTextReaderErrorFunc f = NULL;
+        void *arg = NULL;
+        (void)xmlTextReaderGetErrorHandler(reader, &f, &arg);
+    }
+    if (flags & 64u) {
+        /* CurrentDoc: borrowed; do NOT free. */
+        xmlDocPtr d = xmlTextReaderCurrentDoc(reader);
+        if (d != NULL) {
+            (void)d->type;
+            (void)d->children;
+            (void)d->intSubset;
+        }
+    }
+    if (flags & 128u) {
+        (void)xmlTextReaderSetResourceLoader(reader, NULL, NULL);
+    }
+}
+
+/* ---- main reader walk ---- */
+static void run_reader(xmlTextReaderPtr reader, unsigned mode_flags,
+                        unsigned attr_flags, unsigned extra_flags,
+                        unsigned prop_flags, unsigned nav_flags,
+                        unsigned schema_flags, int allow_remainder) {
+    if (reader == NULL) return;
+
+    xmlTextReaderSetErrorHandler(reader, locator_probe, NULL);
+    xmlTextReaderSetStructuredErrorHandler(reader, silent_structured, NULL);
+
+    if (schema_flags) exercise_schemas(reader, schema_flags);
+
+    unsigned iter = 0;
+    while (iter < 128 && xmlTextReaderRead(reader) == 1) {
+        ++iter;
+
+        (void)xmlTextReaderNodeType(reader);
+        (void)xmlTextReaderDepth(reader);
+        (void)xmlTextReaderHasAttributes(reader);
+        (void)xmlTextReaderHasValue(reader);
+        (void)xmlTextReaderIsDefault(reader);
+        (void)xmlTextReaderIsEmptyElement(reader);
+        (void)xmlTextReaderIsNamespaceDecl(reader);
+        (void)xmlTextReaderQuoteChar(reader);
+        (void)xmlTextReaderReadState(reader);
+
+        (void)xmlTextReaderConstName(reader);
+        (void)xmlTextReaderConstLocalName(reader);
+        (void)xmlTextReaderConstNamespaceUri(reader);
+        (void)xmlTextReaderConstPrefix(reader);
+        (void)xmlTextReaderConstValue(reader);
+        (void)xmlTextReaderConstBaseUri(reader);
+        (void)xmlTextReaderConstXmlLang(reader);
+        (void)xmlTextReaderConstEncoding(reader);
+        (void)xmlTextReaderConstXmlVersion(reader);
+        (void)xmlTextReaderConstString(reader, (const xmlChar *)"x");
+
+        if (mode_flags & 1u)  free_xmlchar(xmlTextReaderName(reader));
+        if (mode_flags & 2u)  free_xmlchar(xmlTextReaderLocalName(reader));
+        if (mode_flags & 4u)  free_xmlchar(xmlTextReaderValue(reader));
+        if (mode_flags & 8u)  free_xmlchar(xmlTextReaderNamespaceUri(reader));
+        if (mode_flags & 16u) free_xmlchar(xmlTextReaderPrefix(reader));
+        if (mode_flags & 32u) free_xmlchar(xmlTextReaderBaseUri(reader));
+        if (mode_flags & 64u) free_xmlchar(xmlTextReaderXmlLang(reader));
+
+        if (xmlTextReaderHasAttributes(reader) == 1) {
+            exercise_attributes(reader, attr_flags);
+        }
+
+        exercise_node_extras(reader, extra_flags);
+        exercise_nav(reader, nav_flags);
+
+        if ((iter & 7u) == 0) exercise_props(reader, prop_flags);
+    }
+
+    (void)xmlTextReaderReadState(reader);
+    (void)xmlTextReaderByteConsumed(reader);
+    (void)xmlTextReaderGetLastError(reader);
+    (void)xmlTextReaderIsValid(reader);
+    (void)xmlTextReaderStandalone(reader);
+    (void)xmlTextReaderConstEncoding(reader);
+    (void)xmlTextReaderConstXmlVersion(reader);
+
+    (void)xmlTextReaderPreserve(reader);
+
+    /* GetRemainder is only safe when we did NOT walk attribute values
+     * and will NOT call Close afterwards (known upstream UAF). */
+    if (allow_remainder) {
+        free_xmlchar(xmlTextReaderGetRemainder(reader));
+        xmlFreeTextReader(reader);
+        return;
+    }
+
+    (void)xmlTextReaderClose(reader);
+    xmlFreeTextReader(reader);
+}
+
+/* ---- IO callbacks for xmlReaderForIO ---- */
+static int io_read(void *ctx, char *buf, int len) {
+    FILE *f = (FILE *)ctx;
+    if (f == NULL || len <= 0) return 0;
+    size_t n = fread(buf, 1, (size_t)len, f);
+    return (int)n;
+}
+static int io_close(void *ctx) {
+    FILE *f = (FILE *)ctx;
+    if (f) fclose(f);
+    return 0;
+}
+
+/* ---- temp file helper ---- */
+static char *write_temp(const uint8_t *data, size_t len) {
+    char tmpl[] = "/tmp/xrfzXXXXXX";
+    int fd = mkstemp(tmpl);
+    if (fd < 0) return NULL;
+    size_t off = 0;
+    while (off < len) {
+        ssize_t w = write(fd, data + off, len - off);
+        if (w <= 0) { close(fd); unlink(tmpl); return NULL; }
+        off += (size_t)w;
+    }
+    close(fd);
+    return strdup(tmpl);
+}
+
+int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+    if (size < 4 || size > 4096) return 0;
+
+    int control_mode = (data[0] == 0xF7);
+
+    const uint8_t *payload;
+    size_t payload_len;
+    unsigned mode_flags = 0x7F, attr_flags = 0xFF, extra_flags = 0xFF;
+    unsigned prop_flags = 0x0F, nav_flags = 0xFF, schema_flags = 0;
+    unsigned entry_sel = 0;
+    int options = XML_PARSE_NONET | XML_PARSE_NO_XXE |
+                  XML_PARSE_NOERROR | XML_PARSE_NOWARNING;
+
+    if (control_mode && size >= 9) {
+        mode_flags   = data[1];
+        attr_flags   = data[2];
+        extra_flags  = data[3];
+        prop_flags   = data[4];
+        nav_flags    = data[5];
+        entry_sel    = data[6];
+        schema_flags = data[7];
+        options     |= (int)(data[8] & 0x1F);
+        payload = data + 9;
+        payload_len = size - 9;
+    } else {
+        mode_flags  = data[0];
+        attr_flags  = data[1];
+        extra_flags = data[2];
+        nav_flags   = data[3];
+        payload = data;
+        payload_len = size;
+    }
+
+    if (payload_len == 0) return 0;
+
+    char *buf = (char *)xmlMalloc(payload_len + 1);
+    if (buf == NULL) return 0;
+    memcpy(buf, payload, payload_len);
+    buf[payload_len] = '\0';
+
+    /* GetRemainder is only safe when we skip attribute-value walking. */
+    int allow_remainder = ((entry_sel & 0x80u) != 0) && ((attr_flags & 0x80u) == 0);
+
+    xmlTextReaderPtr reader = NULL;
+    char *tmpfile_path = NULL;
+    FILE *tmpfp = NULL;
+
+    switch (entry_sel & 0x0Fu) {
+    case 0:
+        reader = xmlReaderForMemory((const char *)payload, (int)payload_len,
+                                    NULL, NULL, options);
+        break;
+    case 1:
+        reader = xmlReaderForDoc((const xmlChar *)buf, NULL, NULL, options);
+        break;
+    case 2:
+        reader = xmlReaderForMemory((const char *)payload, (int)payload_len,
+                                    "http://example.org/doc.xml", "UTF-8",
+                                    options);
+        break;
+    case 3:
+        /* xmlReaderForFile */
+        tmpfile_path = write_temp(payload, payload_len);
+        if (tmpfile_path != NULL) {
+            reader = xmlReaderForFile(tmpfile_path, NULL, options);
+        }
+        break;
+    case 4:
+        /* xmlNewTextReaderFilename */
+        tmpfile_path = write_temp(payload, payload_len);
+        if (tmpfile_path != NULL) {
+            reader = xmlNewTextReaderFilename(tmpfile_path);
+        }
+        break;
+    case 5:
+        /* xmlReaderForFd */
+        tmpfile_path = write_temp(payload, payload_len);
+        if (tmpfile_path != NULL) {
+            int fd = open(tmpfile_path, O_RDONLY);
+            if (fd >= 0) {
+                reader = xmlReaderForFd(fd, NULL, NULL, options);
+                /* reader owns fd? xmlReaderForFd does NOT close fd on
+                 * failure; on success xmlFreeTextReader closes it. */
+                if (reader == NULL) close(fd);
+            }
+        }
+        break;
+    case 6:
+        /* xmlReaderForIO */
+        tmpfile_path = write_temp(payload, payload_len);
+        if (tmpfile_path != NULL) {
+            tmpfp = fopen(tmpfile_path, "rb");
+            if (tmpfp != NULL) {
+                reader = xmlReaderForIO(io_read, io_close, tmpfp,
+                                        NULL, NULL, options);
+                if (reader == NULL) { fclose(tmpfp); tmpfp = NULL; }
+            }
+        }
+        break;
+    case 7:
+        /* xmlReaderWalker over a parsed doc */
+        {
+            xmlDocPtr doc = xmlReadMemory((const char *)payload,
+                                          (int)payload_len, NULL, NULL,
+                                          options);
+            if (doc != NULL) {
+                reader = xmlReaderWalker(doc);
+                if (reader == NULL) xmlFreeDoc(doc);
+                /* xmlReaderWalker takes ownership of doc. */
+            }
+        }
+        break;
+    case 8:
+        /* xmlReaderNewMemory reuse */
+        {
+            xmlTextReaderPtr r2 = xmlNewTextReader(NULL, NULL);
+            if (r2 != NULL) {
+                if (xmlReaderNewMemory(r2, (const char *)payload,
+                                       (int)payload_len, NULL, NULL,
+                                       options) == 0) {
+                    reader = r2;
+                } else {
+                    xmlFreeTextReader(r2);
+                }
+            }
+        }
+        break;
+    case 9:
+        /* xmlReaderNewDoc reuse */
+        {
+            xmlDocPtr doc = xmlReadMemory((const char *)payload,
+                                          (int)payload_len, NULL, NULL,
+                                          options);
+            if (doc != NULL) {
+                xmlTextReaderPtr r2 = xmlNewTextReader(NULL, NULL);
+                if (r2 != NULL) {
+                    if (xmlReaderNewDoc(r2, doc, NULL, NULL, options) == 0) {
+                        reader = r2;
+                        doc = NULL; /* ownership transferred */
+                    } else {
+                        xmlFreeTextReader(r2);
+                    }
+                }
+                if (doc != NULL) xmlFreeDoc(doc);
+            }
+        }
+        break;
+    case 10:
+        /* xmlReaderNewWalker reuse */
+        {
+            xmlDocPtr doc = xmlReadMemory((const char *)payload,
+                                          (int)payload_len, NULL, NULL,
+                                          options);
+            if (doc != NULL) {
+                xmlTextReaderPtr r2 = xmlNewTextReader(NULL, NULL);
+                if (r2 != NULL) {
+                    if (xmlReaderNewWalker(r2, doc) == 0) {
+                        reader = r2;
+                        doc = NULL;
+                    } else {
+                        xmlFreeTextReader(r2);
+                    }
+                }
+                if (doc != NULL) xmlFreeDoc(doc);
+            }
+        }
+        break;
+    case 11:
+        /* xmlReaderNewFile reuse */
+        tmpfile_path = write_temp(payload, payload_len);
+        if (tmpfile_path != NULL) {
+            xmlTextReaderPtr r2 = xmlNewTextReader(NULL, NULL);
+            if (r2 != NULL) {
+                if (xmlReaderNewFile(r2, tmpfile_path, NULL, options) == 0) {
+                    reader = r2;
+                } else {
+                    xmlFreeTextReader(r2);
+                }
+            }
+        }
+        break;
+    case 12:
+        /* xmlReaderNewFd reuse */
+        tmpfile_path = write_temp(payload, payload_len);
+        if (tmpfile_path != NULL) {
+            int fd = open(tmpfile_path, O_RDONLY);
+            if (fd >= 0) {
+                xmlTextReaderPtr r2 = xmlNewTextReader(NULL, NULL);
+                if (r2 != NULL) {
+                    if (xmlReaderNewFd(r2, fd, NULL, NULL, options) == 0) {
+                        reader = r2;
+                    } else {
+                        xmlFreeTextReader(r2);
+                        close(fd);
+                    }
+                } else {
+                    close(fd);
+                }
+            }
+        }
+        break;
+    case 13:
+        /* xmlReaderNewIO reuse */
+        tmpfile_path = write_temp(payload, payload_len);
+        if (tmpfile_path != NULL) {
+            tmpfp = fopen(tmpfile_path, "rb");
+            if (tmpfp != NULL) {
+                xmlTextReaderPtr r2 = xmlNewTextReader(NULL, NULL);
+                if (r2 != NULL) {
+                    if (xmlReaderNewIO(r2, io_read, io_close, tmpfp,
+                                       NULL, NULL, options) == 0) {
+                        reader = r2;
+                        tmpfp = NULL; /* ownership transferred */
+                    } else {
+                        xmlFreeTextReader(r2);
+                    }
+                }
+                if (tmpfp != NULL) { fclose(tmpfp); tmpfp = NULL; }
+            }
+        }
+        break;
+    default:
+        reader = xmlReaderForMemory((const char *)payload, (int)payload_len,
+                                    NULL, NULL, options);
+        break;
+    }
+
+    if (reader != NULL) {
+        run_reader(reader, mode_flags, attr_flags, extra_flags,
+                   prop_flags, nav_flags, schema_flags, allow_remainder);
+    }
+
+    if (tmpfp != NULL) fclose(tmpfp);
+    if (tmpfile_path != NULL) {
+        unlink(tmpfile_path);
+        free(tmpfile_path);
+    }
+
+    xmlFree(buf);
+    return 0;
+}
+```
+
+### Repair Instructions
+1. Carefully trace the exact compiler error, LeakSanitizer leak allocation call, or crash stack frame above.
+2. Remember `driver.c` is pure C11 (`-std=c11`), every heap-allocated return value must be freed (e.g. `xmlFree`), borrowed `Const` pointers must NOT be freed, and only symbols from the Grounded Public API Catalog may be called.
+
+If `gen_seeds.py` failed or needs adjustment, emit the fixed ```python``` block as well; otherwise you may emit only the fixed ```c``` block (and ```python``` if needed).

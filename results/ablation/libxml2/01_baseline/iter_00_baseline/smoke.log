@@ -1,0 +1,45 @@
+
+Dictionary: 7 entries
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 17
+INFO: Loaded 1 modules   (44151 inline 8-bit counters): 44151 [0x63510d00df50, 0x63510d018bc7), 
+INFO: Loaded 1 PC tables (44151 PCs): 44151 [0x63510d018bc8,0x63510d0c5338), 
+INFO:        3 files found in /home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/01_baseline/iter_00_baseline/smoke_corpus
+INFO: seed corpus: files: 3 min: 59b max: 75b total: 201b rss: 35Mb
+#5	INITED cov: 968 ft: 1198 corp: 3/201b exec/s: 0 rss: 38Mb
+	NEW_FUNC[1/13]: 0x63510cd44300 in xmlIsCatastrophicError agent_build_cache/build/./libxml2/error.c:38
+	NEW_FUNC[2/13]: 0x63510cd46a00 in xmlResetError agent_build_cache/build/./libxml2/error.c:951
+#7	NEW    cov: 1040 ft: 1340 corp: 4/260b lim: 75 exec/s: 0 rss: 39Mb L: 59/75 MS: 1 ChangeByte-
+#8	NEW    cov: 1045 ft: 1349 corp: 5/319b lim: 75 exec/s: 0 rss: 39Mb L: 59/75 MS: 1 ShuffleBytes-
+#9	NEW    cov: 1046 ft: 1355 corp: 6/386b lim: 75 exec/s: 0 rss: 39Mb L: 67/75 MS: 1 ChangeASCIIInt-
+	NEW_FUNC[1/1]: 0x63510cd8eec0 in xmlFatalErrMsgStrIntStr agent_build_cache/build/./libxml2/parser.c:332
+#11	NEW    cov: 1074 ft: 1447 corp: 7/441b lim: 75 exec/s: 0 rss: 39Mb L: 55/75 MS: 1 EraseBytes-
+	NEW_FUNC[1/1]: 0x63510cdb8360 in xmlFatalErr agent_build_cache/build/./libxml2/parserInternals.c:481
+#13	NEW    cov: 1090 ft: 1518 corp: 8/503b lim: 75 exec/s: 0 rss: 39Mb L: 62/75 MS: 1 CrossOver-
+	NEW_FUNC[1/2]: 0x63510cd57f30 in xmlIsNameChar agent_build_cache/build/./libxml2/parser.c:3068
+	NEW_FUNC[2/2]: 0x63510cd58c90 in xmlIsNameStartChar agent_build_cache/build/./libxml2/parser.c:3060
+#14	NEW    cov: 1126 ft: 1610 corp: 9/578b lim: 75 exec/s: 0 rss: 39Mb L: 75/75 MS: 1 ChangeBinInt-
+#15	NEW    cov: 1154 ft: 1683 corp: 10/637b lim: 75 exec/s: 0 rss: 39Mb L: 59/75 MS: 1 ChangeByte-
+#16	NEW    cov: 1154 ft: 1684 corp: 11/685b lim: 75 exec/s: 0 rss: 39Mb L: 48/75 MS: 1 CrossOver-
+#18	NEW    cov: 1160 ft: 1722 corp: 12/744b lim: 75 exec/s: 0 rss: 40Mb L: 59/75 MS: 2 ShuffleBytes-ManualDict- DE: "xmlns:"-
+	NEW_FUNC[1/1]: 0x63510cd68820 in xmlFatalErrMsgStr agent_build_cache/build/./libxml2/parser.c:348
+#21	NEW    cov: 1175 ft: 1788 corp: 13/803b lim: 75 exec/s: 0 rss: 40Mb L: 59/75 MS: 2 ChangeByte-ChangeBinInt-
+#22	NEW    cov: 1176 ft: 1789 corp: 14/862b lim: 75 exec/s: 0 rss: 40Mb L: 59/75 MS: 1 ChangeByte-
+#23	NEW    cov: 1179 ft: 1808 corp: 15/928b lim: 75 exec/s: 0 rss: 40Mb L: 66/75 MS: 1 CopyPart-
+#25	NEW    cov: 1182 ft: 1824 corp: 16/977b lim: 75 exec/s: 0 rss: 40Mb L: 49/75 MS: 1 EraseBytes-
+	NEW_FUNC[1/1]: 0x63510cd5ab40 in xmlParseNmtoken agent_build_cache/build/./libxml2/parser.c:3417
+#27	NEW    cov: 1208 ft: 1929 corp: 17/1052b lim: 75 exec/s: 0 rss: 40Mb L: 75/75 MS: 1 ShuffleBytes-
+#28	NEW    cov: 1216 ft: 1959 corp: 18/1127b lim: 75 exec/s: 0 rss: 40Mb L: 75/75 MS: 1 ShuffleBytes-
+#29	NEW    cov: 1216 ft: 1970 corp: 19/1196b lim: 75 exec/s: 0 rss: 40Mb L: 69/75 MS: 1 InsertRepeatedBytes-
+#30	NEW    cov: 1217 ft: 1971 corp: 20/1255b lim: 75 exec/s: 0 rss: 40Mb L: 59/75 MS: 1 CMP- DE: "]]>"-
+#32	REDUCE cov: 1217 ft: 1971 corp: 20/1229b lim: 75 exec/s: 0 rss: 40Mb L: 33/75 MS: 2 ChangeByte-EraseBytes-
+#36	NEW    cov: 1218 ft: 1972 corp: 21/1295b lim: 75 exec/s: 0 rss: 40Mb L: 66/75 MS: 4 ChangeBinInt-CrossOver-ChangeBinInt-ChangeBinInt-
+#38	NEW    cov: 1223 ft: 1979 corp: 22/1357b lim: 75 exec/s: 0 rss: 41Mb L: 62/75 MS: 1 CrossOver-
+#40	NEW    cov: 1224 ft: 1980 corp: 23/1423b lim: 75 exec/s: 0 rss: 41Mb L: 66/75 MS: 2 CrossOver-ChangeBinInt-
+#43	NEW    cov: 1227 ft: 2025 corp: 24/1470b lim: 75 exec/s: 0 rss: 41Mb L: 47/75 MS: 2 ShuffleBytes-EraseBytes-
+#44	REDUCE cov: 1227 ft: 2025 corp: 24/1437b lim: 75 exec/s: 0 rss: 41Mb L: 15/75 MS: 1 CrossOver-
+#47	NEW    cov: 1230 ft: 2034 corp: 25/1477b lim: 75 exec/s: 0 rss: 41Mb L: 40/75 MS: 3 EraseBytes-ShuffleBytes-InsertByte-
+#49	NEW    cov: 1232 ft: 2054 corp: 26/1552b lim: 75 exec/s: 0 rss: 41Mb L: 75/75 MS: 1 CopyPart-
+#50	NEW    cov: 1232 ft: 2055 corp: 27/1627b lim: 75 exec/s: 0 rss: 41Mb L: 75/75 MS: 1 ShuffleBytes-
+#50	DONE   cov: 1232 ft: 2055 corp: 27/1627b lim: 75 exec/s: 0 rss: 41Mb
+Done 50 runs in 0 second(s)

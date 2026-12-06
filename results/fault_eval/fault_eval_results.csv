@@ -1,0 +1,31 @@
+fault_id,target,function,cwe,difficulty,exp_id,label,detected,runs_to_crash,time_sec
+XML-F1,libxml2,xmlTextReaderGetAttributeNo,CWE-125 (Out-of-bounds Read),Easy-Medium,01_baseline,B0: Starter Baseline,False,-1,0.802
+XML-F1,libxml2,xmlTextReaderGetAttributeNo,CWE-125 (Out-of-bounds Read),Easy-Medium,02_oneshot_deepseek,A1: One-Shot LLM,True,1,0.051
+XML-F1,libxml2,xmlTextReaderGetAttributeNo,CWE-125 (Out-of-bounds Read),Easy-Medium,03_harness_only_deepseek,A2: Harness-Only (3 iters),False,-1,0.104
+XML-F1,libxml2,xmlTextReaderGetAttributeNo,CWE-125 (Out-of-bounds Read),Easy-Medium,05_full_deepseek,Full: CovFuzzAgent (DeepSeek),False,-1,1.141
+XML-F1,libxml2,xmlTextReaderGetAttributeNo,CWE-125 (Out-of-bounds Read),Easy-Medium,06_full_qwen3_4b,ModelComp: CovFuzzAgent (Qwen3-4B),False,-1,0.76
+XML-F2,libxml2,xmlTextReaderReadOuterXml,CWE-476 (NULL Pointer Dereference),Medium-Hard,01_baseline,B0: Starter Baseline,False,-1,0.796
+XML-F2,libxml2,xmlTextReaderReadOuterXml,CWE-476 (NULL Pointer Dereference),Medium-Hard,02_oneshot_deepseek,A1: One-Shot LLM,True,11228,0.771
+XML-F2,libxml2,xmlTextReaderReadOuterXml,CWE-476 (NULL Pointer Dereference),Medium-Hard,03_harness_only_deepseek,A2: Harness-Only (3 iters),False,-1,0.263
+XML-F2,libxml2,xmlTextReaderReadOuterXml,CWE-476 (NULL Pointer Dereference),Medium-Hard,05_full_deepseek,Full: CovFuzzAgent (DeepSeek),True,1,0.05
+XML-F2,libxml2,xmlTextReaderReadOuterXml,CWE-476 (NULL Pointer Dereference),Medium-Hard,06_full_qwen3_4b,ModelComp: CovFuzzAgent (Qwen3-4B),False,-1,0.773
+XML-F3,libxml2,xmlTextReaderLookupNamespace,CWE-416 (Use After Free in Nested Namespace Scope),Hard,01_baseline,B0: Starter Baseline,False,-1,0.761
+XML-F3,libxml2,xmlTextReaderLookupNamespace,CWE-416 (Use After Free in Nested Namespace Scope),Hard,02_oneshot_deepseek,A1: One-Shot LLM,True,1,0.053
+XML-F3,libxml2,xmlTextReaderLookupNamespace,CWE-416 (Use After Free in Nested Namespace Scope),Hard,03_harness_only_deepseek,A2: Harness-Only (3 iters),False,-1,0.787
+XML-F3,libxml2,xmlTextReaderLookupNamespace,CWE-416 (Use After Free in Nested Namespace Scope),Hard,05_full_deepseek,Full: CovFuzzAgent (DeepSeek),False,-1,0.967
+XML-F3,libxml2,xmlTextReaderLookupNamespace,CWE-416 (Use After Free in Nested Namespace Scope),Hard,06_full_qwen3_4b,ModelComp: CovFuzzAgent (Qwen3-4B),False,-1,0.667
+TAR-F1,libarchive,archive_read_data_skip,CWE-190 (Block Skip Offset Miscalculation),Easy-Medium,01_baseline,B0: Starter Baseline,False,-1,0.333
+TAR-F1,libarchive,archive_read_data_skip,CWE-190 (Block Skip Offset Miscalculation),Easy-Medium,02_oneshot_deepseek,A1: One-Shot LLM,True,1,0.051
+TAR-F1,libarchive,archive_read_data_skip,CWE-190 (Block Skip Offset Miscalculation),Easy-Medium,03_harness_only_deepseek,A2: Harness-Only (3 iters),False,-1,0.302
+TAR-F1,libarchive,archive_read_data_skip,CWE-190 (Block Skip Offset Miscalculation),Easy-Medium,05_full_deepseek,Full: CovFuzzAgent (DeepSeek),True,1,0.067
+TAR-F1,libarchive,archive_read_data_skip,CWE-190 (Block Skip Offset Miscalculation),Easy-Medium,06_full_qwen3_4b,ModelComp: CovFuzzAgent (Qwen3-4B),False,-1,0.358
+TAR-F2,libarchive,header_gnu_longname,CWE-122 (Heap-based Buffer Overflow),Medium-Hard,01_baseline,B0: Starter Baseline,False,-1,0.323
+TAR-F2,libarchive,header_gnu_longname,CWE-122 (Heap-based Buffer Overflow),Medium-Hard,02_oneshot_deepseek,A1: One-Shot LLM,True,1,0.055
+TAR-F2,libarchive,header_gnu_longname,CWE-122 (Heap-based Buffer Overflow),Medium-Hard,03_harness_only_deepseek,A2: Harness-Only (3 iters),False,-1,0.362
+TAR-F2,libarchive,header_gnu_longname,CWE-122 (Heap-based Buffer Overflow),Medium-Hard,05_full_deepseek,Full: CovFuzzAgent (DeepSeek),True,1,0.054
+TAR-F2,libarchive,header_gnu_longname,CWE-122 (Heap-based Buffer Overflow),Medium-Hard,06_full_qwen3_4b,ModelComp: CovFuzzAgent (Qwen3-4B),False,-1,0.33
+TAR-F3,libarchive,header_pax_records,CWE-787 (Out-of-bounds Write in PAX Attribute Parser),Hard,01_baseline,B0: Starter Baseline,False,-1,0.315
+TAR-F3,libarchive,header_pax_records,CWE-787 (Out-of-bounds Write in PAX Attribute Parser),Hard,02_oneshot_deepseek,A1: One-Shot LLM,True,1,0.044
+TAR-F3,libarchive,header_pax_records,CWE-787 (Out-of-bounds Write in PAX Attribute Parser),Hard,03_harness_only_deepseek,A2: Harness-Only (3 iters),False,-1,0.306
+TAR-F3,libarchive,header_pax_records,CWE-787 (Out-of-bounds Write in PAX Attribute Parser),Hard,05_full_deepseek,Full: CovFuzzAgent (DeepSeek),True,1,0.053
+TAR-F3,libarchive,header_pax_records,CWE-787 (Out-of-bounds Write in PAX Attribute Parser),Hard,06_full_qwen3_4b,ModelComp: CovFuzzAgent (Qwen3-4B),False,-1,0.317

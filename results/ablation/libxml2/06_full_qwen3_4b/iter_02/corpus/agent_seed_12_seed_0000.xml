@@ -1,0 +1,1 @@
+<root xmlns:ns1="urn:example:abc" ns1:attr="value"><child ns1:child="data"><![CDATA[<text>&amp;</text>]]><!-- comment with &lt; --><?xml-stylesheet type='text/xsl' href='style.xsl'?></child><nested>&amp;lt;</nested></root>

@@ -1,0 +1,56 @@
+
+Dictionary: 70 entries
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 17
+INFO: Loaded 1 modules   (12830 inline 8-bit counters): 12830 [0x558dec37c738, 0x558dec37f956), 
+INFO: Loaded 1 PC tables (12830 PCs): 12830 [0x558dec37f958,0x558dec3b1b38), 
+INFO:       53 files found in /home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libarchive/05_full_deepseek/iter_01/smoke_corpus
+INFO: seed corpus: files: 53 min: 4096b max: 10240b total: 235520b rss: 105Mb
+#54	INITED cov: 953 ft: 2122 corp: 26/104Kb exec/s: 0 rss: 105Mb
+#58	NEW    cov: 962 ft: 2138 corp: 27/108Kb lim: 4096 exec/s: 0 rss: 105Mb L: 4096/4096 MS: 4 ChangeBinInt-CMP-ChangeBit-ChangeBinInt- DE: "\000\000\000r"-
+#60	REDUCE cov: 962 ft: 2138 corp: 27/106Kb lim: 4096 exec/s: 0 rss: 105Mb L: 2251/4096 MS: 2 CopyPart-EraseBytes-
+#61	NEW    cov: 967 ft: 2151 corp: 28/110Kb lim: 4096 exec/s: 0 rss: 105Mb L: 4096/4096 MS: 1 ChangeByte-
+#64	NEW    cov: 969 ft: 2154 corp: 29/114Kb lim: 4096 exec/s: 0 rss: 105Mb L: 4096/4096 MS: 3 ChangeByte-CrossOver-ChangeByte-
+#72	REDUCE cov: 969 ft: 2154 corp: 29/113Kb lim: 4096 exec/s: 0 rss: 105Mb L: 3291/4096 MS: 3 CrossOver-ChangeBinInt-EraseBytes-
+	NEW_FUNC[1/1]: 0x558dec1c3e70 in close_filters agent_build_cache/build/./libarchive/libarchive/archive_read.c:1080
+#76	NEW    cov: 976 ft: 2201 corp: 30/116Kb lim: 4096 exec/s: 0 rss: 105Mb L: 3475/4096 MS: 4 ChangeBinInt-ChangeBit-CopyPart-EraseBytes-
+#77	NEW    cov: 976 ft: 2207 corp: 31/120Kb lim: 4096 exec/s: 0 rss: 105Mb L: 4096/4096 MS: 1 ChangeBinInt-
+#86	REDUCE cov: 976 ft: 2207 corp: 31/120Kb lim: 4096 exec/s: 0 rss: 105Mb L: 3639/4096 MS: 4 CrossOver-CrossOver-ShuffleBytes-EraseBytes-
+#87	NEW    cov: 978 ft: 2221 corp: 32/123Kb lim: 4096 exec/s: 0 rss: 105Mb L: 3699/4096 MS: 1 CrossOver-
+#94	NEW    cov: 978 ft: 2222 corp: 33/127Kb lim: 4096 exec/s: 0 rss: 105Mb L: 4096/4096 MS: 2 CrossOver-ChangeByte-
+#108	NEW    cov: 978 ft: 2224 corp: 34/131Kb lim: 4096 exec/s: 0 rss: 105Mb L: 3513/4096 MS: 4 ShuffleBytes-PersAutoDict-ManualDict-EraseBytes- DE: "\000\000\000r"-"GNU.sparse.size"-
+#109	NEW    cov: 978 ft: 2226 corp: 35/135Kb lim: 4096 exec/s: 0 rss: 105Mb L: 4096/4096 MS: 1 PersAutoDict- DE: "\000\000\000r"-
+#114	NEW    cov: 979 ft: 2227 corp: 36/138Kb lim: 4096 exec/s: 0 rss: 105Mb L: 3662/4096 MS: 5 PersAutoDict-ChangeByte-ManualDict-EraseBytes-InsertRepeatedBytes- DE: "GNU.sparse.size"-"charset="-
+#122	NEW    cov: 979 ft: 2240 corp: 37/142Kb lim: 4096 exec/s: 0 rss: 105Mb L: 4096/4096 MS: 3 ManualDict-CopyPart-ChangeBinInt- DE: "charset="-
+#127	REDUCE cov: 979 ft: 2240 corp: 37/141Kb lim: 4096 exec/s: 0 rss: 105Mb L: 3061/4096 MS: 5 CrossOver-ChangeByte-ShuffleBytes-ChangeByte-CrossOver-
+#143	NEW    cov: 981 ft: 2242 corp: 38/142Kb lim: 4096 exec/s: 0 rss: 105Mb L: 66/4096 MS: 1 CrossOver-
+#150	NEW    cov: 983 ft: 2248 corp: 39/142Kb lim: 4096 exec/s: 0 rss: 105Mb L: 511/4096 MS: 2 CrossOver-CrossOver-
+#154	REDUCE cov: 983 ft: 2248 corp: 39/141Kb lim: 4096 exec/s: 0 rss: 105Mb L: 3211/4096 MS: 4 ShuffleBytes-ManualDict-ChangeASCIIInt-EraseBytes- DE: "0000000\000"-
+#156	NEW    cov: 983 ft: 2256 corp: 40/145Kb lim: 4096 exec/s: 0 rss: 105Mb L: 4096/4096 MS: 2 CMP-CMP- DE: "\000\000\000\000"-"\003\000"-
+#157	REDUCE cov: 983 ft: 2256 corp: 40/145Kb lim: 4096 exec/s: 0 rss: 105Mb L: 3794/4096 MS: 1 EraseBytes-
+#163	NEW    cov: 985 ft: 2259 corp: 41/149Kb lim: 4096 exec/s: 0 rss: 105Mb L: 4096/4096 MS: 1 ManualDict- DE: "GNU.sparse.numbytes"-
+#166	NEW    cov: 985 ft: 2261 corp: 42/152Kb lim: 4096 exec/s: 0 rss: 105Mb L: 3104/4096 MS: 3 ShuffleBytes-ChangeBinInt-CrossOver-
+#174	NEW    cov: 985 ft: 2266 corp: 43/156Kb lim: 4096 exec/s: 0 rss: 105Mb L: 4096/4096 MS: 3 CrossOver-ChangeByte-ChangeByte-
+#177	NEW    cov: 985 ft: 2267 corp: 44/160Kb lim: 4096 exec/s: 0 rss: 105Mb L: 4096/4096 MS: 3 ManualDict-ShuffleBytes-ChangeBit- DE: "SCHILY.acl.access"-
+#189	NEW    cov: 985 ft: 2268 corp: 45/164Kb lim: 4096 exec/s: 0 rss: 105Mb L: 4096/4096 MS: 2 ChangeByte-ChangeBinInt-
+#190	NEW    cov: 985 ft: 2273 corp: 46/168Kb lim: 4096 exec/s: 0 rss: 105Mb L: 4096/4096 MS: 1 ChangeBit-
+#213	REDUCE cov: 987 ft: 2346 corp: 47/172Kb lim: 4096 exec/s: 0 rss: 105Mb L: 3938/4096 MS: 3 ChangeByte-CrossOver-CrossOver-
+#217	NEW    cov: 987 ft: 2347 corp: 48/175Kb lim: 4096 exec/s: 0 rss: 105Mb L: 3556/4096 MS: 4 ChangeBinInt-CrossOver-ManualDict-EraseBytes- DE: "\000\000\000\000\000\000\000\000"-
+#220	REDUCE cov: 987 ft: 2363 corp: 49/179Kb lim: 4096 exec/s: 0 rss: 105Mb L: 3816/4096 MS: 3 PersAutoDict-ManualDict-CrossOver- DE: "0000000\000"-"compat-2x"-
+#240	NEW    cov: 987 ft: 2365 corp: 50/183Kb lim: 4096 exec/s: 0 rss: 105Mb L: 3817/4096 MS: 5 InsertByte-ShuffleBytes-ChangeBinInt-ChangeByte-ManualDict- DE: "bytes-in-advance"-
+#250	NEW    cov: 987 ft: 2366 corp: 51/185Kb lim: 4096 exec/s: 0 rss: 105Mb L: 2663/4096 MS: 5 ShuffleBytes-ChangeBit-EraseBytes-PersAutoDict-PersAutoDict- DE: "compat-2x"-"\000\000\000\000"-
+#258	NEW    cov: 987 ft: 2367 corp: 52/189Kb lim: 4096 exec/s: 0 rss: 105Mb L: 4096/4096 MS: 3 ManualDict-ChangeBit-ChangeASCIIInt- DE: "none"-
+#264	NEW    cov: 987 ft: 2368 corp: 53/192Kb lim: 4096 exec/s: 0 rss: 105Mb L: 2502/4096 MS: 1 CrossOver-
+#270	NEW    cov: 988 ft: 2384 corp: 54/196Kb lim: 4096 exec/s: 0 rss: 105Mb L: 4096/4096 MS: 1 CopyPart-
+#272	NEW    cov: 989 ft: 2392 corp: 55/198Kb lim: 4096 exec/s: 0 rss: 105Mb L: 2621/4096 MS: 2 CrossOver-EraseBytes-
+#279	NEW    cov: 989 ft: 2394 corp: 56/202Kb lim: 4096 exec/s: 0 rss: 105Mb L: 4096/4096 MS: 2 ShuffleBytes-ChangeBit-
+#283	REDUCE cov: 989 ft: 2394 corp: 56/202Kb lim: 4096 exec/s: 0 rss: 105Mb L: 55/4096 MS: 4 ChangeBit-ManualDict-CopyPart-EraseBytes- DE: "user.baz"-
+#288	NEW    cov: 994 ft: 2408 corp: 57/203Kb lim: 4096 exec/s: 0 rss: 105Mb L: 1091/4096 MS: 5 ChangeByte-CrossOver-ChangeBinInt-CMP-ShuffleBytes- DE: "bigs"-
+#300	DONE   cov: 994 ft: 2408 corp: 57/203Kb lim: 4096 exec/s: 0 rss: 105Mb
+###### Recommended dictionary. ######
+"\000\000\000r" # Uses: 4
+"\000\000\000\000" # Uses: 2
+"\003\000" # Uses: 1
+"bigs" # Uses: 0
+###### End of recommended dictionary. ######
+Done 300 runs in 0 second(s)

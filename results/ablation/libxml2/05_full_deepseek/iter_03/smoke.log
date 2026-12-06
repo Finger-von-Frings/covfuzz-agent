@@ -1,0 +1,97 @@
+
+Dictionary: 7 entries
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 17
+INFO: Loaded 1 modules   (44385 inline 8-bit counters): 44385 [0x6470695297e0, 0x647069534541), 
+INFO: Loaded 1 PC tables (44385 PCs): 44385 [0x647069534548,0x6470695e1b58), 
+INFO:       38 files found in /home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/05_full_deepseek/iter_03/smoke_corpus
+INFO: seed corpus: files: 38 min: 10b max: 507b total: 2314b rss: 84Mb
+#44	INITED cov: 3585 ft: 7536 corp: 29/1832b exec/s: 0 rss: 84Mb
+#46	NEW    cov: 3589 ft: 7543 corp: 30/1843b lim: 507 exec/s: 0 rss: 84Mb L: 11/507 MS: 1 InsertByte-
+#47	NEW    cov: 3589 ft: 7559 corp: 31/1853b lim: 507 exec/s: 0 rss: 84Mb L: 10/507 MS: 1 EraseBytes-
+#48	NEW    cov: 3612 ft: 7584 corp: 32/1914b lim: 507 exec/s: 0 rss: 84Mb L: 61/507 MS: 1 CrossOver-
+#49	NEW    cov: 3620 ft: 7597 corp: 33/1953b lim: 507 exec/s: 0 rss: 84Mb L: 39/507 MS: 1 EraseBytes-
+#50	NEW    cov: 3633 ft: 7663 corp: 34/2012b lim: 507 exec/s: 0 rss: 84Mb L: 59/507 MS: 1 ChangeBit-
+	NEW_FUNC[1/1]: 0x64706917b780 in xmlParse3986Fragment agent_build_cache/build/./libxml2/uri.c:267
+#51	NEW    cov: 3657 ft: 7697 corp: 35/2088b lim: 507 exec/s: 0 rss: 84Mb L: 76/507 MS: 1 InsertByte-
+#52	NEW    cov: 3658 ft: 7824 corp: 36/2265b lim: 507 exec/s: 0 rss: 84Mb L: 177/507 MS: 1 ShuffleBytes-
+#54	NEW    cov: 3666 ft: 7835 corp: 37/2276b lim: 507 exec/s: 0 rss: 84Mb L: 11/507 MS: 1 EraseBytes-
+	NEW_FUNC[1/2]: 0x6470690c0010 in xmlParseNmtoken agent_build_cache/build/./libxml2/parser.c:3417
+	NEW_FUNC[2/2]: 0x64706911c460 in xmlCtxtErrIO agent_build_cache/build/./libxml2/parserInternals.c:221
+#55	NEW    cov: 3718 ft: 7938 corp: 38/2452b lim: 507 exec/s: 0 rss: 84Mb L: 176/507 MS: 1 InsertRepeatedBytes-
+#57	NEW    cov: 3718 ft: 7959 corp: 39/2629b lim: 507 exec/s: 0 rss: 84Mb L: 177/507 MS: 1 ChangeBit-
+#58	NEW    cov: 3718 ft: 7963 corp: 40/2668b lim: 507 exec/s: 0 rss: 84Mb L: 39/507 MS: 1 CopyPart-
+	NEW_FUNC[1/1]: 0x6470690b8fb0 in xmlFatalErrMsg agent_build_cache/build/./libxml2/parser.c:259
+#59	NEW    cov: 3731 ft: 7982 corp: 41/2692b lim: 507 exec/s: 0 rss: 84Mb L: 24/507 MS: 1 EraseBytes-
+#61	NEW    cov: 3734 ft: 8003 corp: 42/2743b lim: 507 exec/s: 0 rss: 84Mb L: 51/507 MS: 1 InsertByte-
+	NEW_FUNC[1/1]: 0x64706910d500 in xmlUTF8MultibyteLen agent_build_cache/build/./libxml2/parser.c:818
+#62	NEW    cov: 3747 ft: 8055 corp: 43/2862b lim: 507 exec/s: 0 rss: 84Mb L: 119/507 MS: 1 InsertRepeatedBytes-
+	NEW_FUNC[1/3]: 0x647069121420 in xmlSwitchEncoding agent_build_cache/build/./libxml2/parserInternals.c:1263
+	NEW_FUNC[2/3]: 0x6470693b3110 in xmlLookupCharEncodingHandler agent_build_cache/build/./libxml2/encoding.c:986
+#69	NEW    cov: 3758 ft: 8066 corp: 44/2886b lim: 507 exec/s: 0 rss: 84Mb L: 24/507 MS: 1 EraseBytes-
+#70	NEW    cov: 3764 ft: 8074 corp: 45/2945b lim: 507 exec/s: 0 rss: 84Mb L: 59/507 MS: 1 CMP- DE: "-->"-
+#73	NEW    cov: 3777 ft: 8093 corp: 46/3265b lim: 507 exec/s: 0 rss: 84Mb L: 320/507 MS: 3 InsertByte-CopyPart-InsertRepeatedBytes-
+#78	NEW    cov: 3778 ft: 8094 corp: 47/3418b lim: 507 exec/s: 0 rss: 84Mb L: 153/507 MS: 4 InsertRepeatedBytes-InsertByte-InsertByte-InsertByte-
+#84	NEW    cov: 3779 ft: 8095 corp: 48/3471b lim: 507 exec/s: 0 rss: 84Mb L: 53/507 MS: 1 PersAutoDict- DE: "-->"-
+#85	NEW    cov: 3788 ft: 8105 corp: 49/3520b lim: 507 exec/s: 0 rss: 84Mb L: 49/507 MS: 1 ManualDict- DE: "<![CDATA["-
+#92	NEW    cov: 3789 ft: 8106 corp: 50/3585b lim: 507 exec/s: 0 rss: 84Mb L: 65/507 MS: 1 InsertRepeatedBytes-
+#94	NEW    cov: 3790 ft: 8109 corp: 51/3613b lim: 507 exec/s: 0 rss: 84Mb L: 28/507 MS: 1 EraseBytes-
+#95	NEW    cov: 3791 ft: 8110 corp: 52/3653b lim: 507 exec/s: 0 rss: 84Mb L: 40/507 MS: 1 InsertByte-
+#105	REDUCE cov: 3791 ft: 8110 corp: 52/3644b lim: 507 exec/s: 0 rss: 84Mb L: 144/507 MS: 4 ChangeBinInt-ShuffleBytes-CMP-EraseBytes- DE: "-->"-
+#106	NEW    cov: 3794 ft: 8113 corp: 53/3654b lim: 507 exec/s: 0 rss: 84Mb L: 10/507 MS: 1 ChangeBinInt-
+#114	NEW    cov: 3796 ft: 8127 corp: 54/3691b lim: 507 exec/s: 0 rss: 84Mb L: 37/507 MS: 1 CopyPart-
+#120	NEW    cov: 3797 ft: 8129 corp: 55/3733b lim: 507 exec/s: 0 rss: 84Mb L: 42/507 MS: 1 CrossOver-
+#131	NEW    cov: 3800 ft: 8135 corp: 56/3800b lim: 507 exec/s: 0 rss: 84Mb L: 67/507 MS: 1 CMP- DE: "\001\000\000\000\000\000\000\000"-
+#139	NEW    cov: 3807 ft: 8143 corp: 57/4267b lim: 507 exec/s: 0 rss: 84Mb L: 467/507 MS: 3 EraseBytes-PersAutoDict-ManualDict- DE: "-->"-"]]>"-
+#140	NEW    cov: 3807 ft: 8144 corp: 58/4452b lim: 507 exec/s: 0 rss: 84Mb L: 185/507 MS: 1 CrossOver-
+#142	NEW    cov: 3812 ft: 8170 corp: 59/4508b lim: 507 exec/s: 0 rss: 84Mb L: 56/507 MS: 1 ChangeByte-
+	NEW_FUNC[1/2]: 0x6470692013d0 in xmlTextReaderSchemaValidateCtxt agent_build_cache/build/./libxml2/xmlreader.c:4312
+	NEW_FUNC[2/2]: 0x647069201400 in xmlTextReaderSchemaValidateInternal agent_build_cache/build/./libxml2/xmlreader.c:4204
+#144	NEW    cov: 3826 ft: 8205 corp: 60/4537b lim: 507 exec/s: 0 rss: 84Mb L: 29/507 MS: 2 CMP-CMP- DE: "\001\000\000\002"-"\000\000\000\004"-
+#145	NEW    cov: 3827 ft: 8206 corp: 61/4570b lim: 507 exec/s: 0 rss: 84Mb L: 33/507 MS: 1 PersAutoDict- DE: "<![CDATA["-
+#157	NEW    cov: 3828 ft: 8209 corp: 62/4629b lim: 507 exec/s: 0 rss: 84Mb L: 59/507 MS: 1 CrossOver-
+#159	REDUCE cov: 3828 ft: 8209 corp: 62/4618b lim: 507 exec/s: 0 rss: 84Mb L: 22/507 MS: 2 InsertByte-EraseBytes-
+#163	REDUCE cov: 3828 ft: 8209 corp: 62/4612b lim: 507 exec/s: 0 rss: 84Mb L: 36/507 MS: 4 CMP-CMP-ChangeBinInt-EraseBytes- DE: "\000\000\000\000"-"D\000"-
+#166	NEW    cov: 3829 ft: 8210 corp: 63/4732b lim: 507 exec/s: 0 rss: 84Mb L: 120/507 MS: 3 ChangeBinInt-ShuffleBytes-InsertByte-
+#172	NEW    cov: 3829 ft: 8228 corp: 64/4868b lim: 507 exec/s: 0 rss: 84Mb L: 136/507 MS: 5 CrossOver-ManualDict-ManualDict-ShuffleBytes-EraseBytes- DE: "]]>"-"]]>"-
+#173	NEW    cov: 3829 ft: 8230 corp: 65/4904b lim: 507 exec/s: 0 rss: 84Mb L: 36/507 MS: 1 InsertByte-
+#176	NEW    cov: 3833 ft: 8234 corp: 66/4938b lim: 507 exec/s: 0 rss: 84Mb L: 34/507 MS: 2 InsertByte-InsertRepeatedBytes-
+#183	NEW    cov: 3834 ft: 8236 corp: 67/4978b lim: 507 exec/s: 0 rss: 84Mb L: 40/507 MS: 1 InsertByte-
+#185	NEW    cov: 3842 ft: 8245 corp: 68/4983b lim: 507 exec/s: 0 rss: 84Mb L: 5/507 MS: 2 ChangeBit-EraseBytes-
+#192	NEW    cov: 3842 ft: 8253 corp: 69/5043b lim: 507 exec/s: 0 rss: 84Mb L: 60/507 MS: 1 EraseBytes-
+#194	NEW    cov: 3843 ft: 8264 corp: 70/5106b lim: 507 exec/s: 0 rss: 84Mb L: 63/507 MS: 1 CopyPart-
+#206	NEW    cov: 3845 ft: 8276 corp: 71/5159b lim: 507 exec/s: 0 rss: 84Mb L: 53/507 MS: 1 CrossOver-
+#210	NEW    cov: 3847 ft: 8288 corp: 72/5341b lim: 507 exec/s: 0 rss: 84Mb L: 182/507 MS: 3 ManualDict-ManualDict-ManualDict- DE: "]]>"-"&amp;"-"<root>"-
+#213	NEW    cov: 3847 ft: 8299 corp: 73/5848b lim: 507 exec/s: 0 rss: 84Mb L: 507/507 MS: 2 ChangeByte-PersAutoDict- DE: "<root>"-
+#214	NEW    cov: 3847 ft: 8306 corp: 74/5876b lim: 507 exec/s: 0 rss: 84Mb L: 28/507 MS: 1 ShuffleBytes-
+#217	NEW    cov: 3847 ft: 8308 corp: 75/5938b lim: 507 exec/s: 0 rss: 84Mb L: 62/507 MS: 3 ChangeBit-CopyPart-ManualDict- DE: "]]>"-
+#218	REDUCE cov: 3847 ft: 8308 corp: 75/5923b lim: 507 exec/s: 0 rss: 84Mb L: 21/507 MS: 1 EraseBytes-
+#230	NEW    cov: 3847 ft: 8311 corp: 76/5928b lim: 507 exec/s: 0 rss: 84Mb L: 5/507 MS: 1 ChangeBinInt-
+#243	NEW    cov: 3851 ft: 8329 corp: 77/6226b lim: 507 exec/s: 0 rss: 84Mb L: 298/507 MS: 3 ManualDict-InsertRepeatedBytes-InsertRepeatedBytes- DE: "]]>"-
+#244	NEW    cov: 3851 ft: 8334 corp: 78/6347b lim: 507 exec/s: 0 rss: 84Mb L: 121/507 MS: 1 InsertRepeatedBytes-
+#248	NEW    cov: 3853 ft: 8336 corp: 79/6443b lim: 507 exec/s: 0 rss: 84Mb L: 96/507 MS: 4 CopyPart-EraseBytes-CopyPart-InsertRepeatedBytes-
+#250	REDUCE cov: 3853 ft: 8336 corp: 79/6418b lim: 507 exec/s: 0 rss: 84Mb L: 482/507 MS: 1 EraseBytes-
+#252	NEW    cov: 3856 ft: 8341 corp: 80/6526b lim: 507 exec/s: 0 rss: 84Mb L: 108/507 MS: 2 ShuffleBytes-CopyPart-
+#254	NEW    cov: 3858 ft: 8348 corp: 81/6530b lim: 507 exec/s: 0 rss: 84Mb L: 4/507 MS: 1 EraseBytes-
+#255	NEW    cov: 3859 ft: 8349 corp: 82/6550b lim: 507 exec/s: 0 rss: 84Mb L: 20/507 MS: 1 ManualDict- DE: "]]>"-
+	NEW_FUNC[1/1]: 0x6470690cdcf0 in xmlFatalErrMsgStr agent_build_cache/build/./libxml2/parser.c:348
+#272	NEW    cov: 3861 ft: 8351 corp: 83/6610b lim: 507 exec/s: 0 rss: 84Mb L: 60/507 MS: 1 ChangeByte-
+#274	NEW    cov: 3861 ft: 8352 corp: 84/6644b lim: 507 exec/s: 0 rss: 84Mb L: 34/507 MS: 1 CMP- DE: ";\320\250\254"-
+#285	REDUCE cov: 3863 ft: 8364 corp: 85/6921b lim: 507 exec/s: 0 rss: 84Mb L: 277/507 MS: 5 CopyPart-ChangeBit-CMP-CopyPart-ChangeBinInt- DE: "\000\341\365\005\000\000\000\000"-
+#286	NEW    cov: 3863 ft: 8365 corp: 86/6980b lim: 507 exec/s: 0 rss: 84Mb L: 59/507 MS: 1 ChangeByte-
+#287	NEW    cov: 3864 ft: 8382 corp: 87/7248b lim: 507 exec/s: 0 rss: 84Mb L: 268/507 MS: 1 CrossOver-
+#295	NEW    cov: 3864 ft: 8384 corp: 88/7361b lim: 507 exec/s: 0 rss: 84Mb L: 113/507 MS: 3 CopyPart-PersAutoDict-CrossOver- DE: "-->"-
+#297	NEW    cov: 3865 ft: 8386 corp: 89/7394b lim: 507 exec/s: 0 rss: 84Mb L: 33/507 MS: 1 ManualDict- DE: "xmlns:"-
+#299	NEW    cov: 3867 ft: 8396 corp: 90/7461b lim: 507 exec/s: 0 rss: 84Mb L: 67/507 MS: 2 ChangeASCIIInt-ChangeBinInt-
+#300	DONE   cov: 3867 ft: 8396 corp: 90/7461b lim: 507 exec/s: 0 rss: 84Mb
+###### Recommended dictionary. ######
+"-->" # Uses: 9
+"\001\000\000\000\000\000\000\000" # Uses: 0
+"\001\000\000\002" # Uses: 1
+"\000\000\000\004" # Uses: 2
+"\000\000\000\000" # Uses: 1
+"D\000" # Uses: 0
+";\320\250\254" # Uses: 1
+"\000\341\365\005\000\000\000\000" # Uses: 0
+###### End of recommended dictionary. ######
+Done 300 runs in 0 second(s)

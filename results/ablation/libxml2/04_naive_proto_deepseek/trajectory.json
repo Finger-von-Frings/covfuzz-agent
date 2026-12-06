@@ -1,0 +1,112 @@
+{
+  "target": "libxml2",
+  "mode": "naive_agent",
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "runs_per_eval": 15000,
+  "seed": 17,
+  "max_iterations": 2,
+  "total_wall_sec": 72.8,
+  "total_llm_tokens": 25426,
+  "baseline_line_pct": 21.51,
+  "baseline_function_pct": 19.01,
+  "baseline_branch_pct": 18.97,
+  "final_line_pct": 21.51,
+  "final_lines_covered": 737,
+  "final_lines_total": 3426,
+  "final_function_pct": 19.01,
+  "final_functions_covered": 23,
+  "final_functions_total": 121,
+  "final_region_pct": 24.31,
+  "final_branch_pct": 18.97,
+  "final_branches_covered": 426,
+  "final_branches_total": 2246,
+  "final_per_file": [
+    {
+      "filename": "xmlreader.c",
+      "lines_total": 3426,
+      "lines_covered": 737,
+      "line_pct": 21.51,
+      "functions_total": 121,
+      "functions_covered": 23,
+      "function_pct": 19.01,
+      "regions_total": 2875,
+      "regions_covered": 699,
+      "region_pct": 24.31,
+      "branches_total": 2246,
+      "branches_covered": 426,
+      "branch_pct": 18.97
+    }
+  ],
+  "best_artifact_dir": "/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/04_naive_proto_deepseek/best_suite",
+  "iterations": [
+    {
+      "iteration": 1,
+      "compile_first_try_ok": false,
+      "final_smoke_ok": false,
+      "repair_attempts": [
+        {
+          "attempt": 1,
+          "failure_kind": "COMPILE_ERROR",
+          "diagnostics_excerpt": "/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libxml2/fuzz/driver.c:90:46: error: incompatible function pointer types passing 'void (void *, const char *, int, xmlTextReaderLocatorPtr)' (aka 'void (void *, const char *, int, void *)') to parameter of type 'xmlTextReaderErrorFunc' (aka 'void (*)(void *, const char *, xmlParserSeverities, void *)') [-Wincompatible-function-pointer-types]",
+          "compile_sec": 0.045,
+          "llm_tokens": 9625,
+          "llm_latency_sec": 5.497
+        }
+      ],
+      "generated_seeds": 10,
+      "llm_prompt_tokens": 11317,
+      "llm_completion_tokens": 4751,
+      "llm_latency_sec": 12.667,
+      "fuzz_wall_sec": 0.0,
+      "max_cov_edges": 0,
+      "line_pct": 0.0,
+      "lines_covered": 0,
+      "lines_total": 0,
+      "function_pct": 0.0,
+      "functions_covered": 0,
+      "functions_total": 0,
+      "region_pct": 0.0,
+      "branch_pct": 0.0,
+      "branches_covered": 0,
+      "branches_total": 0,
+      "per_file": [],
+      "kept_as_best": false,
+      "notes": "Failed after 1 repair attempts (TARGET_CRASH)."
+    },
+    {
+      "iteration": 2,
+      "compile_first_try_ok": false,
+      "final_smoke_ok": false,
+      "repair_attempts": [
+        {
+          "attempt": 1,
+          "failure_kind": "COMPILE_ERROR",
+          "diagnostics_excerpt": "/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libxml2/fuzz/driver.c:50:46: error: incompatible function pointer types passing 'void (void *, const char *, ...)' to parameter of type 'xmlTextReaderErrorFunc' (aka 'void (*)(void *, const char *, xmlParserSeverities, void *)') [-Wincompatible-function-pointer-types]\n/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libxml2/fuzz/driver.c:51:56: error: incompatible fu",
+          "compile_sec": 0.05,
+          "llm_tokens": 6032,
+          "llm_latency_sec": 3.937
+        }
+      ],
+      "generated_seeds": 5,
+      "llm_prompt_tokens": 6125,
+      "llm_completion_tokens": 3233,
+      "llm_latency_sec": 8.917,
+      "fuzz_wall_sec": 0.0,
+      "max_cov_edges": 0,
+      "line_pct": 0.0,
+      "lines_covered": 0,
+      "lines_total": 0,
+      "function_pct": 0.0,
+      "functions_covered": 0,
+      "functions_total": 0,
+      "region_pct": 0.0,
+      "branch_pct": 0.0,
+      "branches_covered": 0,
+      "branches_total": 0,
+      "per_file": [],
+      "kept_as_best": false,
+      "notes": "Failed after 1 repair attempts (TARGET_OR_UNKNOWN_CRASH)."
+    }
+  ]
+}

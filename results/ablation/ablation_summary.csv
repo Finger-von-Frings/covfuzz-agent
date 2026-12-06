@@ -1,0 +1,13 @@
+target,exp_id,label,mode,model,lines_covered,lines_total,line_pct,functions_covered,functions_total,function_pct,branches_covered,branches_total,branch_pct,region_pct,total_llm_tokens,total_wall_sec
+libxml2,01_baseline,B0: Course Starter Baseline,baseline,starter-baseline,742,3426,21.66,23,121,19.01,430,2246,19.15,24.45,0,2.13
+libxml2,02_oneshot_deepseek,A1: One-Shot LLM (No Cov Feedback),oneshot,deepseek-chat,1657,3426,48.37,81,121,66.94,970,2246,43.19,53.77,10777,23.49
+libxml2,03_harness_only_deepseek,A2: Iterative Harness-Only (No Seed/Dict Gen),harness_only,deepseek-chat,1441,3426,42.06,81,121,66.94,758,2246,33.75,44.87,119050,115.44
+libxml2,04_naive_proto_deepseek,P0: Pre-Improvement Naive Agent (Raw Seeds / No Triage),naive_agent,deepseek-chat,737,3426,21.51,23,121,19.01,426,2246,18.97,24.31,25426,72.8
+libxml2,05_full_deepseek,Full: CovFuzzAgent (DeepSeek-Chat),full,deepseek-chat,1701,3426,49.65,83,121,68.6,1009,2246,44.92,54.96,193791,179.96
+libxml2,06_full_qwen3_4b,ModelComp: CovFuzzAgent (Local Qwen3-4B),full,qwen3:4b-instruct,736,3426,21.48,23,121,19.01,422,2246,18.79,24.24,60860,456.59
+libarchive,01_baseline,B0: Course Starter Baseline,baseline,starter-baseline,1048,3656,28.67,52,111,46.85,388,1830,21.2,26.63,0,33.73
+libarchive,02_oneshot_deepseek,A1: One-Shot LLM (No Cov Feedback),oneshot,deepseek-chat,1958,3656,53.56,82,111,73.87,829,1830,45.3,54.6,11128,24.78
+libarchive,03_harness_only_deepseek,A2: Iterative Harness-Only (No Seed/Dict Gen),harness_only,deepseek-chat,1048,3656,28.67,52,111,46.85,388,1830,21.2,26.63,71256,65.06
+libarchive,04_naive_proto_deepseek,P0: Pre-Improvement Naive Agent (Raw Seeds / No Triage),naive_agent,deepseek-chat,1048,3656,28.67,52,111,46.85,388,1830,21.2,26.63,21042,44.21
+libarchive,05_full_deepseek,Full: CovFuzzAgent (DeepSeek-Chat),full,deepseek-chat,1642,3656,44.91,76,111,68.47,635,1830,34.7,43.04,82705,87.87
+libarchive,06_full_qwen3_4b,ModelComp: CovFuzzAgent (Local Qwen3-4B),full,qwen3:4b-instruct,1048,3656,28.67,52,111,46.85,388,1830,21.2,26.63,63563,541.18

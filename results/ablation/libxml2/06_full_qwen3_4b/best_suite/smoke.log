@@ -1,0 +1,44 @@
+
+Dictionary: 7 entries
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 17
+INFO: Loaded 1 modules   (44151 inline 8-bit counters): 44151 [0x580bb8917f50, 0x580bb8922bc7), 
+INFO: Loaded 1 PC tables (44151 PCs): 44151 [0x580bb8922bc8,0x580bb89cf338), 
+INFO:        3 files found in /home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/06_full_qwen3_4b/iter_00_baseline/smoke_corpus
+INFO: seed corpus: files: 3 min: 59b max: 75b total: 201b rss: 84Mb
+#5	INITED cov: 967 ft: 1193 corp: 3/201b exec/s: 0 rss: 84Mb
+	NEW_FUNC[1/13]: 0x580bb864e300 in xmlIsCatastrophicError agent_build_cache/build/./libxml2/error.c:38
+	NEW_FUNC[2/13]: 0x580bb8650a00 in xmlResetError agent_build_cache/build/./libxml2/error.c:951
+#7	NEW    cov: 1039 ft: 1332 corp: 4/260b lim: 75 exec/s: 0 rss: 84Mb L: 59/75 MS: 1 ChangeByte-
+#8	NEW    cov: 1044 ft: 1341 corp: 5/319b lim: 75 exec/s: 0 rss: 84Mb L: 59/75 MS: 1 ShuffleBytes-
+#9	NEW    cov: 1045 ft: 1344 corp: 6/386b lim: 75 exec/s: 0 rss: 84Mb L: 67/75 MS: 1 ChangeASCIIInt-
+	NEW_FUNC[1/1]: 0x580bb8698ec0 in xmlFatalErrMsgStrIntStr agent_build_cache/build/./libxml2/parser.c:332
+#11	NEW    cov: 1073 ft: 1438 corp: 7/441b lim: 75 exec/s: 0 rss: 84Mb L: 55/75 MS: 1 EraseBytes-
+	NEW_FUNC[1/1]: 0x580bb86c2360 in xmlFatalErr agent_build_cache/build/./libxml2/parserInternals.c:481
+#13	NEW    cov: 1089 ft: 1510 corp: 8/503b lim: 75 exec/s: 0 rss: 84Mb L: 62/75 MS: 1 CrossOver-
+	NEW_FUNC[1/2]: 0x580bb8661f30 in xmlIsNameChar agent_build_cache/build/./libxml2/parser.c:3068
+	NEW_FUNC[2/2]: 0x580bb8662c90 in xmlIsNameStartChar agent_build_cache/build/./libxml2/parser.c:3060
+#14	NEW    cov: 1125 ft: 1604 corp: 9/578b lim: 75 exec/s: 0 rss: 84Mb L: 75/75 MS: 1 ChangeBinInt-
+#15	NEW    cov: 1153 ft: 1677 corp: 10/637b lim: 75 exec/s: 0 rss: 84Mb L: 59/75 MS: 1 ChangeByte-
+#18	NEW    cov: 1158 ft: 1714 corp: 11/685b lim: 75 exec/s: 0 rss: 84Mb L: 48/75 MS: 3 CrossOver-ChangeByte-CrossOver-
+#19	NEW    cov: 1158 ft: 1715 corp: 12/754b lim: 75 exec/s: 0 rss: 84Mb L: 69/75 MS: 1 InsertRepeatedBytes-
+#21	NEW    cov: 1158 ft: 1718 corp: 13/829b lim: 75 exec/s: 0 rss: 84Mb L: 75/75 MS: 1 ChangeASCIIInt-
+#22	NEW    cov: 1165 ft: 1728 corp: 14/884b lim: 75 exec/s: 0 rss: 84Mb L: 55/75 MS: 1 ChangeByte-
+	NEW_FUNC[1/2]: 0x580bb86b2030 in xmlUTF8MultibyteLen agent_build_cache/build/./libxml2/parser.c:818
+	NEW_FUNC[2/2]: 0x580bb86b2580 in xmlSBufAddString agent_build_cache/build/./libxml2/parser.c:719
+#24	NEW    cov: 1210 ft: 1853 corp: 15/959b lim: 75 exec/s: 0 rss: 84Mb L: 75/75 MS: 1 CopyPart-
+#26	NEW    cov: 1213 ft: 1902 corp: 16/1018b lim: 75 exec/s: 0 rss: 84Mb L: 59/75 MS: 1 ChangeBit-
+#28	NEW    cov: 1214 ft: 1952 corp: 17/1093b lim: 75 exec/s: 0 rss: 84Mb L: 75/75 MS: 2 ChangeASCIIInt-CopyPart-
+#32	NEW    cov: 1232 ft: 1982 corp: 18/1148b lim: 75 exec/s: 0 rss: 84Mb L: 55/75 MS: 4 ShuffleBytes-ChangeBinInt-EraseBytes-EraseBytes-
+#33	NEW    cov: 1235 ft: 1993 corp: 19/1208b lim: 75 exec/s: 0 rss: 84Mb L: 60/75 MS: 1 InsertByte-
+#35	NEW    cov: 1235 ft: 1995 corp: 20/1283b lim: 75 exec/s: 0 rss: 84Mb L: 75/75 MS: 1 ChangeBit-
+#36	NEW    cov: 1236 ft: 1996 corp: 21/1349b lim: 75 exec/s: 0 rss: 84Mb L: 66/75 MS: 1 ManualDict- DE: "</root>"-
+#41	NEW    cov: 1240 ft: 2018 corp: 22/1416b lim: 75 exec/s: 0 rss: 84Mb L: 67/75 MS: 5 ChangeBinInt-InsertRepeatedBytes-CrossOver-InsertByte-ShuffleBytes-
+	NEW_FUNC[1/1]: 0x580bb8664b40 in xmlParseNmtoken agent_build_cache/build/./libxml2/parser.c:3417
+#43	NEW    cov: 1254 ft: 2081 corp: 23/1491b lim: 75 exec/s: 0 rss: 84Mb L: 75/75 MS: 1 CrossOver-
+#44	NEW    cov: 1256 ft: 2086 corp: 24/1566b lim: 75 exec/s: 0 rss: 84Mb L: 75/75 MS: 1 ChangeByte-
+#47	NEW    cov: 1257 ft: 2088 corp: 25/1622b lim: 75 exec/s: 0 rss: 84Mb L: 56/75 MS: 3 CrossOver-ShuffleBytes-EraseBytes-
+#48	NEW    cov: 1258 ft: 2110 corp: 26/1637b lim: 75 exec/s: 0 rss: 84Mb L: 15/75 MS: 1 CrossOver-
+#50	NEW    cov: 1258 ft: 2120 corp: 27/1695b lim: 75 exec/s: 0 rss: 84Mb L: 58/75 MS: 2 ChangeASCIIInt-CopyPart-
+#50	DONE   cov: 1258 ft: 2120 corp: 27/1695b lim: 75 exec/s: 0 rss: 84Mb
+Done 50 runs in 0 second(s)

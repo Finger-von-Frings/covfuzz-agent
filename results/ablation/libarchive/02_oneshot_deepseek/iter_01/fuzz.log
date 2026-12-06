@@ -1,0 +1,86 @@
+
+Dictionary: 5 entries
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 17
+INFO: Loaded 1 modules   (12759 inline 8-bit counters): 12759 [0x60dd45a871b0, 0x60dd45a8a387), 
+INFO: Loaded 1 PC tables (12759 PCs): 12759 [0x60dd45a8a388,0x60dd45abc0f8), 
+INFO:       38 files found in /home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libarchive/02_oneshot_deepseek/iter_01/eval_corpus
+INFO: seed corpus: files: 38 min: 4b max: 10240b total: 165910b rss: 86Mb
+#39	INITED cov: 1111 ft: 2277 corp: 30/112Kb exec/s: 0 rss: 86Mb
+#40	NEW    cov: 1111 ft: 2300 corp: 31/112Kb lim: 4096 exec/s: 0 rss: 86Mb L: 5/4096 MS: 1 InsertByte-
+#42	NEW    cov: 1112 ft: 2316 corp: 32/112Kb lim: 4096 exec/s: 0 rss: 86Mb L: 4/4096 MS: 2 EraseBytes-ShuffleBytes-
+#45	NEW    cov: 1113 ft: 2320 corp: 33/114Kb lim: 4096 exec/s: 0 rss: 86Mb L: 2588/4096 MS: 3 ChangeBinInt-ChangeByte-EraseBytes-
+#46	NEW    cov: 1114 ft: 2329 corp: 34/118Kb lim: 4096 exec/s: 0 rss: 86Mb L: 4096/4096 MS: 1 ChangeBit-
+#50	NEW    cov: 1120 ft: 2341 corp: 35/122Kb lim: 4096 exec/s: 0 rss: 86Mb L: 4096/4096 MS: 4 ChangeByte-ChangeByte-ChangeByte-ChangeBinInt-
+#51	NEW    cov: 1120 ft: 2346 corp: 36/122Kb lim: 4096 exec/s: 0 rss: 86Mb L: 5/4096 MS: 1 InsertByte-
+#52	NEW    cov: 1120 ft: 2355 corp: 37/125Kb lim: 4096 exec/s: 0 rss: 86Mb L: 3028/4096 MS: 1 EraseBytes-
+#53	REDUCE cov: 1120 ft: 2355 corp: 37/125Kb lim: 4096 exec/s: 0 rss: 86Mb L: 4034/4096 MS: 1 EraseBytes-
+#56	NEW    cov: 1120 ft: 2358 corp: 38/129Kb lim: 4096 exec/s: 0 rss: 86Mb L: 4096/4096 MS: 3 ChangeASCIIInt-ShuffleBytes-CopyPart-
+#59	NEW    cov: 1121 ft: 2359 corp: 39/132Kb lim: 4096 exec/s: 0 rss: 86Mb L: 3291/4096 MS: 3 ChangeBit-CopyPart-EraseBytes-
+#63	NEW    cov: 1122 ft: 2368 corp: 40/136Kb lim: 4096 exec/s: 0 rss: 86Mb L: 3475/4096 MS: 4 ChangeBinInt-ChangeBit-CopyPart-EraseBytes-
+#64	NEW    cov: 1124 ft: 2379 corp: 41/136Kb lim: 4096 exec/s: 0 rss: 86Mb L: 5/4096 MS: 1 ChangeBinInt-
+#70	NEW    cov: 1124 ft: 2385 corp: 42/140Kb lim: 4096 exec/s: 0 rss: 86Mb L: 4096/4096 MS: 1 ChangeBit-
+#77	NEW    cov: 1129 ft: 2402 corp: 43/140Kb lim: 4096 exec/s: 0 rss: 86Mb L: 18/4096 MS: 2 ChangeBinInt-ManualDict- DE: "ustar\000"-
+#83	NEW    cov: 1131 ft: 2404 corp: 44/144Kb lim: 4096 exec/s: 0 rss: 86Mb L: 4096/4096 MS: 1 ChangeByte-
+#89	NEW    cov: 1131 ft: 2405 corp: 45/148Kb lim: 4096 exec/s: 0 rss: 86Mb L: 4096/4096 MS: 1 CMP- DE: "070727"-
+... (674 lines omitted) ...
+"\177ELF" # Uses: 19
+"\001@" # Uses: 28
+"\375\377\000\000" # Uses: 19
+"gnu_s" # Uses: 32
+"#mtree" # Uses: 28
+"\037\000\000\000\000\000\000\000" # Uses: 29
+"!\000000" # Uses: 19
+"\012\000\000\000" # Uses: 28
+"b\000w0" # Uses: 19
+"\011\000\000\000" # Uses: 23
+"\000\000\000\000\000\000\000\034" # Uses: 16
+"\000\000\000\000\000\000\000@" # Uses: 18
+"CP932" # Uses: 19
+"\001\000" # Uses: 10
+"\000\000\000\000\000\000\000\000" # Uses: 15
+"\016\000\000\000\000\000\000\000" # Uses: 20
+"\376\377\377\377" # Uses: 15
+"PK\005\006" # Uses: 27
+"!<arch>\012" # Uses: 23
+"\\\024\000\000" # Uses: 16
+"\027\014\000\000\000\000\000\000" # Uses: 14
+"\022\000\000\000\000\000\000\000" # Uses: 17
+"hello" # Uses: 10
+"\003\000" # Uses: 9
+"\001\000\000\000\000\000\000\003" # Uses: 11
+"UTF16BE" # Uses: 20
+"070702" # Uses: 22
+"Rar!\032\007\001\000" # Uses: 17
+"\024\000\000\000\000\000\000\000" # Uses: 14
+"MSCF" # Uses: 12
+"\001\000\000\001" # Uses: 10
+"\377\377\377\032" # Uses: 9
+"Rar!\032\007\000" # Uses: 11
+"\000\000\000\001" # Uses: 12
+"@\000\000\000\000\000\000\000" # Uses: 9
+"7z\274\257'\034" # Uses: 9
+"PaxH" # Uses: 5
+"\347\377\377\377" # Uses: 7
+"070701" # Uses: 14
+"\306\260\336\000" # Uses: 7
+"gnu_spar" # Uses: 5
+"?\000\000\000\000\000\000\000" # Uses: 5
+"WARC/" # Uses: 7
+"$\030" # Uses: 4
+"\377\377\377\377\377\377\377#" # Uses: 9
+"'\034\377\377" # Uses: 1
+"\37700007" # Uses: 5
+"offset" # Uses: 11
+"A\000\000\000\000\000\000\000" # Uses: 7
+"\377\377\377\377\377\377\377\005" # Uses: 2
+"\377\377\377\377\377\377\377?" # Uses: 8
+"ANSI_X3" # Uses: 3
+"\000\000\000\334" # Uses: 2
+"\377\377\377\377\377\377\377\377" # Uses: 1
+"\004\000\000\000" # Uses: 3
+"\001\000\000\000\000\000\000\005" # Uses: 1
+"\011\000\000\000\000\000\000\000" # Uses: 4
+"\000\000\000\000\000\000\000K" # Uses: 1
+###### End of recommended dictionary. ######
+Done 15000 runs in 1 second(s)

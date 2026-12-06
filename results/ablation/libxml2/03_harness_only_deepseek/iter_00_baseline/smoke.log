@@ -1,0 +1,48 @@
+
+Dictionary: 7 entries
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 17
+INFO: Loaded 1 modules   (44151 inline 8-bit counters): 44151 [0x63b5d944ff50, 0x63b5d945abc7), 
+INFO: Loaded 1 PC tables (44151 PCs): 44151 [0x63b5d945abc8,0x63b5d9507338), 
+INFO:        3 files found in /home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/03_harness_only_deepseek/iter_00_baseline/smoke_corpus
+INFO: seed corpus: files: 3 min: 59b max: 75b total: 201b rss: 83Mb
+#5	INITED cov: 968 ft: 1202 corp: 3/201b exec/s: 0 rss: 83Mb
+	NEW_FUNC[1/13]: 0x63b5d9186300 in xmlIsCatastrophicError agent_build_cache/build/./libxml2/error.c:38
+	NEW_FUNC[2/13]: 0x63b5d9188a00 in xmlResetError agent_build_cache/build/./libxml2/error.c:951
+#7	NEW    cov: 1040 ft: 1341 corp: 4/260b lim: 75 exec/s: 0 rss: 83Mb L: 59/75 MS: 1 ChangeByte-
+#8	NEW    cov: 1045 ft: 1349 corp: 5/319b lim: 75 exec/s: 0 rss: 83Mb L: 59/75 MS: 1 ShuffleBytes-
+#9	NEW    cov: 1045 ft: 1350 corp: 6/386b lim: 75 exec/s: 0 rss: 83Mb L: 67/75 MS: 1 ChangeASCIIInt-
+	NEW_FUNC[1/1]: 0x63b5d91d0ec0 in xmlFatalErrMsgStrIntStr agent_build_cache/build/./libxml2/parser.c:332
+#11	NEW    cov: 1073 ft: 1443 corp: 7/441b lim: 75 exec/s: 0 rss: 83Mb L: 55/75 MS: 1 EraseBytes-
+	NEW_FUNC[1/1]: 0x63b5d91fa360 in xmlFatalErr agent_build_cache/build/./libxml2/parserInternals.c:481
+#13	NEW    cov: 1089 ft: 1514 corp: 8/503b lim: 75 exec/s: 0 rss: 83Mb L: 62/75 MS: 1 CrossOver-
+	NEW_FUNC[1/2]: 0x63b5d9199f30 in xmlIsNameChar agent_build_cache/build/./libxml2/parser.c:3068
+	NEW_FUNC[2/2]: 0x63b5d919ac90 in xmlIsNameStartChar agent_build_cache/build/./libxml2/parser.c:3060
+#14	NEW    cov: 1128 ft: 1607 corp: 9/578b lim: 75 exec/s: 0 rss: 83Mb L: 75/75 MS: 1 ChangeBinInt-
+#15	NEW    cov: 1156 ft: 1680 corp: 10/637b lim: 75 exec/s: 0 rss: 83Mb L: 59/75 MS: 1 ChangeByte-
+#18	NEW    cov: 1161 ft: 1717 corp: 11/685b lim: 75 exec/s: 0 rss: 83Mb L: 48/75 MS: 3 CrossOver-ChangeByte-CrossOver-
+#19	NEW    cov: 1161 ft: 1719 corp: 12/754b lim: 75 exec/s: 0 rss: 83Mb L: 69/75 MS: 1 InsertRepeatedBytes-
+#21	NEW    cov: 1161 ft: 1721 corp: 13/829b lim: 75 exec/s: 0 rss: 83Mb L: 75/75 MS: 1 ChangeASCIIInt-
+#22	NEW    cov: 1168 ft: 1731 corp: 14/884b lim: 75 exec/s: 0 rss: 83Mb L: 55/75 MS: 1 ChangeByte-
+	NEW_FUNC[1/2]: 0x63b5d91ea030 in xmlUTF8MultibyteLen agent_build_cache/build/./libxml2/parser.c:818
+	NEW_FUNC[2/2]: 0x63b5d91ea580 in xmlSBufAddString agent_build_cache/build/./libxml2/parser.c:719
+#24	NEW    cov: 1213 ft: 1854 corp: 15/959b lim: 75 exec/s: 0 rss: 83Mb L: 75/75 MS: 1 CopyPart-
+#26	NEW    cov: 1216 ft: 1903 corp: 16/1018b lim: 75 exec/s: 0 rss: 83Mb L: 59/75 MS: 1 ChangeBit-
+#27	NEW    cov: 1216 ft: 1904 corp: 17/1085b lim: 75 exec/s: 0 rss: 83Mb L: 67/75 MS: 1 ChangeASCIIInt-
+#29	NEW    cov: 1216 ft: 1912 corp: 18/1145b lim: 75 exec/s: 0 rss: 83Mb L: 60/75 MS: 2 CopyPart-InsertByte-
+#31	NEW    cov: 1216 ft: 2018 corp: 19/1207b lim: 75 exec/s: 0 rss: 83Mb L: 62/75 MS: 1 ManualDict- DE: "xmlns:"-
+#32	NEW    cov: 1218 ft: 2033 corp: 20/1275b lim: 75 exec/s: 0 rss: 83Mb L: 68/75 MS: 1 InsertByte-
+	NEW_FUNC[1/1]: 0x63b5d91aa820 in xmlFatalErrMsgStr agent_build_cache/build/./libxml2/parser.c:348
+#35	NEW    cov: 1230 ft: 2075 corp: 21/1306b lim: 75 exec/s: 0 rss: 83Mb L: 31/75 MS: 2 ChangeBit-CrossOver-
+#38	NEW    cov: 1231 ft: 2078 corp: 22/1366b lim: 75 exec/s: 0 rss: 83Mb L: 60/75 MS: 3 ChangeBit-ChangeBinInt-CrossOver-
+#40	NEW    cov: 1234 ft: 2081 corp: 23/1426b lim: 75 exec/s: 0 rss: 83Mb L: 60/75 MS: 1 InsertByte-
+#41	NEW    cov: 1240 ft: 2091 corp: 24/1489b lim: 75 exec/s: 0 rss: 83Mb L: 63/75 MS: 1 ManualDict- DE: "]]>"-
+#44	NEW    cov: 1240 ft: 2107 corp: 25/1563b lim: 75 exec/s: 0 rss: 83Mb L: 74/75 MS: 2 ChangeBit-InsertRepeatedBytes-
+#46	NEW    cov: 1241 ft: 2111 corp: 26/1636b lim: 75 exec/s: 0 rss: 83Mb L: 73/75 MS: 1 CrossOver-
+	NEW_FUNC[1/2]: 0x63b5d91768a0 in xmlDictQLookup agent_build_cache/build/./libxml2/dict.c:889
+	NEW_FUNC[2/2]: 0x63b5d9177dd0 in xmlDictAddQString agent_build_cache/build/./libxml2/dict.c:199
+#48	NEW    cov: 1259 ft: 2163 corp: 27/1711b lim: 75 exec/s: 0 rss: 83Mb L: 75/75 MS: 1 ShuffleBytes-
+#49	NEW    cov: 1259 ft: 2169 corp: 28/1773b lim: 75 exec/s: 0 rss: 83Mb L: 62/75 MS: 1 CrossOver-
+#50	NEW    cov: 1259 ft: 2170 corp: 29/1847b lim: 75 exec/s: 0 rss: 83Mb L: 74/75 MS: 1 CopyPart-
+#50	DONE   cov: 1259 ft: 2170 corp: 29/1847b lim: 75 exec/s: 0 rss: 83Mb
+Done 50 runs in 0 second(s)

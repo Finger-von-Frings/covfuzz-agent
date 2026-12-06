@@ -1,0 +1,86 @@
+
+Dictionary: 7 entries
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 17
+INFO: Loaded 1 modules   (44151 inline 8-bit counters): 44151 [0x63941e194f50, 0x63941e19fbc7), 
+INFO: Loaded 1 PC tables (44151 PCs): 44151 [0x63941e19fbc8,0x63941e24c338), 
+INFO:        3 files found in /home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/02_oneshot_deepseek/iter_00_baseline/eval_corpus
+INFO: seed corpus: files: 3 min: 59b max: 75b total: 201b rss: 75Mb
+#5	INITED cov: 965 ft: 1190 corp: 3/201b exec/s: 0 rss: 75Mb
+	NEW_FUNC[1/13]: 0x63941decb300 in xmlIsCatastrophicError agent_build_cache/build/./libxml2/error.c:38
+	NEW_FUNC[2/13]: 0x63941decda00 in xmlResetError agent_build_cache/build/./libxml2/error.c:951
+#7	NEW    cov: 1037 ft: 1329 corp: 4/260b lim: 75 exec/s: 0 rss: 75Mb L: 59/75 MS: 1 ChangeByte-
+#8	NEW    cov: 1042 ft: 1335 corp: 5/319b lim: 75 exec/s: 0 rss: 75Mb L: 59/75 MS: 1 ShuffleBytes-
+#9	NEW    cov: 1042 ft: 1346 corp: 6/386b lim: 75 exec/s: 0 rss: 75Mb L: 67/75 MS: 1 ChangeASCIIInt-
+	NEW_FUNC[1/1]: 0x63941df15ec0 in xmlFatalErrMsgStrIntStr agent_build_cache/build/./libxml2/parser.c:332
+#11	NEW    cov: 1070 ft: 1438 corp: 7/441b lim: 75 exec/s: 0 rss: 75Mb L: 55/75 MS: 1 EraseBytes-
+	NEW_FUNC[1/1]: 0x63941df3f360 in xmlFatalErr agent_build_cache/build/./libxml2/parserInternals.c:481
+#13	NEW    cov: 1086 ft: 1512 corp: 8/503b lim: 75 exec/s: 0 rss: 75Mb L: 62/75 MS: 1 CrossOver-
+	NEW_FUNC[1/2]: 0x63941dedef30 in xmlIsNameChar agent_build_cache/build/./libxml2/parser.c:3068
+	NEW_FUNC[2/2]: 0x63941dedfc90 in xmlIsNameStartChar agent_build_cache/build/./libxml2/parser.c:3060
+#14	NEW    cov: 1123 ft: 1600 corp: 9/578b lim: 75 exec/s: 0 rss: 75Mb L: 75/75 MS: 1 ChangeBinInt-
+#15	NEW    cov: 1151 ft: 1674 corp: 10/637b lim: 75 exec/s: 0 rss: 75Mb L: 59/75 MS: 1 ChangeByte-
+#18	NEW    cov: 1156 ft: 1711 corp: 11/685b lim: 75 exec/s: 0 rss: 75Mb L: 48/75 MS: 3 CrossOver-ChangeByte-CrossOver-
+#20	NEW    cov: 1156 ft: 1712 corp: 12/754b lim: 75 exec/s: 0 rss: 75Mb L: 69/75 MS: 2 InsertRepeatedBytes-ChangeByte-
+#22	NEW    cov: 1157 ft: 1714 corp: 13/820b lim: 75 exec/s: 0 rss: 75Mb L: 66/75 MS: 1 EraseBytes-
+... (719 lines omitted) ...
+#14418	NEW    cov: 1801 ft: 3918 corp: 476/22Kb lim: 75 exec/s: 0 rss: 287Mb L: 49/75 MS: 3 InsertRepeatedBytes-ShuffleBytes-ChangeASCIIInt-
+#14508	NEW    cov: 1802 ft: 3923 corp: 477/22Kb lim: 75 exec/s: 0 rss: 288Mb L: 66/75 MS: 3 CopyPart-CMP-CopyPart- DE: "\001\000\000\000\000\000\000\022"-
+#14513	REDUCE cov: 1802 ft: 3923 corp: 477/22Kb lim: 75 exec/s: 0 rss: 288Mb L: 69/75 MS: 5 PersAutoDict-ChangeBinInt-ChangeByte-ChangeBit-EraseBytes- DE: "\002\000\000\000"-
+#14576	REDUCE cov: 1802 ft: 3924 corp: 478/22Kb lim: 75 exec/s: 0 rss: 289Mb L: 43/75 MS: 4 ChangeBinInt-EraseBytes-PersAutoDict-CrossOver- DE: "\001\000\000\000\000\000\000\000"-
+#14593	NEW    cov: 1802 ft: 3925 corp: 479/22Kb lim: 75 exec/s: 0 rss: 290Mb L: 40/75 MS: 1 ChangeBinInt-
+#14707	NEW    cov: 1802 ft: 3927 corp: 480/23Kb lim: 75 exec/s: 0 rss: 292Mb L: 71/75 MS: 1 CopyPart-
+#14711	REDUCE cov: 1802 ft: 3927 corp: 480/23Kb lim: 75 exec/s: 0 rss: 292Mb L: 23/75 MS: 4 PersAutoDict-CrossOver-ManualDict-EraseBytes- DE: "<root>"-"<root>"-
+#14755	REDUCE cov: 1802 ft: 3927 corp: 480/22Kb lim: 75 exec/s: 0 rss: 292Mb L: 59/75 MS: 1 EraseBytes-
+#14801	NEW    cov: 1803 ft: 3928 corp: 481/23Kb lim: 75 exec/s: 0 rss: 293Mb L: 52/75 MS: 1 ChangeByte-
+#14817	NEW    cov: 1803 ft: 3929 corp: 482/23Kb lim: 75 exec/s: 0 rss: 293Mb L: 75/75 MS: 5 ChangeBinInt-ChangeByte-InsertRepeatedBytes-ManualDict-ChangeByte- DE: "]]>"-
+#14941	REDUCE cov: 1803 ft: 3929 corp: 482/23Kb lim: 75 exec/s: 0 rss: 295Mb L: 41/75 MS: 2 ManualDict-EraseBytes- DE: "<?xml version=\"1.0\"?>"-
+#14975	REDUCE cov: 1803 ft: 3929 corp: 482/23Kb lim: 75 exec/s: 0 rss: 296Mb L: 62/75 MS: 1 EraseBytes-
+#14983	REDUCE cov: 1803 ft: 3929 corp: 482/23Kb lim: 75 exec/s: 0 rss: 296Mb L: 27/75 MS: 3 ManualDict-ChangeBinInt-EraseBytes- DE: "<![CDATA["-
+#15000	DONE   cov: 1803 ft: 3929 corp: 482/23Kb lim: 75 exec/s: 0 rss: 296Mb
+###### Recommended dictionary. ######
+"\377\377\377\377\377\377\377\005" # Uses: 26
+"\024\000\000\000\000\000\000\000" # Uses: 33
+"\005\000\000\000\000\000\000\000" # Uses: 42
+"\377\377\377\377\004\365\341\000" # Uses: 26
+"!\000\000\000" # Uses: 39
+"-\000\000\000\000\000\000\000" # Uses: 29
+"\200\226\230\000\000\000\000\000" # Uses: 33
+"\377\377\377\377\377\227\226\200" # Uses: 31
+"t\000" # Uses: 36
+"\002\000\000\000" # Uses: 34
+"\377\377\377\002" # Uses: 25
+"\377\377\377\000" # Uses: 24
+"\001\000\000\000\000\000\000\000" # Uses: 26
+"H\000\000\000" # Uses: 23
+"\016\000" # Uses: 26
+"\336\003\000\000\000\000\000\000" # Uses: 12
+"\377\377\377\377\377\377\377\020" # Uses: 31
+"A\000" # Uses: 24
+"\375\377\377\177" # Uses: 20
+"#\000\000\000\000\000\000\000" # Uses: 16
+"\377\377\377\377\377\377\377\001" # Uses: 14
+"\377\377\377\377\377\377\377\003" # Uses: 13
+"%\000\000\000\000\000\000\000" # Uses: 23
+"\377\377\377\377" # Uses: 14
+"\016\000\000\000\000\000\000\000" # Uses: 11
+"\001\000" # Uses: 16
+"\377\377\377\377\377\377\377\022" # Uses: 8
+"r\000\000\000" # Uses: 20
+"\001\000\000\"" # Uses: 12
+"\007\000\000\000\000\000\000\000" # Uses: 6
+"\377\377\377\377>\377\377\377" # Uses: 10
+"\377\377\377\377\377\377\377#" # Uses: 12
+"\001\000\000\002" # Uses: 15
+"\001\000\000\000\000\000\000$" # Uses: 4
+"\000\000\000\000\000\000\000\006" # Uses: 4
+"\000\000\000\000\000\000\000\025" # Uses: 15
+"\002\000\000\000\000\000\000\000" # Uses: 10
+"\3778" # Uses: 7
+"\015\000\000\000\000\000\000\000" # Uses: 4
+"\000\000\000\000" # Uses: 8
+"\377\377\377\007" # Uses: 2
+"\001\025" # Uses: 1
+"\001\000\000\000\000\000\000\022" # Uses: 0
+###### End of recommended dictionary. ######
+Done 15000 runs in 0 second(s)

@@ -1,0 +1,76 @@
+
+Dictionary: 7 entries
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 17
+INFO: Loaded 1 modules   (44256 inline 8-bit counters): 44256 [0x56f58ad011d0, 0x56f58ad0beb0), 
+INFO: Loaded 1 PC tables (44256 PCs): 44256 [0x56f58ad0beb0,0x56f58adb8cb0), 
+INFO:       13 files found in /home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/04_naive_proto_deepseek/iter_01/smoke_corpus
+INFO: seed corpus: files: 13 min: 13b max: 75b total: 609b rss: 84Mb
+=================================================================
+==17273==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x50400000073a at pc 0x56f58a7c798f bp 0x7ffe87a7c190 sp 0x7ffe87a7b958
+READ of size 39 at 0x50400000073a thread T0
+    #0 0x56f58a7c798e in strlen (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/04_naive_proto_deepseek/iter_01/bin/libxml2-fuzz+0x1d198e) (BuildId: 54c51c7f3a6f0574fcb62fcef738550389ccb6e9)
+    #1 0x56f58a9115ea in xmlStrlen agent_build_cache/build/./libxml2/xmlstring.c:406:24
+    #2 0x56f58a966663 in xmlReaderForDoc agent_build_cache/build/./libxml2/xmlreader.c:5002:11
+    #3 0x56f58a88bbf4 in LLVMFuzzerTestOneInput agent_build_cache/build/./fuzz/driver.c:59:18
+    #4 0x56f58a796e24 in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/04_naive_proto_deepseek/iter_01/bin/libxml2-fuzz+0x1a0e24) (BuildId: 54c51c7f3a6f0574fcb62fcef738550389ccb6e9)
+    #5 0x56f58a796519 in fuzzer::Fuzzer::RunOne(unsigned char const*, unsigned long, bool, fuzzer::InputInfo*, bool, bool*) (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/04_naive_proto_deepseek/iter_01/bin/libxml2-fuzz+0x1a0519) (BuildId: 54c51c7f3a6f0574fcb62fcef738550389ccb6e9)
+    #6 0x56f58a798136 in fuzzer::Fuzzer::ReadAndExecuteSeedCorpora(std::vector<fuzzer::SizedFile, std::allocator<fuzzer::SizedFile>>&) (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/04_naive_proto_deepseek/iter_01/bin/libxml2-fuzz+0x1a2136) (BuildId: 54c51c7f3a6f0574fcb62fcef738550389ccb6e9)
+    #7 0x56f58a798647 in fuzzer::Fuzzer::Loop(std::vector<fuzzer::SizedFile, std::allocator<fuzzer::SizedFile>>&) (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/04_naive_proto_deepseek/iter_01/bin/libxml2-fuzz+0x1a2647) (BuildId: 54c51c7f3a6f0574fcb62fcef738550389ccb6e9)
+    #8 0x56f58a785b3f in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/04_naive_proto_deepseek/iter_01/bin/libxml2-fuzz+0x18fb3f) (BuildId: 54c51c7f3a6f0574fcb62fcef738550389ccb6e9)
+    #9 0x56f58a7b01c6 in main (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/04_naive_proto_deepseek/iter_01/bin/libxml2-fuzz+0x1ba1c6) (BuildId: 54c51c7f3a6f0574fcb62fcef738550389ccb6e9)
+    #10 0x7ba80662a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #11 0x7ba80662a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #12 0x56f58a77ab24 in _start (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/04_naive_proto_deepseek/iter_01/bin/libxml2-fuzz+0x184b24) (BuildId: 54c51c7f3a6f0574fcb62fcef738550389ccb6e9)
+
+0x50400000073a is located 0 bytes after 42-byte region [0x504000000710,0x50400000073a)
+allocated by thread T0 here:
+    #0 0x56f58a889671 in operator new[](unsigned long) (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/04_naive_proto_deepseek/iter_01/bin/libxml2-fuzz+0x293671) (BuildId: 54c51c7f3a6f0574fcb62fcef738550389ccb6e9)
+    #1 0x56f58a796d35 in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/04_naive_proto_deepseek/iter_01/bin/libxml2-fuzz+0x1a0d35) (BuildId: 54c51c7f3a6f0574fcb62fcef738550389ccb6e9)
+    #2 0x56f58a796519 in fuzzer::Fuzzer::RunOne(unsigned char const*, unsigned long, bool, fuzzer::InputInfo*, bool, bool*) (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/04_naive_proto_deepseek/iter_01/bin/libxml2-fuzz+0x1a0519) (BuildId: 54c51c7f3a6f0574fcb62fcef738550389ccb6e9)
+    #3 0x56f58a798136 in fuzzer::Fuzzer::ReadAndExecuteSeedCorpora(std::vector<fuzzer::SizedFile, std::allocator<fuzzer::SizedFile>>&) (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/04_naive_proto_deepseek/iter_01/bin/libxml2-fuzz+0x1a2136) (BuildId: 54c51c7f3a6f0574fcb62fcef738550389ccb6e9)
+    #4 0x56f58a798647 in fuzzer::Fuzzer::Loop(std::vector<fuzzer::SizedFile, std::allocator<fuzzer::SizedFile>>&) (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/04_naive_proto_deepseek/iter_01/bin/libxml2-fuzz+0x1a2647) (BuildId: 54c51c7f3a6f0574fcb62fcef738550389ccb6e9)
+    #5 0x56f58a785b3f in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/04_naive_proto_deepseek/iter_01/bin/libxml2-fuzz+0x18fb3f) (BuildId: 54c51c7f3a6f0574fcb62fcef738550389ccb6e9)
+    #6 0x56f58a7b01c6 in main (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/04_naive_proto_deepseek/iter_01/bin/libxml2-fuzz+0x1ba1c6) (BuildId: 54c51c7f3a6f0574fcb62fcef738550389ccb6e9)
+    #7 0x7ba80662a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #8 0x7ba80662a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #9 0x56f58a77ab24 in _start (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/04_naive_proto_deepseek/iter_01/bin/libxml2-fuzz+0x184b24) (BuildId: 54c51c7f3a6f0574fcb62fcef738550389ccb6e9)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/04_naive_proto_deepseek/iter_01/bin/libxml2-fuzz+0x1d198e) (BuildId: 54c51c7f3a6f0574fcb62fcef738550389ccb6e9) in strlen
+Shadow bytes around the buggy address:
+  0x504000000480: fa fa fd fd fd fd fd fd fa fa fd fd fd fd fd fa
+  0x504000000500: fa fa fd fd fd fd fd fa fa fa fd fd fd fd fd fa
+  0x504000000580: fa fa fd fd fd fd fd fa fa fa fd fd fd fd fd fa
+  0x504000000600: fa fa fd fd fd fd fd fa fa fa fd fd fd fd fd fa
+  0x504000000680: fa fa fd fd fd fd fd fa fa fa 00 00 00 00 00 02
+=>0x504000000700: fa fa 00 00 00 00 00[02]fa fa fa fa fa fa fa fa
+  0x504000000780: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x504000000800: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x504000000880: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x504000000900: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x504000000980: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==17273==ABORTING
+MS: 0 ; base unit: 0000000000000000000000000000000000000000
+0x3c,0x21,0x44,0x4f,0x43,0x54,0x59,0x50,0x45,0x20,0x72,0x20,0x5b,0x3c,0x21,0x45,0x4e,0x54,0x49,0x54,0x59,0x20,0x65,0x20,0x22,0x76,0x61,0x6c,0x22,0x3e,0x5d,0x3e,0x3c,0x72,0x3e,0x26,0x65,0x3b,0x3c,0x2f,0x72,0x3e,
+<!DOCTYPE r [<!ENTITY e \"val\">]><r>&e;</r>
+artifact_prefix='./'; Test unit written to ./crash-d815285d2884f488d15690c534562145f643d0eb
+Base64: PCFET0NUWVBFIHIgWzwhRU5USVRZIGUgInZhbCI+XT48cj4mZTs8L3I+

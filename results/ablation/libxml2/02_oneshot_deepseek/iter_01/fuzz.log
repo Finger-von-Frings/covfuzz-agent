@@ -1,0 +1,86 @@
+
+Dictionary: 76 entries
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 17
+INFO: Loaded 1 modules   (44291 inline 8-bit counters): 44291 [0x63fc376a1518, 0x63fc376ac21b), 
+INFO: Loaded 1 PC tables (44291 PCs): 44291 [0x63fc376ac220,0x63fc37759250), 
+INFO:       38 files found in /home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/02_oneshot_deepseek/iter_01/eval_corpus
+INFO: seed corpus: files: 38 min: 23b max: 75b total: 1474b rss: 81Mb
+#41	INITED cov: 1940 ft: 4941 corp: 37/1447b exec/s: 0 rss: 81Mb
+#42	NEW    cov: 1941 ft: 4949 corp: 38/1471b lim: 75 exec/s: 0 rss: 81Mb L: 24/75 MS: 1 InsertByte-
+#43	NEW    cov: 1941 ft: 4950 corp: 39/1492b lim: 75 exec/s: 0 rss: 81Mb L: 21/75 MS: 1 EraseBytes-
+	NEW_FUNC[1/2]: 0x63fc374c3920 in xmlErrString agent_build_cache/build/./libxml2/error.c:1012
+	NEW_FUNC[2/2]: 0x63fc37535d10 in xmlFatalErr agent_build_cache/build/./libxml2/parserInternals.c:481
+#44	NEW    cov: 1957 ft: 5013 corp: 40/1546b lim: 75 exec/s: 0 rss: 81Mb L: 54/75 MS: 1 CrossOver-
+	NEW_FUNC[1/3]: 0x63fc374d58e0 in xmlIsNameChar agent_build_cache/build/./libxml2/parser.c:3068
+	NEW_FUNC[2/3]: 0x63fc374d6640 in xmlIsNameStartChar agent_build_cache/build/./libxml2/parser.c:3060
+#46	NEW    cov: 2013 ft: 5124 corp: 41/1599b lim: 75 exec/s: 0 rss: 81Mb L: 53/75 MS: 1 CMP- DE: "]]>"-
+#47	NEW    cov: 2013 ft: 5126 corp: 42/1620b lim: 75 exec/s: 0 rss: 81Mb L: 21/75 MS: 1 EraseBytes-
+	NEW_FUNC[1/1]: 0x63fc37534940 in xmlCtxtErrIO agent_build_cache/build/./libxml2/parserInternals.c:221
+#48	NEW    cov: 2030 ft: 5159 corp: 43/1682b lim: 75 exec/s: 0 rss: 81Mb L: 62/75 MS: 1 InsertRepeatedBytes-
+	NEW_FUNC[1/1]: 0x63fc374ce070 in xmlWarningMsg agent_build_cache/build/./libxml2/parser.c:276
+#50	NEW    cov: 2033 ft: 5163 corp: 44/1735b lim: 75 exec/s: 0 rss: 81Mb L: 53/75 MS: 1 ChangeByte-
+#52	NEW    cov: 2044 ft: 5183 corp: 45/1762b lim: 75 exec/s: 0 rss: 81Mb L: 27/75 MS: 1 ChangeByte-
+#53	NEW    cov: 2065 ft: 5227 corp: 46/1827b lim: 75 exec/s: 0 rss: 81Mb L: 65/75 MS: 1 InsertRepeatedBytes-
+	NEW_FUNC[1/3]: 0x63fc3722f020 in xmlSAX2GetEntity agent_build_cache/build/./libxml2/SAX2.c:454
+... (820 lines omitted) ...
+###### Recommended dictionary. ######
+"\001\000\000\000\000\000\000\000" # Uses: 20
+"id" # Uses: 13
+"\377\377" # Uses: 16
+"\377\037\000\000" # Uses: 14
+"\001\000" # Uses: 20
+"\004\000\000\000\000\000\000\000" # Uses: 17
+"\000\000\000\000\000\000\000\002" # Uses: 17
+"?\000" # Uses: 18
+"\335\003\000\000\000\000\000\000" # Uses: 16
+"\004\333" # Uses: 16
+"\001\000\000\000" # Uses: 11
+"\000\015" # Uses: 5
+"\007\000\000\000" # Uses: 5
+"=\000\000\000\000\000\000\000" # Uses: 10
+"\377\377\377\027" # Uses: 7
+"\021\000\000\000" # Uses: 10
+"\012\000\000\000\000\000\000\000" # Uses: 11
+".<" # Uses: 4
+"\002\000\000\000\000\000\000\000" # Uses: 12
+"\034\000\000\000\000\000\000\000" # Uses: 12
+"\000\000\000\000\000\000\000\001" # Uses: 5
+"\364\337\033." # Uses: 11
+"\025\000\000\000" # Uses: 10
+"Q\000" # Uses: 9
+"$\000\000\000\000\000\000\000" # Uses: 8
+"\012\000" # Uses: 12
+"\377\377\377\377\377\377\377#" # Uses: 6
+"\003\000\000\000\000\000\000\000" # Uses: 11
+"\001\016" # Uses: 8
+"\000L" # Uses: 11
+"\000\000\000\000\000\000\000\004" # Uses: 7
+"\377\377\377\377\377\377\377\002" # Uses: 3
+"\200\000\000\000" # Uses: 10
+"\000\001" # Uses: 8
+"\377\377\377\377\377\377\026l" # Uses: 7
+"\026\000\000\000\000\000\000\000" # Uses: 2
+"+\000\000\000" # Uses: 5
+"\377\377\377\377\377\377\377\377" # Uses: 9
+"\001\000\000\000\000\000\000\004" # Uses: 10
+"\013\000\000\000\000\000\000\000" # Uses: 9
+"\001Q" # Uses: 6
+"s\000\000\000" # Uses: 7
+"\377P" # Uses: 4
+"\001\001" # Uses: 5
+"\000\000\000\000\000\000\000\027" # Uses: 8
+"#\000\000\000\000\000\000\000" # Uses: 2
+"\000\000\000\000\000\000\000\005" # Uses: 2
+"\003\000\000\000" # Uses: 6
+"\000\000\000\001" # Uses: 3
+"\016\000\000\000\000\000\000\000" # Uses: 4
+"P\000" # Uses: 7
+"\000\000\000\000\000\000\000\021" # Uses: 0
+"\377\377\377H" # Uses: 1
+"\001\000\000\000\000\000\000\001" # Uses: 2
+"\377\377\3778" # Uses: 0
+"\377#" # Uses: 0
+"\366\377\377\377" # Uses: 0
+###### End of recommended dictionary. ######
+Done 15000 runs in 0 second(s)

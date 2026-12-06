@@ -1,0 +1,86 @@
+
+Dictionary: 7 entries
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 17
+INFO: Loaded 1 modules   (44426 inline 8-bit counters): 44426 [0x5cb930d90a08, 0x5cb930d9b792), 
+INFO: Loaded 1 PC tables (44426 PCs): 44426 [0x5cb930d9b798,0x5cb930e49038), 
+INFO:        3 files found in /home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/03_harness_only_deepseek/iter_03/eval_corpus
+INFO: seed corpus: files: 3 min: 59b max: 75b total: 201b rss: 84Mb
+#6	INITED cov: 2167 ft: 3125 corp: 3/201b exec/s: 0 rss: 84Mb
+#8	NEW    cov: 2167 ft: 3132 corp: 4/260b lim: 75 exec/s: 0 rss: 84Mb L: 59/75 MS: 1 ChangeByte-
+#9	NEW    cov: 2167 ft: 3136 corp: 5/319b lim: 75 exec/s: 0 rss: 84Mb L: 59/75 MS: 1 ShuffleBytes-
+#10	NEW    cov: 2167 ft: 3140 corp: 6/386b lim: 75 exec/s: 0 rss: 84Mb L: 67/75 MS: 1 ChangeASCIIInt-
+#11	NEW    cov: 2168 ft: 3147 corp: 7/441b lim: 75 exec/s: 0 rss: 84Mb L: 55/75 MS: 1 EraseBytes-
+#12	NEW    cov: 2169 ft: 3152 corp: 8/503b lim: 75 exec/s: 0 rss: 84Mb L: 62/75 MS: 1 CrossOver-
+#13	NEW    cov: 2170 ft: 3158 corp: 9/578b lim: 75 exec/s: 0 rss: 84Mb L: 75/75 MS: 1 ChangeBinInt-
+#15	NEW    cov: 2171 ft: 3164 corp: 10/637b lim: 75 exec/s: 0 rss: 84Mb L: 59/75 MS: 1 ChangeByte-
+#16	NEW    cov: 2171 ft: 3168 corp: 11/685b lim: 75 exec/s: 0 rss: 84Mb L: 48/75 MS: 1 CrossOver-
+#17	NEW    cov: 2172 ft: 3173 corp: 12/744b lim: 75 exec/s: 0 rss: 84Mb L: 59/75 MS: 1 ShuffleBytes-
+#19	NEW    cov: 2172 ft: 3178 corp: 13/806b lim: 75 exec/s: 0 rss: 84Mb L: 62/75 MS: 2 ChangeByte-ChangeByte-
+#20	NEW    cov: 2172 ft: 3188 corp: 14/872b lim: 75 exec/s: 0 rss: 84Mb L: 66/75 MS: 1 EraseBytes-
+#22	NEW    cov: 2172 ft: 3263 corp: 15/920b lim: 75 exec/s: 0 rss: 84Mb L: 48/75 MS: 1 ChangeBit-
+#26	NEW    cov: 2172 ft: 3267 corp: 16/995b lim: 75 exec/s: 0 rss: 84Mb L: 75/75 MS: 4 CopyPart-ManualDict-InsertRepeatedBytes-InsertByte- DE: "</root>"-
+#27	NEW    cov: 2172 ft: 3268 corp: 17/1043b lim: 75 exec/s: 0 rss: 84Mb L: 48/75 MS: 1 CopyPart-
+#28	NEW    cov: 2172 ft: 3270 corp: 18/1094b lim: 75 exec/s: 0 rss: 84Mb L: 51/75 MS: 1 EraseBytes-
+#29	NEW    cov: 2172 ft: 3271 corp: 19/1151b lim: 75 exec/s: 0 rss: 84Mb L: 57/75 MS: 1 ManualDict- DE: "xmlns:"-
+... (143 lines omitted) ...
+    #7 0x5cb930812b5f in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/03_harness_only_deepseek/iter_03/bin/libxml2-fuzz+0x190b5f) (BuildId: 10ddd83e28370970dd012610e328a715128f2b70)
+    #8 0x5cb93083d1e6 in main (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/03_harness_only_deepseek/iter_03/bin/libxml2-fuzz+0x1bb1e6) (BuildId: 10ddd83e28370970dd012610e328a715128f2b70)
+    #9 0x785db862a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #10 0x785db862a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #11 0x5cb930807b44 in _start (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/03_harness_only_deepseek/iter_03/bin/libxml2-fuzz+0x185b44) (BuildId: 10ddd83e28370970dd012610e328a715128f2b70)
+
+previously allocated by thread T0 here:
+    #0 0x5cb9308d7f73 in malloc (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/03_harness_only_deepseek/iter_03/bin/libxml2-fuzz+0x255f73) (BuildId: 10ddd83e28370970dd012610e328a715128f2b70)
+    #1 0x5cb930ae6a2c in xmlSchemaNewSchema agent_build_cache/build/./libxml2/xmlschemas.c:3274:26
+    #2 0x5cb930ae6a2c in xmlSchemaParse agent_build_cache/build/./libxml2/xmlschemas.c:20888:18
+    #3 0x5cb93091906b in exercise_schema agent_build_cache/build/./fuzz/driver.c:250:35
+    #4 0x5cb93091906b in LLVMFuzzerTestOneInput agent_build_cache/build/./fuzz/driver.c:655:5
+    #5 0x5cb930823e44 in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/03_harness_only_deepseek/iter_03/bin/libxml2-fuzz+0x1a1e44) (BuildId: 10ddd83e28370970dd012610e328a715128f2b70)
+    #6 0x5cb930823539 in fuzzer::Fuzzer::RunOne(unsigned char const*, unsigned long, bool, fuzzer::InputInfo*, bool, bool*) (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/03_harness_only_deepseek/iter_03/bin/libxml2-fuzz+0x1a1539) (BuildId: 10ddd83e28370970dd012610e328a715128f2b70)
+    #7 0x5cb930824d25 in fuzzer::Fuzzer::MutateAndTestOne() (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/03_harness_only_deepseek/iter_03/bin/libxml2-fuzz+0x1a2d25) (BuildId: 10ddd83e28370970dd012610e328a715128f2b70)
+    #8 0x5cb930825885 in fuzzer::Fuzzer::Loop(std::vector<fuzzer::SizedFile, std::allocator<fuzzer::SizedFile>>&) (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/03_harness_only_deepseek/iter_03/bin/libxml2-fuzz+0x1a3885) (BuildId: 10ddd83e28370970dd012610e328a715128f2b70)
+    #9 0x5cb930812b5f in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/03_harness_only_deepseek/iter_03/bin/libxml2-fuzz+0x190b5f) (BuildId: 10ddd83e28370970dd012610e328a715128f2b70)
+    #10 0x5cb93083d1e6 in main (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/03_harness_only_deepseek/iter_03/bin/libxml2-fuzz+0x1bb1e6) (BuildId: 10ddd83e28370970dd012610e328a715128f2b70)
+    #11 0x785db862a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #12 0x785db862a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #13 0x5cb930807b44 in _start (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/03_harness_only_deepseek/iter_03/bin/libxml2-fuzz+0x185b44) (BuildId: 10ddd83e28370970dd012610e328a715128f2b70)
+
+SUMMARY: AddressSanitizer: heap-use-after-free agent_build_cache/build/./libxml2/xmlschemas.c:4605:2 in xmlSchemaGetElem
+Shadow bytes around the buggy address:
+  0x50e000061880: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x50e000061900: fa fa fa fa fa fa fa fa fd fd fd fd fd fd fd fd
+  0x50e000061980: fd fd fd fd fd fd fd fd fd fd fd fd fa fa fa fa
+  0x50e000061a00: fa fa fa fa fd fd fd fd fd fd fd fd fd fd fd fd
+  0x50e000061a80: fd fd fd fd fd fd fd fd fa fa fa fa fa fa fa fa
+=>0x50e000061b00: fd[fd]fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x50e000061b80: fd fd fd fd fa fa fa fa fa fa fa fa fd fd fd fd
+  0x50e000061c00: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x50e000061c80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x50e000061d00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x50e000061d80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==17068==ABORTING
+MS: 1 EraseBytes-; base unit: 055ec08c1d8200baf23c3fcf9a6334460153a0ab
+0x3c,0x29,0x3c,0x69,0x6e,0x76,0x65,0x6e,0x74,0x6f,0x69,0x74,0x65,0x6d,0x2d,0x69,0x63,
+<)<inventoitem-ic
+artifact_prefix='/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/03_harness_only_deepseek/iter_03/crashes/'; Test unit written to /home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/03_harness_only_deepseek/iter_03/crashes/crash-985f5ab527f9247ab57dfe7e4bcedf9d5b7f8532
+Base64: PCk8aW52ZW50b2l0ZW0taWM=

@@ -1,0 +1,29 @@
+{
+  "name": "libxml2",
+  "version": "2.15.4",
+  "description": "GNOME libxml2 streaming XML reader module (xmlreader.c)",
+  "project_subdir": "libxml2",
+  "headers": [
+    "libxml2/include/libxml/xmlreader.h",
+    "libxml2/include/libxml/parser.h"
+  ],
+  "RequiredIncludes": [
+    "#include <libxml/xmlreader.h>",
+    "#include <libxml/parser.h>",
+    "#include <libxml/xmlmemory.h>"
+  ],
+  "api_filter_regex": "^(xmlReader|xmlNewTextReader|xmlFreeTextReader|xmlTextReader)",
+  "coverage_files": [
+    "libxml2/xmlreader.c"
+  ],
+  "max_len": 4096,
+  "default_runs": 15000,
+  "default_seed": 17,
+  "memory_ownership_hints": [
+    "Functions with 'Const' in their name (e.g. xmlTextReaderConstName, xmlTextReaderConstLocalName, xmlTextReaderConstValue, xmlTextReaderConstNamespaceUri, xmlTextReaderConstPrefix, xmlTextReaderConstBaseUri, xmlTextReaderConstXmlLang, xmlTextReaderConstEncoding, xmlTextReaderConstXmlVersion) return internal borrowed pointers — NEVER call xmlFree() on them.",
+    "Functions returning non-const 'xmlChar *' (e.g. xmlTextReaderName, xmlTextReaderLocalName, xmlTextReaderValue, xmlTextReaderNamespaceUri, xmlTextReaderPrefix, xmlTextReaderBaseUri, xmlTextReaderXmlLang, xmlTextReaderGetAttribute, xmlTextReaderGetAttributeNo, xmlTextReaderGetAttributeNs, xmlTextReaderReadString, xmlTextReaderReadInnerXml, xmlTextReaderReadOuterXml, xmlTextReaderLookupNamespace) allocate heap memory — you MUST free every non-NULL return value with xmlFree(ptr) to avoid LeakSanitizer crashes!",
+    "xmlTextReaderExpand(reader) returns a borrowed xmlNodePtr owned by the reader — do NOT call xmlFreeNode() on it; xmlTextReaderCurrentDoc(reader) returns a doc that if preserved via xmlTextReaderPreserve/CurrentDoc must be handled carefully (prefer read-only inspection without xmlTextReaderCurrentDoc or free xmlFreeDoc only if xmlFreeTextReader does not own it; safest is inspecting xmlTextReaderExpand node fields directly).",
+    "Always pass XML_PARSE_NONET in parser options and silence error callbacks or pass XML_PARSE_NOERROR | XML_PARSE_NOWARNING so stderr stays clean.",
+    "KNOWN UPSTREAM FUZZ-BLOCKER NOTE: Do NOT call xmlTextReaderGetRemainder(reader) alongside xmlTextReaderReadAttributeValue() + xmlTextReaderClose(), as xmlTextReaderGetRemainder frees reader->ctxt->myDoc while leaving reader->faketext->doc dangling (a real upstream heap-use-after-free in libxml2 2.15.4 already isolated in our vulnerability report) which halts fuzzing campaigns prematurely."
+  ]
+}

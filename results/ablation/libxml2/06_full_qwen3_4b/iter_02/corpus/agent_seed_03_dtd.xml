@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<root xmlns:ns1="{urn:example:cgd}" ns1:attr="value">
+  <child ns1:child="data">
+    [CDATA[<text>&quot;</text>]]
+    <!-- comment with &apos; -->
+    <?xml-stylesheet type='text/xsl' href='style.xsl'?>
+    <nested><!DOCTYPE root [
+    <!ENTITY ent1 "&nbsp;">
+    <!ENTITY ent2 "&reg;">
+]></nested>
+  </child>
+</root>

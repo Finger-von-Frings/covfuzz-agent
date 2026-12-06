@@ -1,0 +1,141 @@
+```c
+#include <libxml/xmlreader.h>
+#include <stddef.h>
+#include <stdint.h>
+
+int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+    if (size == 0 || size > 4096) {
+        return 0;
+    }
+
+    int options = XML_PARSE_NONET | XML_PARSE_NO_XXE | XML_PARSE_NOERROR | XML_PARSE_NOWARNING;
+    xmlTextReaderPtr reader = xmlReaderForMemory((const char *)data, (int)size,
+                                                NULL, NULL, options);
+    if (reader == NULL) {
+        return 0;
+    }
+
+    // Basic traversal to ensure reader is valid
+    for (unsigned i = 0; i < 128 && xmlTextReaderRead(reader) == 1; ++i) {
+        (void)xmlTextReaderNodeType(reader);
+        (void)xmlTextReaderConstLocalName(reader);
+    }
+
+    // Trigger xmlTextReaderMoveToAttribute
+    if (xmlTextReaderRead(reader) == 1) {
+        xmlTextReaderMoveToAttribute(reader, (const char *)"test_attr");
+    }
+
+    // Trigger xmlTextReaderGetAttribute
+    if (xmlTextReaderRead(reader) == 1) {
+        const char *attr = xmlTextReaderGetAttribute(reader, (const char *)"test_attr");
+        if (attr) {
+            (void)attr;
+        }
+    }
+
+    // Trigger xmlTextReaderReadString
+    if (xmlTextReaderRead(reader) == 1) {
+        const char *str = xmlTextReaderReadString(reader);
+        if (str) {
+            (void)str;
+            xmlFree((void *)str);
+        }
+    }
+
+    // Trigger xmlTextReaderName
+    if (xmlTextReaderRead(reader) == 1) {
+        const char *name = xmlTextReaderName(reader);
+        if (name) {
+            (void)name;
+        }
+    }
+
+    // Trigger xmlTextReaderConstValue
+    if (xmlTextReaderRead(reader) == 1) {
+        const char *val = xmlTextReaderConstValue(reader);
+        if (val) {
+            (void)val;
+        }
+    }
+
+    // Trigger xmlTextReaderMoveToAttributeNs
+    if (xmlTextReaderRead(reader) == 1) {
+        xmlTextReaderMoveToAttributeNs(reader, (const char *)"ns", (const char *)"attr");
+    }
+
+    // Trigger xmlTextReaderReadAttributeValue
+    if (xmlTextReaderRead(reader) == 1) {
+        const char *attr_val = xmlTextReaderReadAttributeValue(reader);
+        if (attr_val) {
+            (void)attr_val;
+            xmlFree((void *)attr_val);
+        }
+    }
+
+    // Trigger xmlTextReaderGetAttributeNo
+    if (xmlTextReaderRead(reader) == 1) {
+        const char *attr_no = xmlTextReaderGetAttributeNo(reader, 0);
+        if (attr_no) {
+            (void)attr_no;
+        }
+    }
+
+    // Trigger xmlTextReaderAttributeCount
+    if (xmlTextReaderRead(reader) == 1) {
+        int count = xmlTextReaderAttributeCount(reader);
+        (void)count;
+    }
+
+    // Trigger xmlTextReaderPreservePattern
+    if (xmlTextReaderRead(reader) == 1) {
+        xmlTextReaderPreservePattern(reader, 1);
+    }
+
+    // Trigger xmlTextReaderSetParserProp
+    if (xmlTextReaderRead(reader) == 1) {
+        xmlTextReaderSetParserProp(reader, XML_PARSE_DTDLOAD, 0);
+    }
+
+    // Trigger xmlTextReaderSetErrorHandler
+    if (xmlTextReaderRead(reader) == 1) {
+        xmlTextReaderSetErrorHandler(reader, NULL);
+    }
+
+    // Trigger xmlTextReaderSetStructuredErrorHandler
+    if (xmlTextReaderRead(reader) == 1) {
+        xmlTextReaderSetStructuredErrorHandler(reader, NULL);
+    }
+
+    // Trigger xmlTextReaderGetAttributeNs
+    if (xmlTextReaderRead(reader) == 1) {
+        const char *attr_ns = xmlTextReaderGetAttributeNs(reader, (const char *)"ns", (const char *)"attr");
+        if (attr_ns) {
+            (void)attr_ns;
+        }
+    }
+
+    // Trigger xmlTextReaderValue
+    if (xmlTextReaderRead(reader) == 1) {
+        const char *val = xmlTextReaderValue(reader);
+        if (val) {
+            (void)val;
+        }
+    }
+
+    // Trigger xmlTextReaderMoveToAttributeNo
+    if (xmlTextReaderRead(reader) == 1) {
+        xmlTextReaderMoveToAttributeNo(reader, 0);
+    }
+
+    // Avoid triggering xmlTextReaderRelaxNGSetSchema or xmlTextReaderSetSchema
+    // These require schema strings and are not valid in memory-only reader context
+    // Also avoid xmlReaderNewFile, xmlNewTextReaderFilename, xmlReaderForFd — they require file/fd access
+
+    // Safety: avoid xmlTextReaderGetRemainder + close combo (known heap-use-after-free)
+    // So we do not call xmlTextReaderClose() here — it's not needed in this path
+
+    xmlFreeTextReader(reader);
+    return 0;
+}
+```

@@ -1,0 +1,23 @@
+
+Dictionary: 5 entries
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 17
+INFO: Loaded 1 modules   (3998 inline 8-bit counters): 3998 [0x58f818cf2c38, 0x58f818cf3bd6), 
+INFO: Loaded 1 PC tables (3998 PCs): 3998 [0x58f818cf3bd8,0x58f818d035b8), 
+INFO:        3 files found in /home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libarchive/06_full_qwen3_4b/iter_00_baseline/smoke_corpus
+INFO: seed corpus: files: 3 min: 10240b max: 10240b total: 30720b rss: 105Mb
+#4	INITED cov: 300 ft: 450 corp: 3/12288b exec/s: 0 rss: 105Mb
+#7	NEW    cov: 302 ft: 458 corp: 4/16Kb lim: 4096 exec/s: 0 rss: 105Mb L: 4096/4096 MS: 3 ChangeByte-ChangeByte-ChangeBinInt-
+	NEW_FUNC[1/4]: 0x58f818c44e10 in close_filters agent_build_cache/build/./libarchive/libarchive/archive_read.c:1080
+	NEW_FUNC[2/4]: 0x58f818c5e670 in archive_strappend_char agent_build_cache/build/./libarchive/libarchive/archive_string.c:425
+#8	NEW    cov: 324 ft: 509 corp: 5/20Kb lim: 4096 exec/s: 0 rss: 105Mb L: 4096/4096 MS: 1 CopyPart-
+#10	NEW    cov: 324 ft: 510 corp: 6/24Kb lim: 4096 exec/s: 0 rss: 105Mb L: 4096/4096 MS: 2 ShuffleBytes-ChangeBit-
+#11	REDUCE cov: 324 ft: 510 corp: 6/22Kb lim: 4096 exec/s: 0 rss: 105Mb L: 2588/4096 MS: 1 EraseBytes-
+#13	REDUCE cov: 324 ft: 510 corp: 6/19Kb lim: 4096 exec/s: 0 rss: 105Mb L: 1035/4096 MS: 2 ChangeBit-CrossOver-
+#16	NEW    cov: 324 ft: 511 corp: 7/23Kb lim: 4096 exec/s: 0 rss: 105Mb L: 4096/4096 MS: 3 ShuffleBytes-ManualDict-ChangeByte- DE: "0000644"-
+	NEW_FUNC[1/1]: 0x58f818c53320 in tar_flush_unconsumed agent_build_cache/build/./libarchive/libarchive/archive_read_support_format_tar.c:486
+#17	NEW    cov: 332 ft: 534 corp: 8/27Kb lim: 4096 exec/s: 0 rss: 105Mb L: 4096/4096 MS: 1 ChangeByte-
+#20	NEW    cov: 332 ft: 535 corp: 9/31Kb lim: 4096 exec/s: 0 rss: 105Mb L: 4096/4096 MS: 3 ChangeBit-ShuffleBytes-CrossOver-
+#25	REDUCE cov: 332 ft: 539 corp: 10/34Kb lim: 4096 exec/s: 0 rss: 105Mb L: 2655/4096 MS: 5 ChangeBit-InsertRepeatedBytes-ShuffleBytes-CopyPart-InsertByte-
+#50	DONE   cov: 332 ft: 539 corp: 10/34Kb lim: 4096 exec/s: 0 rss: 105Mb
+Done 50 runs in 0 second(s)

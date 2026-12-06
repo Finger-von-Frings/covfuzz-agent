@@ -1,0 +1,86 @@
+
+Dictionary: 5 entries
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 17
+INFO: Loaded 1 modules   (5867 inline 8-bit counters): 5867 [0x620890828668, 0x620890829d53), 
+INFO: Loaded 1 PC tables (5867 PCs): 5867 [0x620890829d58,0x620890840c08), 
+INFO:        3 files found in /home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libarchive/03_harness_only_deepseek/iter_03/eval_corpus
+INFO: seed corpus: files: 3 min: 10240b max: 10240b total: 30720b rss: 90Mb
+#4	INITED cov: 149 ft: 158 corp: 3/12288b exec/s: 0 rss: 90Mb
+#14	REDUCE cov: 149 ft: 158 corp: 3/10780b lim: 4096 exec/s: 0 rss: 90Mb L: 2588/4096 MS: 5 ShuffleBytes-ChangeBit-ChangeBinInt-ManualDict-EraseBytes- DE: "0000644"-
+#16	REDUCE cov: 149 ft: 158 corp: 3/9227b lim: 4096 exec/s: 0 rss: 90Mb L: 1035/4096 MS: 2 ChangeBit-CrossOver-
+#24	REDUCE cov: 149 ft: 158 corp: 3/8866b lim: 4096 exec/s: 0 rss: 90Mb L: 674/4096 MS: 3 InsertByte-InsertRepeatedBytes-EraseBytes-
+#44	REDUCE cov: 149 ft: 158 corp: 3/8409b lim: 4096 exec/s: 0 rss: 90Mb L: 3639/4096 MS: 5 ChangeByte-CrossOver-CrossOver-ShuffleBytes-EraseBytes-
+#99	REDUCE cov: 149 ft: 158 corp: 3/8185b lim: 4096 exec/s: 0 rss: 90Mb L: 3415/4096 MS: 5 ManualDict-InsertRepeatedBytes-ChangeBit-ManualDict-EraseBytes- DE: "ustar\000"-"0000644"-
+#100	REDUCE cov: 149 ft: 158 corp: 3/7920b lim: 4096 exec/s: 0 rss: 90Mb L: 409/4096 MS: 1 EraseBytes-
+#101	REDUCE cov: 149 ft: 158 corp: 3/7886b lim: 4096 exec/s: 0 rss: 90Mb L: 375/4096 MS: 1 EraseBytes-
+#107	REDUCE cov: 149 ft: 158 corp: 3/6427b lim: 4096 exec/s: 0 rss: 90Mb L: 2637/3415 MS: 1 EraseBytes-
+#123	REDUCE cov: 149 ft: 158 corp: 3/5473b lim: 4096 exec/s: 0 rss: 90Mb L: 1683/3415 MS: 1 EraseBytes-
+#131	REDUCE cov: 149 ft: 158 corp: 3/4927b lim: 4096 exec/s: 0 rss: 90Mb L: 2869/2869 MS: 3 ChangeBit-InsertRepeatedBytes-EraseBytes-
+#135	REDUCE cov: 149 ft: 158 corp: 3/4362b lim: 4096 exec/s: 0 rss: 90Mb L: 1118/2869 MS: 4 ShuffleBytes-InsertByte-InsertByte-EraseBytes-
+#137	REDUCE cov: 149 ft: 158 corp: 3/4077b lim: 4096 exec/s: 0 rss: 90Mb L: 2584/2584 MS: 2 CrossOver-EraseBytes-
+#140	REDUCE cov: 149 ft: 158 corp: 3/2971b lim: 4096 exec/s: 0 rss: 90Mb L: 1478/1478 MS: 3 ShuffleBytes-ChangeBit-EraseBytes-
+#151	REDUCE cov: 149 ft: 158 corp: 3/2861b lim: 4096 exec/s: 0 rss: 90Mb L: 1008/1478 MS: 1 EraseBytes-
+#180	REDUCE cov: 149 ft: 158 corp: 3/2611b lim: 4096 exec/s: 0 rss: 90Mb L: 758/1478 MS: 4 ManualDict-ManualDict-InsertRepeatedBytes-EraseBytes- DE: "0000755"-"0000755"-
+#186	REDUCE cov: 149 ft: 158 corp: 3/2095b lim: 4096 exec/s: 0 rss: 90Mb L: 962/962 MS: 1 EraseBytes-
+... (1295 lines omitted) ...
+gzip: stdin: invalid compressed data--format violated
+#14963	REDUCE cov: 934 ft: 1789 corp: 219/39Kb lim: 4096 exec/s: 4987 rss: 210Mb L: 26/3794 MS: 1 EraseBytes-
+#14971	REDUCE cov: 934 ft: 1789 corp: 219/39Kb lim: 4096 exec/s: 4990 rss: 210Mb L: 595/3794 MS: 3 ChangeBinInt-CMP-EraseBytes- DE: "o\002\000\000\000\000\000\000"-
+#15000	DONE   cov: 934 ft: 1789 corp: 219/39Kb lim: 4096 exec/s: 5000 rss: 211Mb
+###### Recommended dictionary. ######
+"\023\000\000\000\000\000\000\000" # Uses: 31
+"\027\000\000\000\000\000\000\000" # Uses: 32
+"\001\000\000\000" # Uses: 42
+"\037\213\010" # Uses: 34
+"\017\000" # Uses: 41
+"UTF8" # Uses: 28
+"#mtree" # Uses: 26
+"\355\253\356\333" # Uses: 38
+"\201\000" # Uses: 36
+"UTF-16LE" # Uses: 30
+"\015\000" # Uses: 34
+"\211LZO\000\015\012\032\012" # Uses: 36
+"\250\377\377\377" # Uses: 31
+"2200" # Uses: 30
+"@\000\000\000\000\000\000\000" # Uses: 28
+"\015\000\000" # Uses: 23
+"UTF-8" # Uses: 25
+"\377\377\377\377" # Uses: 25
+"\001\000\000\001" # Uses: 16
+"\010\000\000\000\000\000\000\000" # Uses: 28
+"070707" # Uses: 19
+"GRZipII\000\002\004:)" # Uses: 20
+"LZIP" # Uses: 17
+"LRZI" # Uses: 17
+"\213\010\037\213" # Uses: 17
+"(\265/\375" # Uses: 12
+"\000\000\000q\001\000np0\000\0004" # Uses: 13
+"OZL\211" # Uses: 11
+"1\0125U" # Uses: 17
+"'\000\000\000\000\000\000\000" # Uses: 14
+"\377\377\377\247" # Uses: 17
+"\000\000\000\000\000\000\000s" # Uses: 7
+"\377\377\377\377\377\377\377\"" # Uses: 12
+"BZh" # Uses: 8
+"\004\004\004\004\004\004" # Uses: 10
+"\377\377\377\377\377\377\377%" # Uses: 7
+"#mtree000p75" # Uses: 10
+"\001\000\000\000\000\000\000\012" # Uses: 11
+"usta" # Uses: 8
+"\334\377\377\377" # Uses: 6
+"?\000\000\000\000\000\000\000" # Uses: 8
+"\001\000\000\000\000\000\000\014" # Uses: 9
+"\377\377\377\377\377\377\377K" # Uses: 5
+"UTF16LE" # Uses: 8
+"070727" # Uses: 7
+"\000\000\000\000\000\000\000f" # Uses: 1
+"CP932" # Uses: 2
+"\217\217\217\217\217\217" # Uses: 2
+"\000\000\000\000\000\000\004\033" # Uses: 1
+"\377\377\377\377\377\377\377?" # Uses: 1
+"0DDD\0122" # Uses: 1
+"\011\000\000\000\000\000\000\000" # Uses: 1
+"o\002\000\000\000\000\000\000" # Uses: 0
+###### End of recommended dictionary. ######
+Done 15000 runs in 3 second(s)

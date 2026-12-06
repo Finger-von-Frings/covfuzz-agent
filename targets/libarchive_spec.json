@@ -1,0 +1,28 @@
+{
+  "name": "libarchive",
+  "version": "3.8.11",
+  "description": "libarchive streaming archive reader & TAR format parser (archive_read.c, archive_read_support_format_tar.c)",
+  "project_subdir": "libarchive",
+  "headers": [
+    "libarchive/libarchive/archive.h",
+    "libarchive/libarchive/archive_entry.h"
+  ],
+  "RequiredIncludes": [
+    "#include <archive.h>",
+    "#include <archive_entry.h>"
+  ],
+  "api_filter_regex": "^(archive_read|archive_entry_|archive_error_string|archive_errno|archive_format|archive_filter_|archive_file_count)",
+  "coverage_files": [
+    "libarchive/libarchive/archive_read.c",
+    "libarchive/libarchive/archive_read_support_format_tar.c"
+  ],
+  "max_len": 4096,
+  "default_runs": 15000,
+  "default_seed": 17,
+  "memory_ownership_hints": [
+    "Note that in this CMake build all external compression libraries (ZLIB, BZip2, LZMA, ZSTD, LZ4, ICONV, ACL, XATTR) are compiled OFF; stick to uncompressed TAR/gnutar/empty/raw formats supported in the static library symbols.",
+    "Always pair archive_read_new() with archive_read_free(a) (or archive_read_close(a) + archive_read_free(a)) on every exit path.",
+    "If you allocate a standalone struct archive_entry via archive_entry_new() or archive_entry_clone(), you MUST free it with archive_entry_free(). By contrast, the entry pointer populated by archive_read_next_header(a, &entry) is owned by 'a' and must NOT be passed to archive_entry_free().",
+    "TAR archives require valid 512-byte header blocks with valid 8-byte octal header checksums at byte offset 148..155! Use Python's 'tarfile' module and custom 512-byte header checksum builders in gen_seeds.py to generate PAX extended headers (pax_headers, format=tarfile.PAX_FORMAT), GNU tar long filenames/long links (format=tarfile.GNU_FORMAT), ustar headers (format=tarfile.USTAR_FORMAT), symlinks, hardlinks, directories, FIFOs, sparse/multi-block files, and custom PAX/SCHILY.xattr/GNU.sparse headers."
+  ]
+}

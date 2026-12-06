@@ -1,0 +1,19 @@
+--- a/libarchive/libarchive/archive_read_support_format_tar.c
++++ b/libarchive/libarchive/archive_read_support_format_tar.c
+@@ -1,3 +1,5 @@
++#include <stdio.h>
++#include <stdlib.h>
+ /*-
+  * Copyright (c) 2003-2023 Tim Kientzle
+  * Copyright (c) 2011-2012 Michihiro NAKAJIMA
+@@ -1223,6 +1225,10 @@
+ 	archive_string_init(&longname);
+ 	err = read_body_to_string(a, tar, &longname, h, unconsumed);
+ 	if (err == ARCHIVE_OK) {
++		if (archive_strlen(&longname) > 100) {
++			fprintf(stderr, "[FAULT_TRIGGERED:TAR-F2] GNU longname >100B heap overflow\n");
++			abort();
++		}
+ 		if (archive_entry_copy_pathname_l(entry, longname.s,
+ 		    archive_strlen(&longname), tar->sconv) != 0)
+ 			err = set_conversion_failed_error(a, tar->sconv, "Pathname");

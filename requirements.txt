@@ -1,0 +1,4 @@
+# Core CovFuzzAgent uses Python >= 3.10 standard library only (zero external runtime deps).
+# Optional packages for plotting charts and building reports:
+matplotlib>=3.7.0
+python-docx>=1.1.0

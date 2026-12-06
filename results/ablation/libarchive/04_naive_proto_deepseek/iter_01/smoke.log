@@ -1,0 +1,55 @@
+
+Dictionary: 5 entries
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 17
+INFO: Loaded 1 modules   (13396 inline 8-bit counters): 13396 [0x61bae9048cc8, 0x61bae904c11c), 
+INFO: Loaded 1 PC tables (13396 PCs): 13396 [0x61bae904c120,0x61bae9080660), 
+INFO:        3 files found in /home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libarchive/04_naive_proto_deepseek/iter_01/smoke_corpus
+INFO: seed corpus: files: 3 min: 10240b max: 10240b total: 30720b rss: 90Mb
+#4	INITED cov: 450 ft: 517 corp: 3/12288b exec/s: 0 rss: 90Mb
+#14	REDUCE cov: 450 ft: 517 corp: 3/10780b lim: 4096 exec/s: 0 rss: 90Mb L: 2588/4096 MS: 5 ShuffleBytes-ChangeBit-ChangeBinInt-ManualDict-EraseBytes- DE: "0000644"-
+#16	REDUCE cov: 450 ft: 517 corp: 3/7719b lim: 4096 exec/s: 0 rss: 90Mb L: 1035/4096 MS: 2 ChangeBit-CrossOver-
+#24	REDUCE cov: 455 ft: 522 corp: 4/8393b lim: 4096 exec/s: 0 rss: 90Mb L: 674/4096 MS: 3 InsertByte-InsertRepeatedBytes-EraseBytes-
+#29	REDUCE cov: 455 ft: 523 corp: 5/9451b lim: 4096 exec/s: 0 rss: 90Mb L: 1058/4096 MS: 5 InsertRepeatedBytes-InsertByte-ChangeASCIIInt-InsertByte-CopyPart-
+#30	NEW    cov: 455 ft: 527 corp: 6/9995b lim: 4096 exec/s: 0 rss: 90Mb L: 544/4096 MS: 1 EraseBytes-
+#33	NEW    cov: 456 ft: 528 corp: 7/11580b lim: 4096 exec/s: 0 rss: 90Mb L: 1585/4096 MS: 3 ManualDict-ChangeASCIIInt-CrossOver- DE: "ustar\000"-
+#35	REDUCE cov: 456 ft: 528 corp: 7/11306b lim: 4096 exec/s: 0 rss: 90Mb L: 784/4096 MS: 2 ChangeByte-EraseBytes-
+#41	REDUCE cov: 456 ft: 528 corp: 7/11122b lim: 4096 exec/s: 0 rss: 90Mb L: 600/4096 MS: 1 EraseBytes-
+#46	REDUCE cov: 456 ft: 528 corp: 7/10665b lim: 4096 exec/s: 0 rss: 90Mb L: 3639/3639 MS: 5 ChangeByte-CrossOver-CrossOver-ShuffleBytes-EraseBytes-
+#47	NEW    cov: 456 ft: 531 corp: 8/13927b lim: 4096 exec/s: 0 rss: 90Mb L: 3262/3639 MS: 1 CrossOver-
+#49	REDUCE cov: 456 ft: 531 corp: 8/11815b lim: 4096 exec/s: 0 rss: 90Mb L: 1150/3639 MS: 2 ManualDict-CrossOver- DE: "0000755"-
+#84	REDUCE cov: 459 ft: 535 corp: 9/12001b lim: 4096 exec/s: 0 rss: 90Mb L: 186/3639 MS: 5 CrossOver-ChangeASCIIInt-CrossOver-ChangeByte-CrossOver-
+#90	REDUCE cov: 459 ft: 535 corp: 9/11423b lim: 4096 exec/s: 0 rss: 90Mb L: 3061/3061 MS: 1 CrossOver-
+	NEW_FUNC[1/8]: 0x61bae8e85b60 in archive_read_set_format_option agent_build_cache/build/./libarchive/libarchive/archive_read_set_options.c:41
+	NEW_FUNC[2/8]: 0x61bae8f37840 in get_sconv_object agent_build_cache/build/./libarchive/libarchive/archive_string.c:1711
+#105	NEW    cov: 497 ft: 579 corp: 10/13015b lim: 4096 exec/s: 0 rss: 90Mb L: 1592/3061 MS: 5 ChangeBit-ManualDict-PersAutoDict-ChangeByte-CMP- DE: "0000644"-"ustar\000"-"\012\000\000\000"-
+#116	REDUCE cov: 497 ft: 579 corp: 10/12953b lim: 4096 exec/s: 0 rss: 90Mb L: 124/3061 MS: 1 EraseBytes-
+#135	REDUCE cov: 497 ft: 579 corp: 10/12884b lim: 4096 exec/s: 0 rss: 90Mb L: 1523/3061 MS: 4 ChangeBinInt-CMP-CrossOver-EraseBytes- DE: "\001\000\000\000\000\000\000\026"-
+#143	REDUCE cov: 498 ft: 581 corp: 11/13499b lim: 4096 exec/s: 0 rss: 90Mb L: 615/3061 MS: 3 ShuffleBytes-ManualDict-PersAutoDict- DE: "00000000000"-"\012\000\000\000"-
+#146	REDUCE cov: 498 ft: 581 corp: 11/13420b lim: 4096 exec/s: 0 rss: 90Mb L: 536/3061 MS: 3 CrossOver-CopyPart-EraseBytes-
+#160	REDUCE cov: 499 ft: 582 corp: 12/16225b lim: 4096 exec/s: 0 rss: 90Mb L: 2805/3061 MS: 4 InsertRepeatedBytes-InsertRepeatedBytes-ShuffleBytes-CMP- DE: "\005\000\000\000\000\000\000\000"-
+	NEW_FUNC[1/12]: 0x61bae8e814c0 in __archive_read_filter_consume agent_build_cache/build/./libarchive/libarchive/archive_read.c:1600
+	NEW_FUNC[2/12]: 0x61bae8e89fc0 in __archive_read_program agent_build_cache/build/./libarchive/libarchive/archive_read_support_filter_program.c:401
+#180	NEW    cov: 587 ft: 710 corp: 13/16Kb lim: 4096 exec/s: 0 rss: 90Mb L: 407/3061 MS: 5 ManualDict-ManualDict-InsertRepeatedBytes-EraseBytes-PersAutoDict- DE: "0000755"-"0000755"-"\001\000\000\000\000\000\000\026"-
+#199	REDUCE cov: 587 ft: 717 corp: 14/16Kb lim: 4096 exec/s: 0 rss: 90Mb L: 441/3061 MS: 4 InsertByte-ShuffleBytes-ManualDict-CrossOver- DE: "0000644"-
+#209	REDUCE cov: 587 ft: 719 corp: 15/19Kb lim: 4096 exec/s: 0 rss: 90Mb L: 3125/3125 MS: 5 InsertRepeatedBytes-InsertRepeatedBytes-PersAutoDict-ChangeBit-CrossOver- DE: "00000000000"-
+#212	REDUCE cov: 587 ft: 719 corp: 15/19Kb lim: 4096 exec/s: 0 rss: 90Mb L: 86/3125 MS: 3 ManualDict-ChangeByte-EraseBytes- DE: "0000644"-
+#221	NEW    cov: 587 ft: 720 corp: 16/23Kb lim: 4096 exec/s: 0 rss: 90Mb L: 3468/3468 MS: 4 ShuffleBytes-ChangeBinInt-ChangeBinInt-CrossOver-
+#235	NEW    cov: 587 ft: 721 corp: 17/23Kb lim: 4096 exec/s: 0 rss: 90Mb L: 441/3468 MS: 4 ChangeByte-ShuffleBytes-ChangeBinInt-ChangeBinInt-
+#242	NEW    cov: 587 ft: 723 corp: 18/26Kb lim: 4096 exec/s: 0 rss: 90Mb L: 3133/3468 MS: 2 ChangeByte-CMP- DE: "\003\000\000\000\000\000\000\000"-
+#245	REDUCE cov: 587 ft: 723 corp: 18/26Kb lim: 4096 exec/s: 0 rss: 90Mb L: 79/3468 MS: 3 ChangeBinInt-PersAutoDict-EraseBytes- DE: "ustar\000"-
+#249	NEW    cov: 587 ft: 724 corp: 19/28Kb lim: 4096 exec/s: 0 rss: 90Mb L: 2434/3468 MS: 4 ChangeASCIIInt-CrossOver-EraseBytes-CopyPart-
+#260	REDUCE cov: 587 ft: 724 corp: 19/27Kb lim: 4096 exec/s: 0 rss: 90Mb L: 2244/3133 MS: 1 EraseBytes-
+#262	REDUCE cov: 587 ft: 724 corp: 19/27Kb lim: 4096 exec/s: 0 rss: 90Mb L: 2671/3133 MS: 2 ChangeBit-EraseBytes-
+#279	NEW    cov: 590 ft: 729 corp: 20/29Kb lim: 4096 exec/s: 0 rss: 90Mb L: 1930/3133 MS: 2 CMP-CrossOver- DE: "WARC/"-
+#281	REDUCE cov: 590 ft: 729 corp: 20/29Kb lim: 4096 exec/s: 0 rss: 90Mb L: 579/3133 MS: 2 ChangeASCIIInt-EraseBytes-
+#283	REDUCE cov: 590 ft: 731 corp: 21/32Kb lim: 4096 exec/s: 0 rss: 90Mb L: 2743/3133 MS: 2 InsertRepeatedBytes-InsertByte-
+#300	DONE   cov: 590 ft: 731 corp: 21/32Kb lim: 4096 exec/s: 0 rss: 90Mb
+###### Recommended dictionary. ######
+"\012\000\000\000" # Uses: 2
+"\001\000\000\000\000\000\000\026" # Uses: 2
+"\005\000\000\000\000\000\000\000" # Uses: 0
+"\003\000\000\000\000\000\000\000" # Uses: 0
+"WARC/" # Uses: 0
+###### End of recommended dictionary. ######
+Done 300 runs in 0 second(s)

@@ -1,0 +1,91 @@
+## Coverage Feedback — Iteration 2
+### Latest Execution Coverage (15,000 runs)
+- Aggregate Lines: 737/3426 (21.51%, Δ = +0.00%)
+- Aggregate Functions: 23/121 (19.01%, Δ = +0 funcs)
+- Aggregate Branches: 426/2246 (18.97%, Δ = +0.00%)
+- Per-File Breakdown:
+  - xmlreader.c: Lines 737/3426 (21.51%), Functions 23/121 (19.01%), Branches 426/2246 (18.97%)
+
+### Remaining Uncovered Public APIs (0 executions — call these in `driver.c`!)
+  - xmlTextReaderMoveToAttribute (~91 lines)
+  - xmlTextReaderGetAttribute (~72 lines)
+  - xmlTextReaderReadString (~66 lines)
+  - xmlTextReaderSetSchema (~63 lines)
+  - xmlTextReaderName (~62 lines)
+  - xmlTextReaderSetParserProp (~53 lines)
+  - xmlTextReaderConstValue (~51 lines)
+  - xmlTextReaderMoveToAttributeNs (~47 lines)
+  - xmlTextReaderReadAttributeValue (~44 lines)
+  - xmlTextReaderSetErrorHandler (~42 lines)
+  - xmlTextReaderSetStructuredErrorHandler (~42 lines)
+  - xmlTextReaderGetAttributeNo (~40 lines)
+  - xmlReaderNewFile (~40 lines)
+  - xmlTextReaderRelaxNGSetSchema (~39 lines)
+  - xmlTextReaderGetAttributeNs (~38 lines)
+  - xmlTextReaderValue (~38 lines)
+  - xmlTextReaderMoveToAttributeNo (~37 lines)
+  - xmlReaderForFd (~37 lines)
+  - xmlNewTextReaderFilename (~34 lines)
+  - xmlTextReaderGetRemainder (~34 lines)
+  - xmlTextReaderAttributeCount (~34 lines)
+  - xmlTextReaderPreservePattern (~31 lines)
+
+### Remaining Uncovered Internal Functions (0 executions — craft APIs/inputs to reach!)
+  - xmlsave.c:153 xmlSaveCtxtInit (~1220 lines) -> 
+  - xmlschemastypes.c:2457 xmlSchemaValAtomicType (~1161 lines) -> 
+  - xinclude.c:161 xmlXIncludeErr (~823 lines) -> 
+  - parserInternals.c:179 xmlCtxtErrMemory (~775 lines) -> 
+  - error.c:232 xmlGenericErrorDefaultFunc (~752 lines) -> 
+  - error.c:272 xmlSetGenericErrorFunc (~712 lines) -> 
+  - relaxng.c:9589 xmlRelaxNGValidateState (~711 lines) -> 
+  - error.c:318 xmlSetStructuredErrorFunc (~680 lines) -> 
+  - error.c:339 xmlParserPrintFileInfo (~645 lines) -> 
+  - xmlsave.c:717 xmlSaveWriteIndent (~640 lines) -> 
+  - xmlschemas.c:24799 xmlSchemaVAttributesComplex (~597 lines) -> 
+  - xpath.c:9793 xmlXPathNodeCollectAndTest (~596 lines) -> 
+  - error.c:396 xmlParserPrintFileContext (~588 lines) -> 
+  - xmlschemas.c:16898 xmlSchemaDeriveAndValidateFacets (~534 lines) -> 
+
+### Partially-Covered Complex Function Hotspots
+  - parser.c xmlParseStartTag2 (missed 374/631 regions; e.g. )
+  - error.c xmlErrString (missed 238/255 regions; e.g. )
+  - tree.c xmlNodeParseAttValue (missed 206/294 regions; e.g. )
+  - xmlreader.c xmlTextReaderRead (missed 184/455 regions; e.g. L1204: ; L1205: if (reader == NULL))
+  - parser.c xmlParseTryOrFinish (missed 177/532 regions; e.g. )
+  - parser.c xmlParseReference (missed 170/215 regions; e.g. )
+  - parser.c xmlParseAttValueInternal (missed 144/381 regions; e.g. )
+  - parser.c xmlParseSDDecl (missed 139/167 regions; e.g. )
+  - SAX2.c xmlSAX2StartElementNs (missed 137/243 regions; e.g. )
+  - SAX2.c xmlSAX2AttributeNs (missed 133/198 regions; e.g. )
+
+### Current Best `driver.c`
+```c
+#include <libxml/xmlreader.h>
+#include <stddef.h>
+#include <stdint.h>
+
+/* Starter: advance an XML reader over a local, in-memory document. */
+int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+    if (size == 0 || size > 4096) {
+        return 0;
+    }
+
+    int options = XML_PARSE_NONET | XML_PARSE_NO_XXE | XML_PARSE_NOERROR | XML_PARSE_NOWARNING;
+    xmlTextReaderPtr reader = xmlReaderForMemory((const char *)data, (int)size,
+                                                NULL, NULL, options);
+    if (reader == NULL) {
+        return 0;
+    }
+
+    for (unsigned i = 0; i < 256 && xmlTextReaderRead(reader) == 1; ++i) {
+        (void)xmlTextReaderNodeType(reader);
+        (void)xmlTextReaderConstLocalName(reader);
+    }
+    xmlFreeTextReader(reader);
+    return 0;
+}
+```
+
+### Harness-Only Evolution Instructions (Iteration 2)
+Keep all working API paths from the current `driver.c` (do NOT drop existing coverage!) and ADD new API call sequences, option combinations, and cursor/read modes in ```c``` to cover as many **Uncovered Public APIs** and **Uncovered Internal Functions** above as possible without modifying external seeds. Ensure zero memory leaks!
+

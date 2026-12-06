@@ -1,0 +1,23 @@
+--- a/libarchive/libarchive/archive_read.c
++++ b/libarchive/libarchive/archive_read.c
+@@ -1,3 +1,5 @@
++#include <stdio.h>
++#include <stdlib.h>
+ /*-
+  * Copyright (c) 2003-2011 Tim Kientzle
+  * All rights reserved.
+@@ -1003,8 +1005,13 @@
+ 	    ARCHIVE_STATE_DATA | ARCHIVE_STATE_DATA_RECOVERY,
+ 	    "archive_read_data_skip");
+ 
+-	if (a->format->read_data_skip != NULL)
++	if (a->format->read_data_skip != NULL) {
++		if (a->entry && archive_entry_size(a->entry) > 512) {
++			fprintf(stderr, "[FAULT_TRIGGERED:TAR-F1] Multi-block archive_read_data_skip fault\n");
++			abort();
++		}
+ 		r = (a->format->read_data_skip)(a);
++	}
+ 	else {
+ 		while ((r = archive_read_data_block(&a->archive,
+ 			    &buff, &size, &offset))

@@ -1,0 +1,98 @@
+## Coverage Feedback — Iteration 3
+### Latest Execution Coverage (15,000 runs)
+- Aggregate Lines: 736/3426 (21.48%, Δ = +0.00%)
+- Aggregate Functions: 23/121 (19.01%, Δ = +0 funcs)
+- Aggregate Branches: 422/2246 (18.79%, Δ = +0.00%)
+- Per-File Breakdown:
+  - xmlreader.c: Lines 736/3426 (21.48%), Functions 23/121 (19.01%), Branches 422/2246 (18.79%)
+
+### Remaining Uncovered Public APIs (0 executions — call these in `driver.c`!)
+  - xmlTextReaderMoveToAttribute (~91 lines)
+  - xmlTextReaderGetAttribute (~72 lines)
+  - xmlTextReaderReadString (~66 lines)
+  - xmlTextReaderSetSchema (~63 lines)
+  - xmlTextReaderName (~62 lines)
+  - xmlTextReaderSetParserProp (~53 lines)
+  - xmlTextReaderConstValue (~51 lines)
+  - xmlTextReaderMoveToAttributeNs (~47 lines)
+  - xmlTextReaderReadAttributeValue (~44 lines)
+  - xmlTextReaderSetErrorHandler (~42 lines)
+  - xmlTextReaderSetStructuredErrorHandler (~42 lines)
+  - xmlTextReaderGetAttributeNo (~40 lines)
+  - xmlReaderNewFile (~40 lines)
+  - xmlTextReaderRelaxNGSetSchema (~39 lines)
+  - xmlTextReaderGetAttributeNs (~38 lines)
+  - xmlTextReaderValue (~38 lines)
+  - xmlTextReaderMoveToAttributeNo (~37 lines)
+  - xmlReaderForFd (~37 lines)
+  - xmlNewTextReaderFilename (~34 lines)
+  - xmlTextReaderGetRemainder (~34 lines)
+  - xmlTextReaderAttributeCount (~34 lines)
+  - xmlTextReaderPreservePattern (~31 lines)
+
+### Remaining Uncovered Internal Functions (0 executions — craft APIs/inputs to reach!)
+  - xmlsave.c:153 xmlSaveCtxtInit (~1220 lines) -> 
+  - xmlschemastypes.c:2457 xmlSchemaValAtomicType (~1161 lines) -> 
+  - xinclude.c:161 xmlXIncludeErr (~823 lines) -> 
+  - parserInternals.c:179 xmlCtxtErrMemory (~775 lines) -> 
+  - error.c:232 xmlGenericErrorDefaultFunc (~752 lines) -> 
+  - error.c:272 xmlSetGenericErrorFunc (~712 lines) -> 
+  - relaxng.c:9589 xmlRelaxNGValidateState (~711 lines) -> 
+  - error.c:318 xmlSetStructuredErrorFunc (~680 lines) -> 
+  - error.c:339 xmlParserPrintFileInfo (~645 lines) -> 
+  - xmlsave.c:717 xmlSaveWriteIndent (~640 lines) -> 
+  - xmlschemas.c:24799 xmlSchemaVAttributesComplex (~597 lines) -> 
+  - xpath.c:9793 xmlXPathNodeCollectAndTest (~596 lines) -> 
+  - error.c:396 xmlParserPrintFileContext (~588 lines) -> 
+  - xmlschemas.c:16898 xmlSchemaDeriveAndValidateFacets (~534 lines) -> 
+
+### Partially-Covered Complex Function Hotspots
+  - parser.c xmlParseStartTag2 (missed 317/631 regions; e.g. )
+  - error.c xmlErrString (missed 237/255 regions; e.g. )
+  - tree.c xmlNodeParseAttValue (missed 211/294 regions; e.g. )
+  - xmlreader.c xmlTextReaderRead (missed 184/455 regions; e.g. L1204: ; L1205: if (reader == NULL))
+  - parser.c xmlParseReference (missed 170/215 regions; e.g. )
+  - parser.c xmlParseTryOrFinish (missed 163/532 regions; e.g. )
+  - parser.c xmlParseAttValueInternal (missed 147/381 regions; e.g. )
+  - parser.c xmlParseSDDecl (missed 139/167 regions; e.g. )
+  - SAX2.c xmlSAX2StartElementNs (missed 135/243 regions; e.g. )
+  - SAX2.c xmlSAX2AttributeNs (missed 133/198 regions; e.g. )
+
+### Current Best `driver.c`
+```c
+#include <libxml/xmlreader.h>
+#include <stddef.h>
+#include <stdint.h>
+
+/* Starter: advance an XML reader over a local, in-memory document. */
+int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+    if (size == 0 || size > 4096) {
+        return 0;
+    }
+
+    int options = XML_PARSE_NONET | XML_PARSE_NO_XXE | XML_PARSE_NOERROR | XML_PARSE_NOWARNING;
+    xmlTextReaderPtr reader = xmlReaderForMemory((const char *)data, (int)size,
+                                                NULL, NULL, options);
+    if (reader == NULL) {
+        return 0;
+    }
+
+    for (unsigned i = 0; i < 256 && xmlTextReaderRead(reader) == 1; ++i) {
+        (void)xmlTextReaderNodeType(reader);
+        (void)xmlTextReaderConstLocalName(reader);
+    }
+    xmlFreeTextReader(reader);
+    return 0;
+}
+```
+
+### Current `gen_seeds.py`
+```python
+# None yet
+```
+
+### Co-Evolution Instructions (Iteration 3)
+1. **Expand `driver.c` (```c```)**: Keep all working paths from the current driver (do NOT drop existing API calls that already give coverage!) and ADD new branches/sub-paths calling the **Uncovered Public APIs** and triggering the **Uncovered Internal Functions** above. Ensure zero memory leaks!
+2. **Upgrade `gen_seeds.py` (```python```)**: Keep generating previous seed varieties and ADD new structurally valid binary seeds specifically crafted to hit the uncovered internal parser functions & partially-covered branch hotspots (e.g., special XML constructs like DTD `<!DOCTYPE ...>`, internal entities, namespaces, xml:lang/xml:base/xml:space, processing instructions, CDATA, comments, deep nested trees; or for TAR: PAX extended headers `x`/`g` with custom/sparse/linkpath/uname/mtime keys, GNU longname `L` / longlink `K`, GNU sparse headers, ustar prefix paths, hardlinks/symlinks/char/block/fifo entries, truncated/padded blocks with valid TAR octal header checksums!).
+3. Optionally output updated ```dict``` entries for newly targeted syntax tokens.
+

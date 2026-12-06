@@ -1,0 +1,73 @@
+
+Dictionary: 70 entries
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 17
+INFO: Loaded 1 modules   (12877 inline 8-bit counters): 12877 [0x5809624779b8, 0x58096247ac05), 
+INFO: Loaded 1 PC tables (12877 PCs): 12877 [0x58096247ac08,0x5809624ad0d8), 
+INFO:       53 files found in /home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libarchive/05_full_deepseek/iter_03/smoke_corpus
+INFO: seed corpus: files: 53 min: 4096b max: 10240b total: 235520b rss: 105Mb
+#54	INITED cov: 1094 ft: 2415 corp: 26/104Kb exec/s: 0 rss: 105Mb
+	NEW_FUNC[1/1]: 0x5809622c0b50 in close_filters agent_build_cache/build/./libarchive/libarchive/archive_read.c:1080
+#56	NEW    cov: 1105 ft: 2446 corp: 27/108Kb lim: 4096 exec/s: 0 rss: 105Mb L: 4096/4096 MS: 2 ChangeBinInt-CMP- DE: "\000\000\000r"-
+#58	REDUCE cov: 1105 ft: 2446 corp: 27/106Kb lim: 4096 exec/s: 0 rss: 105Mb L: 2588/4096 MS: 2 ChangeByte-EraseBytes-
+#59	NEW    cov: 1107 ft: 2449 corp: 28/110Kb lim: 4096 exec/s: 0 rss: 105Mb L: 4096/4096 MS: 1 ChangeBit-
+#64	NEW    cov: 1107 ft: 2475 corp: 29/114Kb lim: 4096 exec/s: 0 rss: 105Mb L: 4096/4096 MS: 5 ChangeByte-ChangeByte-ChangeByte-ChangeBinInt-PersAutoDict- DE: "\000\000\000r"-
+#66	NEW    cov: 1115 ft: 2494 corp: 30/118Kb lim: 4096 exec/s: 0 rss: 105Mb L: 4096/4096 MS: 2 ShuffleBytes-CrossOver-
+#72	REDUCE cov: 1115 ft: 2494 corp: 30/118Kb lim: 4096 exec/s: 0 rss: 105Mb L: 3805/4096 MS: 1 EraseBytes-
+#73	REDUCE cov: 1115 ft: 2496 corp: 31/121Kb lim: 4096 exec/s: 0 rss: 105Mb L: 3806/4096 MS: 1 InsertByte-
+#75	NEW    cov: 1119 ft: 2510 corp: 32/123Kb lim: 4096 exec/s: 0 rss: 105Mb L: 1545/4096 MS: 2 ChangeBit-CrossOver-
+#79	NEW    cov: 1119 ft: 2517 corp: 33/127Kb lim: 4096 exec/s: 0 rss: 105Mb L: 4096/4096 MS: 4 ChangeBinInt-ShuffleBytes-ManualDict-CrossOver- DE: "0000755"-
+#84	REDUCE cov: 1119 ft: 2517 corp: 33/127Kb lim: 4096 exec/s: 0 rss: 105Mb L: 3639/4096 MS: 5 ChangeByte-CrossOver-CrossOver-ShuffleBytes-EraseBytes-
+#88	NEW    cov: 1120 ft: 2518 corp: 34/130Kb lim: 4096 exec/s: 0 rss: 105Mb L: 3744/4096 MS: 4 CrossOver-ManualDict-CopyPart-CMP- DE: "charset="-"\305\260\336\000"-
+#89	NEW    cov: 1120 ft: 2520 corp: 35/134Kb lim: 4096 exec/s: 0 rss: 105Mb L: 4096/4096 MS: 1 ChangeBit-
+#96	REDUCE cov: 1120 ft: 2520 corp: 35/133Kb lim: 4096 exec/s: 0 rss: 105Mb L: 2498/4096 MS: 2 ShuffleBytes-EraseBytes-
+#105	REDUCE cov: 1120 ft: 2520 corp: 35/132Kb lim: 4096 exec/s: 0 rss: 105Mb L: 3467/4096 MS: 4 ShuffleBytes-ChangeASCIIInt-EraseBytes-ChangeBinInt-
+#111	NEW    cov: 1120 ft: 2528 corp: 36/136Kb lim: 4096 exec/s: 0 rss: 105Mb L: 4096/4096 MS: 1 ChangeASCIIInt-
+#125	NEW    cov: 1120 ft: 2530 corp: 37/138Kb lim: 4096 exec/s: 0 rss: 105Mb L: 2207/4096 MS: 4 ChangeBit-ChangeBit-ChangeBinInt-EraseBytes-
+#126	NEW    cov: 1120 ft: 2531 corp: 38/142Kb lim: 4096 exec/s: 0 rss: 105Mb L: 4096/4096 MS: 1 ChangeByte-
+#131	NEW    cov: 1120 ft: 2533 corp: 39/146Kb lim: 4096 exec/s: 0 rss: 105Mb L: 4096/4096 MS: 5 ManualDict-CopyPart-CopyPart-ChangeBit-ChangeBit- DE: "00000000000"-
+#132	REDUCE cov: 1120 ft: 2533 corp: 39/145Kb lim: 4096 exec/s: 0 rss: 105Mb L: 3406/4096 MS: 1 EraseBytes-
+#134	NEW    cov: 1120 ft: 2537 corp: 40/149Kb lim: 4096 exec/s: 0 rss: 105Mb L: 4096/4096 MS: 2 ShuffleBytes-ChangeBit-
+	NEW_FUNC[1/1]: 0x5809622bdea0 in archive_read_extract_set_skip_file agent_build_cache/build/./libarchive/libarchive/archive_read.c:125
+#135	NEW    cov: 1128 ft: 2622 corp: 41/152Kb lim: 4096 exec/s: 0 rss: 105Mb L: 2283/4096 MS: 1 EraseBytes-
+#139	NEW    cov: 1128 ft: 2623 corp: 42/155Kb lim: 4096 exec/s: 0 rss: 105Mb L: 3198/4096 MS: 4 CopyPart-PersAutoDict-CrossOver-CrossOver- DE: "\305\260\336\000"-
+#144	NEW    cov: 1130 ft: 2625 corp: 43/159Kb lim: 4096 exec/s: 0 rss: 105Mb L: 4096/4096 MS: 5 ManualDict-CrossOver-PersAutoDict-ChangeByte-CMP- DE: "GNU.sparse.numblocks"-"\305\260\336\000"-"WARC/"-
+#145	NEW    cov: 1131 ft: 2626 corp: 44/163Kb lim: 4096 exec/s: 0 rss: 105Mb L: 4096/4096 MS: 1 PersAutoDict- DE: "WARC/"-
+#148	REDUCE cov: 1131 ft: 2626 corp: 44/163Kb lim: 4096 exec/s: 0 rss: 105Mb L: 4047/4096 MS: 3 ShuffleBytes-CopyPart-CrossOver-
+#152	NEW    cov: 1131 ft: 2627 corp: 45/167Kb lim: 4096 exec/s: 0 rss: 105Mb L: 4078/4096 MS: 4 ChangeBit-ChangeByte-CMP-CrossOver- DE: "ANSI_"-
+#163	REDUCE cov: 1131 ft: 2627 corp: 45/166Kb lim: 4096 exec/s: 0 rss: 105Mb L: 3794/4096 MS: 1 EraseBytes-
+#171	NEW    cov: 1131 ft: 2629 corp: 46/170Kb lim: 4096 exec/s: 0 rss: 105Mb L: 3165/4096 MS: 3 ManualDict-ShuffleBytes-EraseBytes- DE: "GNU.sparse.numbytes"-
+#174	REDUCE cov: 1131 ft: 2630 corp: 47/172Kb lim: 4096 exec/s: 0 rss: 105Mb L: 2593/4096 MS: 3 InsertByte-CMP-PersAutoDict- DE: "\376\377\377\353"-"\305\260\336\000"-
+#178	REDUCE cov: 1131 ft: 2630 corp: 47/171Kb lim: 4096 exec/s: 0 rss: 105Mb L: 3380/4096 MS: 4 CrossOver-CopyPart-ChangeByte-EraseBytes-
+#183	REDUCE cov: 1131 ft: 2630 corp: 47/171Kb lim: 4096 exec/s: 0 rss: 105Mb L: 3283/4096 MS: 5 CrossOver-ChangeByte-ChangeByte-ShuffleBytes-EraseBytes-
+#195	NEW    cov: 1131 ft: 2631 corp: 48/175Kb lim: 4096 exec/s: 0 rss: 105Mb L: 4096/4096 MS: 2 ChangeBinInt-ChangeByte-
+#216	REDUCE cov: 1131 ft: 2631 corp: 48/173Kb lim: 4096 exec/s: 0 rss: 105Mb L: 2139/4096 MS: 1 EraseBytes-
+#221	REDUCE cov: 1132 ft: 2632 corp: 49/175Kb lim: 4096 exec/s: 0 rss: 105Mb L: 2574/4096 MS: 5 CrossOver-PersAutoDict-ShuffleBytes-InsertRepeatedBytes-ChangeBinInt- DE: "0000755"-
+#222	REDUCE cov: 1132 ft: 2632 corp: 49/175Kb lim: 4096 exec/s: 0 rss: 105Mb L: 3854/4096 MS: 1 EraseBytes-
+#223	REDUCE cov: 1132 ft: 2632 corp: 49/174Kb lim: 4096 exec/s: 0 rss: 105Mb L: 1586/4096 MS: 1 EraseBytes-
+#228	REDUCE cov: 1132 ft: 2632 corp: 49/173Kb lim: 4096 exec/s: 0 rss: 105Mb L: 3141/4096 MS: 5 PersAutoDict-ChangeBinInt-ShuffleBytes-ShuffleBytes-EraseBytes- DE: "WARC/"-
+	NEW_FUNC[1/1]: 0x580962397e20 in write_all_states agent_build_cache/build/./libarchive/libarchive/archive_check_magic.c:112
+#231	NEW    cov: 1153 ft: 2705 corp: 50/177Kb lim: 4096 exec/s: 0 rss: 105Mb L: 3823/4096 MS: 3 ManualDict-ChangeBit-InsertByte- DE: "\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000"-
+#237	REDUCE cov: 1153 ft: 2705 corp: 50/176Kb lim: 4096 exec/s: 0 rss: 105Mb L: 2762/4096 MS: 1 EraseBytes-
+#253	NEW    cov: 1153 ft: 2707 corp: 51/180Kb lim: 4096 exec/s: 0 rss: 105Mb L: 3806/4096 MS: 1 ManualDict- DE: "PaxHeader"-
+#254	REDUCE cov: 1153 ft: 2707 corp: 51/178Kb lim: 4096 exec/s: 0 rss: 105Mb L: 2650/4096 MS: 1 EraseBytes-
+#255	NEW    cov: 1153 ft: 2710 corp: 52/181Kb lim: 4096 exec/s: 0 rss: 105Mb L: 2783/4096 MS: 1 CrossOver-
+#263	NEW    cov: 1153 ft: 2711 corp: 53/185Kb lim: 4096 exec/s: 0 rss: 105Mb L: 4096/4096 MS: 3 ShuffleBytes-ChangeByte-ManualDict- DE: "user::rwx"-
+#266	NEW    cov: 1154 ft: 2716 corp: 54/189Kb lim: 4096 exec/s: 0 rss: 105Mb L: 3809/4096 MS: 3 InsertRepeatedBytes-ShuffleBytes-ChangeBinInt-
+#268	REDUCE cov: 1154 ft: 2718 corp: 55/192Kb lim: 4096 exec/s: 0 rss: 105Mb L: 3142/4096 MS: 2 CopyPart-InsertByte-
+#269	NEW    cov: 1154 ft: 2728 corp: 56/196Kb lim: 4096 exec/s: 0 rss: 105Mb L: 4096/4096 MS: 1 ChangeBinInt-
+#271	REDUCE cov: 1158 ft: 2785 corp: 57/199Kb lim: 4096 exec/s: 0 rss: 105Mb L: 3955/4096 MS: 2 InsertByte-InsertRepeatedBytes-
+#278	REDUCE cov: 1158 ft: 2786 corp: 58/202Kb lim: 4096 exec/s: 0 rss: 105Mb L: 2139/4096 MS: 2 ManualDict-CrossOver- DE: "GNU.sparse.numbytes"-
+	NEW_FUNC[1/1]: 0x580962383b00 in append_uint agent_build_cache/build/./libarchive/libarchive/archive_string_sprintf.c:55
+#280	NEW    cov: 1169 ft: 2797 corp: 59/206Kb lim: 4096 exec/s: 0 rss: 105Mb L: 4096/4096 MS: 2 ChangeBinInt-ChangeBinInt-
+#286	NEW    cov: 1169 ft: 2798 corp: 60/210Kb lim: 4096 exec/s: 0 rss: 105Mb L: 4096/4096 MS: 1 CopyPart-
+#287	REDUCE cov: 1169 ft: 2798 corp: 60/209Kb lim: 4096 exec/s: 0 rss: 105Mb L: 3244/4096 MS: 1 CrossOver-
+#300	DONE   cov: 1169 ft: 2798 corp: 60/209Kb lim: 4096 exec/s: 0 rss: 105Mb
+###### Recommended dictionary. ######
+"\000\000\000r" # Uses: 1
+"\305\260\336\000" # Uses: 4
+"WARC/" # Uses: 2
+"ANSI_" # Uses: 0
+"\376\377\377\353" # Uses: 1
+###### End of recommended dictionary. ######
+Done 300 runs in 0 second(s)

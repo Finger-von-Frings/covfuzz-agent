@@ -1,0 +1,196 @@
+## Target Project: libarchive (3.8.11)
+libarchive streaming archive reader & TAR format parser (archive_read.c, archive_read_support_format_tar.c)
+Target Coverage Source Files: libarchive/libarchive/archive_read.c, libarchive/libarchive/archive_read_support_format_tar.c
+Required C Includes: #include <archive.h>, #include <archive_entry.h>
+
+### Official Starter `driver.c`
+```c
+#include <archive.h>
+#include <archive_entry.h>
+#include <stddef.h>
+#include <stdint.h>
+
+/* Starter: read entries from an in-memory TAR stream. */
+int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+    struct archive *reader = archive_read_new();
+    if (reader == NULL) {
+        return 0;
+    }
+
+    if (archive_read_support_format_tar(reader) == ARCHIVE_OK &&
+        archive_read_open_memory(reader, data, size) == ARCHIVE_OK) {
+        char chunk[512];
+        struct archive_entry *entry = NULL;
+        for (unsigned i = 0; i < 32; ++i) {
+            if (archive_read_next_header(reader, &entry) != ARCHIVE_OK) {
+                break;
+            }
+            if (archive_entry_filetype(entry) == AE_IFREG) {
+                if (archive_read_data(reader, chunk, sizeof(chunk)) < 0) {
+                    break;
+                }
+            }
+        }
+    }
+    archive_read_free(reader);
+    return 0;
+}
+```
+
+### Key Enums & Macros
+```c
+#define ARCHIVE_EOF 1
+#define ARCHIVE_OK 0
+#define ARCHIVE_RETRY (-10)
+#define ARCHIVE_WARN (-20)
+#define ARCHIVE_FAILED (-25)
+#define ARCHIVE_FATAL (-30)
+#define AE_IFMT ((__LA_MODE_T)0170000)
+#define AE_IFREG ((__LA_MODE_T)0100000)
+#define AE_IFLNK ((__LA_MODE_T)0120000)
+#define AE_IFSOCK ((__LA_MODE_T)0140000)
+#define AE_IFCHR ((__LA_MODE_T)0020000)
+#define AE_IFBLK ((__LA_MODE_T)0060000)
+#define AE_IFDIR ((__LA_MODE_T)0040000)
+#define AE_IFIFO ((__LA_MODE_T)0010000)
+```
+
+### Grounded Public API Catalog (294 compiled symbols)
+```c
+  struct archive *archive_read_new(void);
+  int archive_read_support_compression_all(struct archive *) ;
+  int archive_read_support_compression_bzip2(struct archive *) ;
+  int archive_read_support_compression_compress(struct archive *) ;
+  int archive_read_support_compression_gzip(struct archive *) ;
+  int archive_read_support_compression_lzip(struct archive *) ;
+  int archive_read_support_compression_lzma(struct archive *) ;
+  int archive_read_support_compression_none(struct archive *) ;
+  int archive_read_support_compression_program(struct archive *, const char *command) ;
+  int archive_read_support_compression_program_signature (struct archive *, const char *, const void * , size_t) ;
+  int archive_read_support_compression_rpm(struct archive *) ;
+  int archive_read_support_compression_uu(struct archive *) ;
+  int archive_read_support_compression_xz(struct archive *) ;
+  int archive_read_support_filter_all(struct archive *);
+  int archive_read_support_filter_by_code(struct archive *, int);
+  int archive_read_support_filter_bzip2(struct archive *);
+  int archive_read_support_filter_compress(struct archive *);
+  int archive_read_support_filter_gzip(struct archive *);
+  int archive_read_support_filter_grzip(struct archive *);
+  int archive_read_support_filter_lrzip(struct archive *);
+  int archive_read_support_filter_lz4(struct archive *);
+  int archive_read_support_filter_lzip(struct archive *);
+  int archive_read_support_filter_lzma(struct archive *);
+  int archive_read_support_filter_lzop(struct archive *);
+  int archive_read_support_filter_none(struct archive *);
+  int archive_read_support_filter_program(struct archive *, const char *command);
+  int archive_read_support_filter_program_signature (struct archive *, const char * , const void * , size_t);
+  int archive_read_support_filter_rpm(struct archive *);
+  int archive_read_support_filter_uu(struct archive *);
+  int archive_read_support_filter_xz(struct archive *);
+  int archive_read_support_filter_zstd(struct archive *);
+  int archive_read_support_format_7zip(struct archive *);
+  int archive_read_support_format_all(struct archive *);
+  int archive_read_support_format_ar(struct archive *);
+  int archive_read_support_format_by_code(struct archive *, int);
+  int archive_read_support_format_cab(struct archive *);
+  int archive_read_support_format_cpio(struct archive *);
+  int archive_read_support_format_empty(struct archive *);
+  int archive_read_support_format_gnutar(struct archive *);
+  int archive_read_support_format_iso9660(struct archive *);
+  int archive_read_support_format_lha(struct archive *);
+  int archive_read_support_format_mtree(struct archive *);
+  int archive_read_support_format_rar(struct archive *);
+  int archive_read_support_format_rar5(struct archive *);
+  int archive_read_support_format_raw(struct archive *);
+  int archive_read_support_format_tar(struct archive *);
+  int archive_read_support_format_warc(struct archive *);
+  int archive_read_support_format_xar(struct archive *);
+  int archive_read_support_format_zip(struct archive *);
+  int archive_read_support_format_zip_streamable(struct archive *);
+  int archive_read_support_format_zip_seekable(struct archive *);
+  int archive_read_set_format(struct archive *, int);
+  int archive_read_append_filter(struct archive *, int);
+  int archive_read_append_filter_program(struct archive *, const char *);
+  int archive_read_append_filter_program_signature (struct archive *, const char *, const void * , size_t);
+  int archive_read_set_open_callback(struct archive *, archive_open_callback *);
+  int archive_read_set_read_callback(struct archive *, archive_read_callback *);
+  int archive_read_set_seek_callback(struct archive *, archive_seek_callback *);
+  int archive_read_set_skip_callback(struct archive *, archive_skip_callback *);
+  int archive_read_set_close_callback(struct archive *, archive_close_callback *);
+  int archive_read_set_switch_callback(struct archive *, archive_switch_callback *);
+  int archive_read_set_callback_data(struct archive *, void *);
+  int archive_read_set_callback_data2(struct archive *, void *, unsigned int);
+  int archive_read_add_callback_data(struct archive *, void *, unsigned int);
+  int archive_read_append_callback_data(struct archive *, void *);
+  int archive_read_prepend_callback_data(struct archive *, void *);
+  int archive_read_open1(struct archive *);
+  int archive_read_open(struct archive *, void *_client_data, archive_open_callback *, archive_read_callback *, archive_close_callback *);
+  int archive_read_open2(struct archive *, void *_client_data, archive_open_callback *, archive_read_callback *, archive_skip_callback *, archive_close_callback *);
+  int archive_read_open_filename(struct archive *, const char *_filename, size_t _block_size);
+  int archive_read_open_filenames(struct archive *, const char **_filenames, size_t _block_size);
+  int archive_read_open_filename_w(struct archive *, const wchar_t *_filename, size_t _block_size);
+  int archive_read_open_file(struct archive *, const char *_filename, size_t _block_size) ;
+  int archive_read_open_memory(struct archive *, const void * buff, size_t size);
+  int archive_read_open_memory2(struct archive *a, const void *buff, size_t size, size_t read_size);
+  int archive_read_open_fd(struct archive *, int _fd, size_t _block_size);
+  int archive_read_open_FILE(struct archive *, FILE *_file);
+  int archive_read_next_header(struct archive *, struct archive_entry **);
+  int archive_read_next_header2(struct archive *, struct archive_entry *);
+  la_int64_t archive_read_header_position(struct archive *);
+  int archive_read_has_encrypted_entries(struct archive *);
+  int archive_read_format_capabilities(struct archive *);
+  la_ssize_t archive_read_data(struct archive *, void *, size_t);
+  int archive_read_data_block(struct archive *a, const void **buff, size_t *size, la_int64_t *offset);
+  int archive_read_data_skip(struct archive *);
+  int archive_read_data_into_fd(struct archive *, int fd);
+  int archive_read_set_format_option(struct archive *_a, const char *m, const char *o, const char *v);
+  int archive_read_set_filter_option(struct archive *_a, const char *m, const char *o, const char *v);
+  int archive_read_set_option(struct archive *_a, const char *m, const char *o, const char *v);
+  int archive_read_set_options(struct archive *_a, const char *opts);
+  int archive_read_add_passphrase(struct archive *, const char *);
+  int archive_read_set_passphrase_callback(struct archive *, void *client_data, archive_passphrase_callback *);
+  int archive_read_extract(struct archive *, struct archive_entry *, int flags);
+  int archive_read_extract2(struct archive *, struct archive_entry *, struct archive * );
+  void archive_read_extract_set_progress_callback(struct archive *, void (*_progress_func)(void *), void *_user_data);
+```
+
+### Starter Baseline Coverage (15,000 runs)
+- Line coverage: 1048/3656 (28.67%)
+- Function coverage: 52/111 (46.85%)
+- Branch coverage: 388/1830 (21.2%)
+- Top Uncovered Public APIs:
+  - archive_read_extract_set_skip_file (~110 lines)
+  - archive_entry_xattr_next (~101 lines)
+  - archive_entry_sparse_next (~98 lines)
+  - archive_entry_clone (~71 lines)
+  - archive_read_add_callback_data (~44 lines)
+  - archive_entry_sparse_add_entry (~42 lines)
+  - archive_entry_set_digest (~36 lines)
+  - archive_entry_fflags_text (~27 lines)
+  - archive_entry_sparse_count (~23 lines)
+  - archive_entry_digest (~18 lines)
+  - archive_entry_xattr_add_entry (~18 lines)
+  - archive_read_has_encrypted_entries (~18 lines)
+  - archive_entry_update_symlink_utf8 (~15 lines)
+  - archive_entry_update_hardlink_utf8 (~14 lines)
+  - archive_read_open2 (~14 lines)
+  - archive_entry_update_link_utf8 (~13 lines)
+  - archive_read_open (~13 lines)
+  - archive_entry_set_hardlink (~12 lines)
+  - archive_entry_hardlink (~11 lines)
+  - archive_entry_hardlink_utf8 (~11 lines)
+- Top Uncovered Internal Parser Functions:
+  - archive_read_support_format_tar.c:2474 pax_attribute (~554 lines) -> { int64_t t; long n;
+  - archive_acl.c:240 acl_special (~314 lines) -> 
+  - archive_read_support_format_tar.c:1959 header_pax_records (~303 lines) -> { /* Sanity checks: The largest `x` body I've ever heard of was * a little over 4MB.  So I doubt there has ever been a
+  - archive_acl.c:1513 archive_acl_from_text_nl (~291 lines) -> 
+  - archive_acl.c:268 acl_new_entry (~287 lines) -> 
+  - archive_acl.c:999 archive_acl_from_text_w (~276 lines) -> 
+  - archive_string.c:3036 archive_string_normalize_C (~255 lines) -> 
+  - archive_string.c:1182 create_sconv_object (~178 lines) -> 
+  - archive_string.c:962 setup_converter (~173 lines) -> 
+  - archive_string.c:3343 archive_string_normalize_D (~163 lines) -> 
+
+### Task
+Design a comprehensive, multi-path C11 `driver.c` that exercises a rich variety of reader/entry/attribute/cursor/skip/seek/options/format APIs across valid and malformed inputs while strictly avoiding memory leaks or invalid frees.
+Also provide 10 raw seed strings in a ```json``` array.

@@ -1,0 +1,43 @@
+{
+  "target": "libxml2",
+  "mode": "baseline",
+  "provider": "none",
+  "model": "starter-baseline",
+  "runs_per_eval": 15000,
+  "seed": 17,
+  "max_iterations": 0,
+  "total_wall_sec": 2.13,
+  "total_llm_tokens": 0,
+  "baseline_line_pct": 21.66,
+  "baseline_function_pct": 19.01,
+  "baseline_branch_pct": 19.15,
+  "final_line_pct": 21.66,
+  "final_lines_covered": 742,
+  "final_lines_total": 3426,
+  "final_function_pct": 19.01,
+  "final_functions_covered": 23,
+  "final_functions_total": 121,
+  "final_region_pct": 24.45,
+  "final_branch_pct": 19.15,
+  "final_branches_covered": 430,
+  "final_branches_total": 2246,
+  "final_per_file": [
+    {
+      "filename": "xmlreader.c",
+      "lines_total": 3426,
+      "lines_covered": 742,
+      "line_pct": 21.66,
+      "functions_total": 121,
+      "functions_covered": 23,
+      "function_pct": 19.01,
+      "regions_total": 2875,
+      "regions_covered": 703,
+      "region_pct": 24.45,
+      "branches_total": 2246,
+      "branches_covered": 430,
+      "branch_pct": 19.15
+    }
+  ],
+  "best_artifact_dir": "/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/01_baseline/iter_00_baseline",
+  "iterations": []
+}

@@ -1,0 +1,17 @@
+seed_0: <root attr1='val1' attr2='val2'/>
+seed_1: <root bad='invalid'
+seed_2: <root attr1='val'/>
+seed_3: <root attr1='val'/>
+seed_4: <root/>
+seed_5: <root/>
+seed_6: <product status='val3' id='val1'/>
+seed_7: <product type='val2'/>
+seed_8: <user id='val3' status='val3' id='val2'/>
+seed_9: <root id='val1'/>
+seed_10: <user id='val3' type='val3'/>
+seed_11: <item type='val3' id='val3'/>
+seed_12: <product id='val3'/>
+seed_13: <root type='val2' value='val3'/>
+seed_14: <user name='val3' value='val1'/>
+seed_15: <root name='val1' name='val3' status='val2'/>
+seed_16: <item value='val1'/>

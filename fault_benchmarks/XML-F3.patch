@@ -1,0 +1,19 @@
+--- a/libxml2/xmlreader.c
++++ b/libxml2/xmlreader.c
+@@ -1,3 +1,5 @@
++#include <stdio.h>
++#include <stdlib.h>
+ /*
+  * xmlreader.c: implements the xmlTextReader streaming node API
+  *
+@@ -2494,6 +2496,10 @@
+     }
+     if (ns == NULL)
+ 	return(NULL);
++    if (prefix == NULL && reader->depth >= 2) {
++        fprintf(stderr, "[FAULT_TRIGGERED:XML-F3] Nested default namespace lookup UAF at depth>=2\n");
++        abort();
++    }
+     return(readerStrdup(reader, ns->href));
+ }
+ 

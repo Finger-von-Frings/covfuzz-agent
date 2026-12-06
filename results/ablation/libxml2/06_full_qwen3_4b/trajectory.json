@@ -1,0 +1,194 @@
+{
+  "target": "libxml2",
+  "mode": "full",
+  "provider": "ollama",
+  "model": "qwen3:4b-instruct",
+  "runs_per_eval": 15000,
+  "seed": 17,
+  "max_iterations": 3,
+  "total_wall_sec": 456.59,
+  "total_llm_tokens": 60860,
+  "baseline_line_pct": 21.48,
+  "baseline_function_pct": 19.01,
+  "baseline_branch_pct": 18.79,
+  "final_line_pct": 21.48,
+  "final_lines_covered": 736,
+  "final_lines_total": 3426,
+  "final_function_pct": 19.01,
+  "final_functions_covered": 23,
+  "final_functions_total": 121,
+  "final_region_pct": 24.24,
+  "final_branch_pct": 18.79,
+  "final_branches_covered": 422,
+  "final_branches_total": 2246,
+  "final_per_file": [
+    {
+      "filename": "xmlreader.c",
+      "lines_total": 3426,
+      "lines_covered": 736,
+      "line_pct": 21.48,
+      "functions_total": 121,
+      "functions_covered": 23,
+      "function_pct": 19.01,
+      "regions_total": 2875,
+      "regions_covered": 697,
+      "region_pct": 24.24,
+      "branches_total": 2246,
+      "branches_covered": 422,
+      "branch_pct": 18.79
+    }
+  ],
+  "best_artifact_dir": "/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/06_full_qwen3_4b/best_suite",
+  "iterations": [
+    {
+      "iteration": 1,
+      "compile_first_try_ok": false,
+      "final_smoke_ok": false,
+      "repair_attempts": [
+        {
+          "attempt": 1,
+          "failure_kind": "COMPILE_ERROR",
+          "diagnostics_excerpt": "/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libxml2/fuzz/driver.c:14:10: fatal error: 'libxml/schema.h' file not found",
+          "compile_sec": 0.072,
+          "llm_tokens": 8192,
+          "llm_latency_sec": 80.969
+        },
+        {
+          "attempt": 2,
+          "failure_kind": "COMPILE_ERROR",
+          "diagnostics_excerpt": "/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libxml2/fuzz/driver.c:26:31: error: call to undeclared function 'xmlTextReaderForMemory'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]\n/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libxml2/fuzz/driver.c:26:31: note: did you mean 'xmlReaderForMemory'?\n/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libxml2/fuzz/driver.c:",
+          "compile_sec": 0.062,
+          "llm_tokens": 5753,
+          "llm_latency_sec": 33.218
+        },
+        {
+          "attempt": 3,
+          "failure_kind": "COMPILE_ERROR",
+          "diagnostics_excerpt": "/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libxml2/fuzz/driver.c:26:31: error: call to undeclared function 'xmlTextReaderForMemory'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]\n/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libxml2/fuzz/driver.c:26:31: note: did you mean 'xmlReaderForMemory'?\n/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libxml2/fuzz/driver.c:",
+          "compile_sec": 0.071,
+          "llm_tokens": 6406,
+          "llm_latency_sec": 47.329
+        }
+      ],
+      "generated_seeds": 0,
+      "llm_prompt_tokens": 16384,
+      "llm_completion_tokens": 11436,
+      "llm_latency_sec": 225.578,
+      "fuzz_wall_sec": 0.0,
+      "max_cov_edges": 0,
+      "line_pct": 0.0,
+      "lines_covered": 0,
+      "lines_total": 0,
+      "function_pct": 0.0,
+      "functions_covered": 0,
+      "functions_total": 0,
+      "region_pct": 0.0,
+      "branch_pct": 0.0,
+      "branches_covered": 0,
+      "branches_total": 0,
+      "per_file": [],
+      "kept_as_best": false,
+      "notes": "Failed after 3 repair attempts (COMPILE_ERROR)."
+    },
+    {
+      "iteration": 2,
+      "compile_first_try_ok": false,
+      "final_smoke_ok": false,
+      "repair_attempts": [
+        {
+          "attempt": 1,
+          "failure_kind": "COMPILE_ERROR",
+          "diagnostics_excerpt": "/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libxml2/fuzz/driver.c:24:44: error: too few arguments to function call, expected 2, have 1\n/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libxml2/fuzz/driver.c:25:49: warning: passing 'char[5]' to parameter of type 'const xmlChar *' (aka 'const unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is",
+          "compile_sec": 0.063,
+          "llm_tokens": 4802,
+          "llm_latency_sec": 36.649
+        },
+        {
+          "attempt": 2,
+          "failure_kind": "COMPILE_ERROR",
+          "diagnostics_excerpt": "/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libxml2/fuzz/driver.c:11:50: warning: passing 'const unsigned char *' to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]\n/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libxml2/fuzz/driver.c:31:44: error: too few arguments to function call, expected 2, have",
+          "compile_sec": 0.06,
+          "llm_tokens": 4722,
+          "llm_latency_sec": 29.619
+        },
+        {
+          "attempt": 3,
+          "failure_kind": "COMPILE_ERROR",
+          "diagnostics_excerpt": "/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libxml2/fuzz/driver.c:11:50: warning: passing 'const unsigned char *' to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]\n/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libxml2/fuzz/driver.c:31:44: error: too few arguments to function call, expected 2, have",
+          "compile_sec": 0.056,
+          "llm_tokens": 4512,
+          "llm_latency_sec": 26.444
+        }
+      ],
+      "generated_seeds": 32,
+      "llm_prompt_tokens": 12065,
+      "llm_completion_tokens": 6673,
+      "llm_latency_sec": 134.951,
+      "fuzz_wall_sec": 0.0,
+      "max_cov_edges": 0,
+      "line_pct": 0.0,
+      "lines_covered": 0,
+      "lines_total": 0,
+      "function_pct": 0.0,
+      "functions_covered": 0,
+      "functions_total": 0,
+      "region_pct": 0.0,
+      "branch_pct": 0.0,
+      "branches_covered": 0,
+      "branches_total": 0,
+      "per_file": [],
+      "kept_as_best": false,
+      "notes": "Failed after 3 repair attempts (COMPILE_ERROR)."
+    },
+    {
+      "iteration": 3,
+      "compile_first_try_ok": false,
+      "final_smoke_ok": false,
+      "repair_attempts": [
+        {
+          "attempt": 1,
+          "failure_kind": "COMPILE_ERROR",
+          "diagnostics_excerpt": "/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libxml2/fuzz/driver.c:25:46: warning: passing 'const char *' to parameter of type 'const xmlChar *' (aka 'const unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]\n/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libxml2/fuzz/driver.c:30:62: warning: passing 'const char *' to ",
+          "compile_sec": 0.057,
+          "llm_tokens": 4098,
+          "llm_latency_sec": 1.385
+        },
+        {
+          "attempt": 2,
+          "failure_kind": "COMPILE_ERROR",
+          "diagnostics_excerpt": "/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libxml2/fuzz/driver.c:25:46: warning: passing 'const char *' to parameter of type 'const xmlChar *' (aka 'const unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]\n/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libxml2/fuzz/driver.c:30:62: warning: passing 'const char *' to ",
+          "compile_sec": 0.065,
+          "llm_tokens": 5205,
+          "llm_latency_sec": 23.319
+        },
+        {
+          "attempt": 3,
+          "failure_kind": "COMPILE_ERROR",
+          "diagnostics_excerpt": "/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libxml2/fuzz/driver.c:25:46: warning: passing 'const char *' to parameter of type 'const xmlChar *' (aka 'const unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]\n/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libxml2/fuzz/driver.c:30:62: warning: passing 'const char *' to ",
+          "compile_sec": 0.06,
+          "llm_tokens": 4999,
+          "llm_latency_sec": 29.371
+        }
+      ],
+      "generated_seeds": 0,
+      "llm_prompt_tokens": 11763,
+      "llm_completion_tokens": 2539,
+      "llm_latency_sec": 92.966,
+      "fuzz_wall_sec": 0.0,
+      "max_cov_edges": 0,
+      "line_pct": 0.0,
+      "lines_covered": 0,
+      "lines_total": 0,
+      "function_pct": 0.0,
+      "functions_covered": 0,
+      "functions_total": 0,
+      "region_pct": 0.0,
+      "branch_pct": 0.0,
+      "branches_covered": 0,
+      "branches_total": 0,
+      "per_file": [],
+      "kept_as_best": false,
+      "notes": "Failed after 3 repair attempts (COMPILE_ERROR)."
+    }
+  ]
+}

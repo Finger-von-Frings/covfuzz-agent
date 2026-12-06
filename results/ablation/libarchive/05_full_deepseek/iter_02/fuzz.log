@@ -1,0 +1,86 @@
+
+Dictionary: 70 entries
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 17
+INFO: Loaded 1 modules   (12877 inline 8-bit counters): 12877 [0x60275a1249b8, 0x60275a127c05), 
+INFO: Loaded 1 PC tables (12877 PCs): 12877 [0x60275a127c08,0x60275a15a0d8), 
+INFO:      103 files found in /home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libarchive/05_full_deepseek/iter_02/eval_corpus
+INFO: seed corpus: files: 103 min: 4096b max: 10240b total: 440320b rss: 105Mb
+#104	INITED cov: 1094 ft: 2415 corp: 28/112Kb exec/s: 0 rss: 105Mb
+#105	NEW    cov: 1103 ft: 2430 corp: 29/116Kb lim: 4096 exec/s: 0 rss: 105Mb L: 4096/4096 MS: 1 ManualDict- DE: "atime="-
+	NEW_FUNC[1/1]: 0x602759f6db50 in close_filters agent_build_cache/build/./libarchive/libarchive/archive_read.c:1080
+#108	NEW    cov: 1111 ft: 2458 corp: 30/117Kb lim: 4096 exec/s: 0 rss: 105Mb L: 1035/4096 MS: 3 EraseBytes-ChangeBit-CrossOver-
+	NEW_FUNC[1/1]: 0x60275a044e20 in write_all_states agent_build_cache/build/./libarchive/libarchive/archive_check_magic.c:112
+#110	NEW    cov: 1133 ft: 2524 corp: 31/121Kb lim: 4096 exec/s: 0 rss: 105Mb L: 4096/4096 MS: 2 ShuffleBytes-ManualDict- DE: "GNU.sparse.minor"-
+#111	NEW    cov: 1135 ft: 2527 corp: 32/125Kb lim: 4096 exec/s: 0 rss: 105Mb L: 4096/4096 MS: 1 ChangeByte-
+#112	REDUCE cov: 1135 ft: 2527 corp: 32/124Kb lim: 4096 exec/s: 0 rss: 105Mb L: 3899/4096 MS: 1 EraseBytes-
+#113	NEW    cov: 1135 ft: 2534 corp: 33/128Kb lim: 4096 exec/s: 0 rss: 105Mb L: 4096/4096 MS: 1 ChangeBit-
+#116	REDUCE cov: 1135 ft: 2534 corp: 33/128Kb lim: 4096 exec/s: 0 rss: 105Mb L: 4034/4096 MS: 3 CopyPart-ChangeBinInt-EraseBytes-
+#121	NEW    cov: 1135 ft: 2536 corp: 34/131Kb lim: 4096 exec/s: 0 rss: 105Mb L: 3291/4096 MS: 5 ShuffleBytes-CopyPart-ShuffleBytes-ChangeBinInt-EraseBytes-
+#123	REDUCE cov: 1138 ft: 2555 corp: 35/135Kb lim: 4096 exec/s: 0 rss: 105Mb L: 3899/4096 MS: 2 ChangeBinInt-ChangeBit-
+#124	NEW    cov: 1140 ft: 2583 corp: 36/135Kb lim: 4096 exec/s: 0 rss: 105Mb L: 199/4096 MS: 1 CrossOver-
+#130	NEW    cov: 1140 ft: 2584 corp: 37/139Kb lim: 4096 exec/s: 0 rss: 105Mb L: 4096/4096 MS: 1 ChangeBit-
+#134	REDUCE cov: 1140 ft: 2584 corp: 37/139Kb lim: 4096 exec/s: 0 rss: 105Mb L: 3639/4096 MS: 4 CrossOver-CrossOver-ShuffleBytes-EraseBytes-
+#138	NEW    cov: 1142 ft: 2586 corp: 38/143Kb lim: 4096 exec/s: 0 rss: 105Mb L: 3744/4096 MS: 4 CrossOver-ManualDict-CopyPart-CMP- DE: "charset="-"\305\260\336\000"-
+#139	NEW    cov: 1142 ft: 2587 corp: 39/147Kb lim: 4096 exec/s: 0 rss: 105Mb L: 4096/4096 MS: 1 ChangeBit-
+... (630 lines omitted) ...
+"\305\260\336\000" # Uses: 20
+"\015\000\000\000\000\000\000\000" # Uses: 25
+"Rar!\032\007\000" # Uses: 14
+"ANSI_" # Uses: 20
+"#mtree" # Uses: 16
+"\354\377\377\377" # Uses: 19
+"\0004" # Uses: 15
+"UTF-16LE" # Uses: 18
+"\000\000\000\000u" # Uses: 19
+"PK\005\006" # Uses: 16
+"\377\377\377\377" # Uses: 14
+"hdrcharse" # Uses: 9
+"i\000" # Uses: 14
+"!<arch>\012" # Uses: 13
+"\005\000\000\000\000\000\000\000" # Uses: 17
+"\000\000\000\000\000\000\000\034" # Uses: 8
+"\377\377\377\017" # Uses: 16
+"\013\000\000\000\000\000\000\000" # Uses: 6
+"@\000\000\000\000\000\000\000" # Uses: 13
+"Rar!\032\007\001\000" # Uses: 13
+"\355\377\377\377" # Uses: 12
+"?\000\000\000\000\000\000\000" # Uses: 11
+"A\000\000\000\000\000\000\000" # Uses: 11
+"\000\000\000\020" # Uses: 15
+"\377\377\377\377\377\377\377\377" # Uses: 14
+"a.txt\000" # Uses: 10
+"UTF16BE" # Uses: 8
+"\377\377\377\377\377\377\377\004" # Uses: 6
+"7\000" # Uses: 7
+"\214\000\000\000\000\000\000\000" # Uses: 8
+"\000\000\0005" # Uses: 12
+"\035\000\000\000\000\000\000\000" # Uses: 5
+"070727" # Uses: 8
+":\000\000\000\000\000\000\000" # Uses: 9
+"\377\001" # Uses: 11
+"\001\000\000\000\000\000\000\011" # Uses: 12
+"\001\000\000\000\000\000\000?" # Uses: 6
+"\000\000\000\000\001\000\000\000" # Uses: 6
+"ANSI_X3." # Uses: 5
+"WARC/" # Uses: 4
+"\377\377\377\354" # Uses: 5
+"\000\000\000\000\000\000\000@" # Uses: 5
+"\377\335\260\305" # Uses: 3
+"link" # Uses: 1
+"070702" # Uses: 5
+"note" # Uses: 6
+"\377\377&\026" # Uses: 3
+"070707" # Uses: 2
+"chr\000\000\000" # Uses: 2
+"ANSI" # Uses: 1
+"\014\000\000\000\000\000\000\000" # Uses: 5
+"070727\000\000" # Uses: 1
+"\352\377\377\377" # Uses: 2
+"UTF8" # Uses: 1
+"\367\377\377\377" # Uses: 0
+"MSCF" # Uses: 0
+"\007\000\000\000" # Uses: 0
+"\377\377\376\376" # Uses: 0
+###### End of recommended dictionary. ######
+Done 15000 runs in 1 second(s)

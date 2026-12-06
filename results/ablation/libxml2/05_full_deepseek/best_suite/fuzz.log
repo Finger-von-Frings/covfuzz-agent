@@ -1,0 +1,86 @@
+
+Dictionary: 7 entries
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 17
+INFO: Loaded 1 modules   (44281 inline 8-bit counters): 44281 [0x5cab7399a388, 0x5cab739a5081), 
+INFO: Loaded 1 PC tables (44281 PCs): 44281 [0x5cab739a5088,0x5cab73a52018), 
+INFO:       38 files found in /home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/05_full_deepseek/iter_01/eval_corpus
+INFO: seed corpus: files: 38 min: 10b max: 507b total: 2314b rss: 84Mb
+#41	INITED cov: 2726 ft: 6894 corp: 38/2314b exec/s: 0 rss: 84Mb
+#43	NEW    cov: 2728 ft: 6899 corp: 39/2329b lim: 507 exec/s: 0 rss: 84Mb L: 15/507 MS: 1 InsertByte-
+	NEW_FUNC[1/1]: 0x5cab737cf6a0 in xmlIsNameStartChar agent_build_cache/build/./libxml2/parser.c:3060
+#44	NEW    cov: 2758 ft: 6937 corp: 40/2337b lim: 507 exec/s: 0 rss: 84Mb L: 8/507 MS: 1 EraseBytes-
+	NEW_FUNC[1/1]: 0x5cab737ce940 in xmlIsNameChar agent_build_cache/build/./libxml2/parser.c:3068
+#46	NEW    cov: 2794 ft: 7013 corp: 41/2399b lim: 507 exec/s: 0 rss: 84Mb L: 62/507 MS: 1 CrossOver-
+#47	NEW    cov: 2794 ft: 7019 corp: 42/2469b lim: 507 exec/s: 0 rss: 84Mb L: 70/507 MS: 1 ChangeASCIIInt-
+#48	NEW    cov: 2796 ft: 7031 corp: 43/2512b lim: 507 exec/s: 0 rss: 84Mb L: 43/507 MS: 1 EraseBytes-
+#49	NEW    cov: 2797 ft: 7045 corp: 44/2572b lim: 507 exec/s: 0 rss: 84Mb L: 60/507 MS: 1 ManualDict- DE: "</root>"-
+#51	NEW    cov: 2798 ft: 7049 corp: 45/2642b lim: 507 exec/s: 0 rss: 84Mb L: 70/507 MS: 1 CrossOver-
+#52	NEW    cov: 2798 ft: 7055 corp: 46/2797b lim: 507 exec/s: 0 rss: 84Mb L: 155/507 MS: 1 InsertRepeatedBytes-
+#53	NEW    cov: 2798 ft: 7058 corp: 47/2861b lim: 507 exec/s: 0 rss: 84Mb L: 64/507 MS: 1 ChangeASCIIInt-
+#54	NEW    cov: 2816 ft: 7098 corp: 48/2910b lim: 507 exec/s: 0 rss: 84Mb L: 49/507 MS: 1 ChangeByte-
+#56	NEW    cov: 2819 ft: 7216 corp: 49/3035b lim: 507 exec/s: 0 rss: 84Mb L: 125/507 MS: 1 CopyPart-
+	NEW_FUNC[1/1]: 0x5cab737e1260 in xmlNsErr agent_build_cache/build/./libxml2/parser.c:384
+#57	NEW    cov: 2847 ft: 7305 corp: 50/3110b lim: 507 exec/s: 0 rss: 84Mb L: 75/507 MS: 1 InsertRepeatedBytes-
+#59	NEW    cov: 2852 ft: 7311 corp: 51/3166b lim: 507 exec/s: 0 rss: 84Mb L: 56/507 MS: 2 ShuffleBytes-CopyPart-
+... (946 lines omitted) ...
+"\377\377\037\000" # Uses: 18
+"\377\377\377\177\000\000\000\000" # Uses: 28
+"$\000\000\000\000\000\000\000" # Uses: 12
+"\004\000\000\000\000\000\000\000" # Uses: 29
+"\010\000\000\000" # Uses: 22
+"\001\011" # Uses: 19
+"\000r" # Uses: 22
+"\377$" # Uses: 9
+"\377%" # Uses: 18
+"\000\000\000\000" # Uses: 23
+"\002\000\000\000" # Uses: 17
+"Q\000\000\000" # Uses: 13
+"\006\000" # Uses: 24
+"\015\000\000\000" # Uses: 17
+"\377\377\377\377\377\377\377\377" # Uses: 24
+"\000\000\000\000\000\000\000\034" # Uses: 16
+"\000\000\000\000\000\000\000$" # Uses: 12
+"\000\001" # Uses: 11
+"\001\000\000P" # Uses: 21
+"\001\020" # Uses: 19
+"\371\000\000\000\000\000\000\000" # Uses: 16
+"\000\000\000\013" # Uses: 16
+"\001\000\000\000\000\000\000\314" # Uses: 13
+"\001\000\000\000\000\000\000\023" # Uses: 14
+"\004\000\000\000" # Uses: 9
+"\001\000\000\002" # Uses: 11
+"m\027\000\000\000\000\000\000" # Uses: 13
+"\227\000\000\000" # Uses: 10
+"id" # Uses: 9
+"Y\000" # Uses: 12
+"\000\000\000\000\000\000\000d" # Uses: 10
+"\377\377\377\377\377\377\377\371" # Uses: 11
+"\001\000\000\000\000\000\000." # Uses: 12
+"\010\000\000\000\000\000\000\000" # Uses: 15
+"P\000\000\000" # Uses: 10
+"w\000" # Uses: 8
+"?\000\000\000\000\000\000\000" # Uses: 10
+"\000\016" # Uses: 3
+"xx" # Uses: 6
+"\377\377\377\000" # Uses: 8
+"\372\000\000\000\000\000\000\000" # Uses: 8
+"\017 \000\000" # Uses: 5
+"\000\000\000\000\000\230\226\200" # Uses: 5
+"\012\000\000\000\000\000\000\000" # Uses: 5
+"\223\223\\\242" # Uses: 5
+"\002\000" # Uses: 7
+"\000\000\000'" # Uses: 4
+"/\000\000\000\000\000\000\000" # Uses: 2
+"\377\377\377X" # Uses: 2
+"\377\377\377\004" # Uses: 5
+"\026\000\000\000\000\000\000\000" # Uses: 1
+"=\000" # Uses: 7
+"\001\262" # Uses: 3
+"\376\377\377?\000\000\000\000" # Uses: 2
+"\002\000\000\000\000\000\000\000" # Uses: 1
+"\377\000" # Uses: 0
+"\365\026\000\000\000\000\000\000" # Uses: 0
+"\000\000\000\000\000\000\0017" # Uses: 0
+###### End of recommended dictionary. ######
+Done 15000 runs in 1 second(s)

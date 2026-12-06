@@ -1,0 +1,87 @@
+
+Dictionary: 7 entries
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 17
+INFO: Loaded 1 modules   (44379 inline 8-bit counters): 44379 [0x620e91b66748, 0x620e91b714a3), 
+INFO: Loaded 1 PC tables (44379 PCs): 44379 [0x620e91b714a8,0x620e91c1ea58), 
+INFO:        3 files found in /home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/03_harness_only_deepseek/iter_02/smoke_corpus
+INFO: seed corpus: files: 3 min: 59b max: 75b total: 201b rss: 84Mb
+#5	INITED cov: 468 ft: 513 corp: 3/201b exec/s: 0 rss: 84Mb
+#7	NEW    cov: 470 ft: 515 corp: 4/260b lim: 75 exec/s: 0 rss: 84Mb L: 59/75 MS: 2 ChangeByte-ChangeByte-
+#10	NEW    cov: 474 ft: 520 corp: 5/285b lim: 75 exec/s: 0 rss: 84Mb L: 25/75 MS: 3 InsertRepeatedBytes-ChangeBinInt-CrossOver-
+	NEW_FUNC[1/224]: 0x620e916f59e0 in xmlErrString agent_build_cache/build/./libxml2/error.c:1012
+	NEW_FUNC[2/224]: 0x620e916fa4d0 in xmlParserNsLookupSax agent_build_cache/build/./libxml2/parser.c:1603
+#15	NEW    cov: 2128 ft: 2465 corp: 6/355b lim: 75 exec/s: 0 rss: 84Mb L: 70/75 MS: 4 InsertByte-ChangeBinInt-ChangeASCIIInt-CopyPart-
+#16	NEW    cov: 2135 ft: 2512 corp: 7/403b lim: 75 exec/s: 0 rss: 84Mb L: 48/75 MS: 1 CrossOver-
+#17	NEW    cov: 2135 ft: 2514 corp: 8/478b lim: 75 exec/s: 0 rss: 84Mb L: 75/75 MS: 1 ChangeASCIIInt-
+#24	NEW    cov: 2140 ft: 2527 corp: 9/548b lim: 75 exec/s: 0 rss: 84Mb L: 70/75 MS: 1 CopyPart-
+#25	NEW    cov: 2142 ft: 2530 corp: 10/618b lim: 75 exec/s: 0 rss: 84Mb L: 70/75 MS: 1 InsertRepeatedBytes-
+#34	NEW    cov: 2142 ft: 2536 corp: 11/649b lim: 75 exec/s: 0 rss: 84Mb L: 31/75 MS: 4 ChangeBinInt-ChangeByte-ChangeBit-CrossOver-
+#42	NEW    cov: 2142 ft: 2539 corp: 12/674b lim: 75 exec/s: 0 rss: 84Mb L: 25/75 MS: 3 ChangeBinInt-ChangeByte-CrossOver-
+#44	NEW    cov: 2144 ft: 2548 corp: 13/744b lim: 75 exec/s: 0 rss: 84Mb L: 70/75 MS: 1 ChangeASCIIInt-
+#45	REDUCE cov: 2144 ft: 2548 corp: 13/721b lim: 75 exec/s: 0 rss: 84Mb L: 36/75 MS: 1 EraseBytes-
+#47	NEW    cov: 2162 ft: 2585 corp: 14/736b lim: 75 exec/s: 0 rss: 84Mb L: 15/75 MS: 1 CrossOver-
+=================================================================
+==17043==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x73d8f11150b0 at pc 0x620e91a1e475 bp 0x7ffe52c94f60 sp 0x7ffe52c94f58
+READ of size 8 at 0x73d8f11150b0 thread T0
+    #0 0x620e91a1e474 in xmlNewPatParserContext agent_build_cache/build/./libxml2/pattern.c:302:20
+    #1 0x620e91a1e474 in xmlPatternCompileSafe agent_build_cache/build/./libxml2/pattern.c:2102:13
+    #2 0x620e91a1efbf in xmlPatterncompile agent_build_cache/build/./libxml2/pattern.c:2206:5
+    #3 0x620e9184229f in xmlTextReaderPreservePattern agent_build_cache/build/./libxml2/xmlreader.c:3859:12
+    #4 0x620e916ef6a6 in exercise_preserve_pattern agent_build_cache/build/./fuzz/driver.c:248:15
+    #5 0x620e916ef6a6 in LLVMFuzzerTestOneInput agent_build_cache/build/./fuzz/driver.c:529:5
+    #6 0x620e915f9e24 in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/03_harness_only_deepseek/iter_02/bin/libxml2-fuzz+0x1a1e24) (BuildId: 35b42826ebbc6f6b3c779fbac488d388376fd9ed)
+    #7 0x620e915f9519 in fuzzer::Fuzzer::RunOne(unsigned char const*, unsigned long, bool, fuzzer::InputInfo*, bool, bool*) (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/03_harness_only_deepseek/iter_02/bin/libxml2-fuzz+0x1a1519) (BuildId: 35b42826ebbc6f6b3c779fbac488d388376fd9ed)
+    #8 0x620e915fad05 in fuzzer::Fuzzer::MutateAndTestOne() (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/03_harness_only_deepseek/iter_02/bin/libxml2-fuzz+0x1a2d05) (BuildId: 35b42826ebbc6f6b3c779fbac488d388376fd9ed)
+    #9 0x620e915fb865 in fuzzer::Fuzzer::Loop(std::vector<fuzzer::SizedFile, std::allocator<fuzzer::SizedFile>>&) (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/03_harness_only_deepseek/iter_02/bin/libxml2-fuzz+0x1a3865) (BuildId: 35b42826ebbc6f6b3c779fbac488d388376fd9ed)
+    #10 0x620e915e8b3f in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/03_harness_only_deepseek/iter_02/bin/libxml2-fuzz+0x190b3f) (BuildId: 35b42826ebbc6f6b3c779fbac488d388376fd9ed)
+    #11 0x620e916131c6 in main (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/03_harness_only_deepseek/iter_02/bin/libxml2-fuzz+0x1bb1c6) (BuildId: 35b42826ebbc6f6b3c779fbac488d388376fd9ed)
+    #12 0x73d8f322a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #13 0x73d8f322a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #14 0x620e915ddb24 in _start (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/03_harness_only_deepseek/iter_02/bin/libxml2-fuzz+0x185b24) (BuildId: 35b42826ebbc6f6b3c779fbac488d388376fd9ed)
+
+Address 0x73d8f11150b0 is located in stack of thread T0 at offset 48 in frame
+    #0 0x620e916ee8df in LLVMFuzzerTestOneInput agent_build_cache/build/./fuzz/driver.c:378
+
+  This frame has 1 object(s):
+    [32, 48) 'namespaces.i' (line 245) <== Memory access at offset 48 overflows this variable
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-overflow agent_build_cache/build/./libxml2/pattern.c:302:20 in xmlNewPatParserContext
+Shadow bytes around the buggy address:
+  0x73d8f1114e00: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5
+  0x73d8f1114e80: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5
+  0x73d8f1114f00: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5
+  0x73d8f1114f80: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5
+  0x73d8f1115000: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5
+=>0x73d8f1115080: f1 f1 f1 f1 00 00[f3]f3 f5 f5 f5 f5 f5 f5 f5 f5
+  0x73d8f1115100: f1 f1 f1 f1 00 f3 f3 f3 00 00 00 00 00 00 00 00
+  0x73d8f1115180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x73d8f1115200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x73d8f1115280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x73d8f1115300: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==17043==ABORTING
+MS: 1 InsertRepeatedBytes-; base unit: 41aa2eb3830fe8033a476bdf4ca01d8cfb940fe0
+0x8a,0x8a,0x8a,0x8a,0x8a,0x8a,0x8a,0x8a,0x8a,0x8a,0x8a,0x8a,0x8a,0x8a,0x8a,0x8a,0x8a,0x8a,0x3c,0x73,0x68,0x6f,0x70,0x3a,0x6f,0x72,0x64,0x65,0x72,0x20,0x78,0x6d,0x6c,0x6e,0x73,0x3a,0x3c,0x73,0x68,0x6f,0x70,0x3a,0x6f,0x72,0x64,0x65,0x72,0x20,0x78,
+\212\212\212\212\212\212\212\212\212\212\212\212\212\212\212\212\212\212<shop:order xmlns:<shop:order x
+artifact_prefix='./'; Test unit written to ./crash-00c56d5aa9a2580d4e3051f6c55f7f51dd86bb32
+Base64: ioqKioqKioqKioqKioqKioqKPHNob3A6b3JkZXIgeG1sbnM6PHNob3A6b3JkZXIgeA==

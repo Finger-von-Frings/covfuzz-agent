@@ -1,0 +1,70 @@
+
+Dictionary: 7 entries
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 17
+INFO: Loaded 1 modules   (44426 inline 8-bit counters): 44426 [0x607d60253a08, 0x607d6025e792), 
+INFO: Loaded 1 PC tables (44426 PCs): 44426 [0x607d6025e798,0x607d6030c038), 
+INFO:        3 files found in /home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/03_harness_only_deepseek/iter_03/smoke_corpus
+INFO: seed corpus: files: 3 min: 59b max: 75b total: 201b rss: 84Mb
+#6	INITED cov: 2164 ft: 3128 corp: 3/201b exec/s: 0 rss: 84Mb
+#8	NEW    cov: 2166 ft: 3140 corp: 4/260b lim: 75 exec/s: 0 rss: 84Mb L: 59/75 MS: 1 ChangeByte-
+#9	NEW    cov: 2166 ft: 3144 corp: 5/319b lim: 75 exec/s: 0 rss: 84Mb L: 59/75 MS: 1 ShuffleBytes-
+#10	NEW    cov: 2170 ft: 3151 corp: 6/386b lim: 75 exec/s: 0 rss: 84Mb L: 67/75 MS: 1 ChangeASCIIInt-
+#12	NEW    cov: 2170 ft: 3156 corp: 7/441b lim: 75 exec/s: 0 rss: 84Mb L: 55/75 MS: 2 EraseBytes-ShuffleBytes-
+#13	NEW    cov: 2171 ft: 3159 corp: 8/516b lim: 75 exec/s: 0 rss: 84Mb L: 75/75 MS: 1 ChangeBit-
+#15	NEW    cov: 2171 ft: 3161 corp: 9/570b lim: 75 exec/s: 0 rss: 84Mb L: 54/75 MS: 1 EraseBytes-
+#16	NEW    cov: 2171 ft: 3162 corp: 10/625b lim: 75 exec/s: 0 rss: 84Mb L: 55/75 MS: 1 ChangeBit-
+#18	NEW    cov: 2171 ft: 3167 corp: 11/680b lim: 75 exec/s: 0 rss: 84Mb L: 55/75 MS: 1 InsertByte-
+#19	NEW    cov: 2171 ft: 3169 corp: 12/735b lim: 75 exec/s: 0 rss: 84Mb L: 55/75 MS: 1 ShuffleBytes-
+#22	NEW    cov: 2171 ft: 3171 corp: 13/767b lim: 75 exec/s: 0 rss: 84Mb L: 32/75 MS: 2 EraseBytes-ChangeByte-
+#24	NEW    cov: 2171 ft: 3172 corp: 14/833b lim: 75 exec/s: 0 rss: 84Mb L: 66/75 MS: 2 EraseBytes-ChangeByte-
+#27	NEW    cov: 2171 ft: 3175 corp: 15/899b lim: 75 exec/s: 0 rss: 84Mb L: 66/75 MS: 2 ShuffleBytes-CopyPart-
+#28	NEW    cov: 2171 ft: 3178 corp: 16/948b lim: 75 exec/s: 0 rss: 84Mb L: 49/75 MS: 1 EraseBytes-
+#31	NEW    cov: 2171 ft: 3179 corp: 17/1003b lim: 75 exec/s: 0 rss: 84Mb L: 55/75 MS: 2 InsertByte-CopyPart-
+#34	NEW    cov: 2173 ft: 3184 corp: 18/1023b lim: 75 exec/s: 0 rss: 84Mb L: 20/75 MS: 3 EraseBytes-ChangeBit-CopyPart-
+#36	NEW    cov: 2173 ft: 3250 corp: 19/1044b lim: 75 exec/s: 0 rss: 84Mb L: 21/75 MS: 1 CrossOver-
+#38	NEW    cov: 2173 ft: 3251 corp: 20/1082b lim: 75 exec/s: 0 rss: 84Mb L: 38/75 MS: 2 CrossOver-ManualDict- DE: "</root>"-
+#40	NEW    cov: 2173 ft: 3252 corp: 21/1142b lim: 75 exec/s: 0 rss: 84Mb L: 60/75 MS: 2 ChangeBinInt-InsertRepeatedBytes-
+#42	NEW    cov: 2174 ft: 3253 corp: 22/1203b lim: 75 exec/s: 0 rss: 84Mb L: 61/75 MS: 2 InsertByte-ShuffleBytes-
+#49	NEW    cov: 2174 ft: 3254 corp: 23/1258b lim: 75 exec/s: 0 rss: 84Mb L: 55/75 MS: 2 ManualDict-ShuffleBytes- DE: "]]>"-
+#51	NEW    cov: 2174 ft: 3255 corp: 24/1313b lim: 75 exec/s: 0 rss: 84Mb L: 55/75 MS: 1 CrossOver-
+#55	NEW    cov: 2174 ft: 3257 corp: 25/1383b lim: 75 exec/s: 0 rss: 84Mb L: 70/75 MS: 4 CopyPart-CMP-CopyPart-CMP- DE: "\005\000\000\000"-"\377\377\377\377\377\377\377\005"-
+#67	NEW    cov: 2174 ft: 3258 corp: 26/1394b lim: 75 exec/s: 0 rss: 84Mb L: 11/75 MS: 2 ShuffleBytes-EraseBytes-
+#68	NEW    cov: 2174 ft: 3260 corp: 27/1469b lim: 75 exec/s: 0 rss: 84Mb L: 75/75 MS: 1 ChangeBinInt-
+#73	NEW    cov: 2174 ft: 3263 corp: 28/1529b lim: 75 exec/s: 0 rss: 84Mb L: 60/75 MS: 4 InsertByte-ShuffleBytes-ChangeByte-ChangeBit-
+#79	NEW    cov: 2175 ft: 3265 corp: 29/1597b lim: 75 exec/s: 0 rss: 84Mb L: 68/75 MS: 5 ChangeByte-PersAutoDict-EraseBytes-CopyPart-ManualDict- DE: "</root>"-"&amp;"-
+#85	NEW    cov: 2175 ft: 3267 corp: 30/1636b lim: 75 exec/s: 0 rss: 84Mb L: 39/75 MS: 1 EraseBytes-
+	NEW_FUNC[1/11]: 0x607d5fe3c560 in xmlCtxtSetMaxAmplification agent_build_cache/build/./libxml2/parser.c:13344
+	NEW_FUNC[2/11]: 0x607d5fe3c970 in xmlReadMemory agent_build_cache/build/./libxml2/parser.c:13491
+#89	NEW    cov: 2300 ft: 3592 corp: 31/1696b lim: 75 exec/s: 0 rss: 84Mb L: 60/75 MS: 4 CopyPart-ShuffleBytes-ShuffleBytes-ShuffleBytes-
+#93	NEW    cov: 2300 ft: 3593 corp: 32/1740b lim: 75 exec/s: 0 rss: 84Mb L: 44/75 MS: 3 ChangeBit-ManualDict-ChangeBit- DE: "<root>"-
+#100	NEW    cov: 2300 ft: 3595 corp: 33/1799b lim: 75 exec/s: 0 rss: 84Mb L: 59/75 MS: 1 ChangeBit-
+#110	NEW    cov: 2300 ft: 3596 corp: 34/1840b lim: 75 exec/s: 0 rss: 84Mb L: 41/75 MS: 5 ManualDict-EraseBytes-PersAutoDict-ManualDict-CrossOver- DE: "]]>"-"</root>"-"]]>"-
+#129	NEW    cov: 2305 ft: 3614 corp: 35/1851b lim: 75 exec/s: 0 rss: 84Mb L: 11/75 MS: 4 ChangeBit-ChangeByte-PersAutoDict-CMP- DE: "]]>"-"\001\000"-
+#159	NEW    cov: 2307 ft: 3616 corp: 36/1884b lim: 75 exec/s: 0 rss: 84Mb L: 33/75 MS: 3 CopyPart-InsertByte-ChangeByte-
+#164	NEW    cov: 2307 ft: 3621 corp: 37/1959b lim: 75 exec/s: 0 rss: 84Mb L: 75/75 MS: 5 ChangeByte-ManualDict-ShuffleBytes-ChangeBit-ChangeBinInt- DE: "&amp;"-
+#173	NEW    cov: 2307 ft: 3669 corp: 38/2003b lim: 75 exec/s: 0 rss: 84Mb L: 44/75 MS: 3 ShuffleBytes-ChangeByte-ChangeBinInt-
+#178	NEW    cov: 2309 ft: 3981 corp: 39/2067b lim: 75 exec/s: 0 rss: 84Mb L: 64/75 MS: 5 ChangeBit-InsertRepeatedBytes-ShuffleBytes-PersAutoDict-InsertRepeatedBytes- DE: "\377\377\377\377\377\377\377\005"-
+#182	NEW    cov: 2309 ft: 3985 corp: 40/2110b lim: 75 exec/s: 0 rss: 84Mb L: 43/75 MS: 4 ChangeByte-CrossOver-InsertByte-ChangeByte-
+#185	NEW    cov: 2309 ft: 3986 corp: 41/2157b lim: 75 exec/s: 0 rss: 84Mb L: 47/75 MS: 2 EraseBytes-ShuffleBytes-
+#192	NEW    cov: 2309 ft: 3987 corp: 42/2232b lim: 75 exec/s: 0 rss: 84Mb L: 75/75 MS: 2 ShuffleBytes-ChangeByte-
+#200	NEW    cov: 2309 ft: 3988 corp: 43/2259b lim: 75 exec/s: 0 rss: 84Mb L: 27/75 MS: 2 EraseBytes-CrossOver-
+#219	NEW    cov: 2310 ft: 3989 corp: 44/2321b lim: 75 exec/s: 0 rss: 84Mb L: 62/75 MS: 3 ChangeBit-InsertByte-ChangeBinInt-
+	NEW_FUNC[1/2]: 0x607d5ff2f040 in xmlTextReaderSetParserProp agent_build_cache/build/./libxml2/xmlreader.c:3667
+	NEW_FUNC[2/2]: 0x607d5ff2f660 in xmlTextReaderGetParserProp agent_build_cache/build/./libxml2/xmlreader.c:3729
+#249	NEW    cov: 2319 ft: 4024 corp: 45/2334b lim: 75 exec/s: 0 rss: 84Mb L: 13/75 MS: 3 PersAutoDict-CrossOver-ChangeByte- DE: "]]>"-
+#255	REDUCE cov: 2319 ft: 4024 corp: 45/2324b lim: 75 exec/s: 0 rss: 84Mb L: 52/75 MS: 1 EraseBytes-
+#282	NEW    cov: 2319 ft: 4025 corp: 46/2399b lim: 75 exec/s: 0 rss: 84Mb L: 75/75 MS: 2 ManualDict-CMP- DE: "]]>"-"%\000\000\000\000\000\000\000"-
+#283	NEW    cov: 2319 ft: 4026 corp: 47/2463b lim: 75 exec/s: 0 rss: 84Mb L: 64/75 MS: 1 PersAutoDict- DE: "<root>"-
+#284	NEW    cov: 2319 ft: 4079 corp: 48/2482b lim: 75 exec/s: 0 rss: 84Mb L: 19/75 MS: 1 CMP- DE: "\031\000\000\000\000\000\000\000"-
+#292	REDUCE cov: 2319 ft: 4079 corp: 48/2446b lim: 75 exec/s: 0 rss: 84Mb L: 7/75 MS: 2 InsertRepeatedBytes-CrossOver-
+#295	NEW    cov: 2319 ft: 4080 corp: 49/2477b lim: 75 exec/s: 0 rss: 84Mb L: 31/75 MS: 2 ChangeBit-CopyPart-
+#300	DONE   cov: 2319 ft: 4080 corp: 49/2477b lim: 75 exec/s: 0 rss: 84Mb
+###### Recommended dictionary. ######
+"\005\000\000\000" # Uses: 2
+"\377\377\377\377\377\377\377\005" # Uses: 2
+"\001\000" # Uses: 0
+"%\000\000\000\000\000\000\000" # Uses: 0
+"\031\000\000\000\000\000\000\000" # Uses: 0
+###### End of recommended dictionary. ######
+Done 300 runs in 0 second(s)

@@ -1,0 +1,194 @@
+{
+  "target": "libxml2",
+  "mode": "full",
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "runs_per_eval": 15000,
+  "seed": 17,
+  "max_iterations": 3,
+  "total_wall_sec": 179.96,
+  "total_llm_tokens": 193791,
+  "baseline_line_pct": 21.51,
+  "baseline_function_pct": 19.01,
+  "baseline_branch_pct": 18.97,
+  "final_line_pct": 49.65,
+  "final_lines_covered": 1701,
+  "final_lines_total": 3426,
+  "final_function_pct": 68.6,
+  "final_functions_covered": 83,
+  "final_functions_total": 121,
+  "final_region_pct": 54.96,
+  "final_branch_pct": 44.92,
+  "final_branches_covered": 1009,
+  "final_branches_total": 2246,
+  "final_per_file": [
+    {
+      "filename": "xmlreader.c",
+      "lines_total": 3426,
+      "lines_covered": 1701,
+      "line_pct": 49.65,
+      "functions_total": 121,
+      "functions_covered": 83,
+      "function_pct": 68.6,
+      "regions_total": 2875,
+      "regions_covered": 1580,
+      "region_pct": 54.96,
+      "branches_total": 2246,
+      "branches_covered": 1009,
+      "branch_pct": 44.92
+    }
+  ],
+  "best_artifact_dir": "/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/05_full_deepseek/best_suite",
+  "iterations": [
+    {
+      "iteration": 1,
+      "compile_first_try_ok": false,
+      "final_smoke_ok": true,
+      "repair_attempts": [
+        {
+          "attempt": 1,
+          "failure_kind": "COMPILE_ERROR",
+          "diagnostics_excerpt": "/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libxml2/fuzz/driver.c:193:52: error: incompatible function pointer types passing 'void (void *, xmlErrorPtr)' (aka 'void (void *, struct _xmlError *)') to parameter of type 'xmlStructuredErrorFunc' (aka 'void (*)(void *, const struct _xmlError *)') [-Wincompatible-function-pointer-types]",
+          "compile_sec": 0.044,
+          "llm_tokens": 13182,
+          "llm_latency_sec": 8.042
+        }
+      ],
+      "generated_seeds": 35,
+      "llm_prompt_tokens": 14529,
+      "llm_completion_tokens": 11300,
+      "llm_latency_sec": 29.845,
+      "fuzz_wall_sec": 1.147,
+      "max_cov_edges": 3691,
+      "line_pct": 49.65,
+      "lines_covered": 1701,
+      "lines_total": 3426,
+      "function_pct": 68.6,
+      "functions_covered": 83,
+      "functions_total": 121,
+      "region_pct": 54.96,
+      "branch_pct": 44.92,
+      "branches_covered": 1009,
+      "branches_total": 2246,
+      "per_file": [
+        {
+          "filename": "xmlreader.c",
+          "lines_total": 3426,
+          "lines_covered": 1701,
+          "line_pct": 49.65,
+          "functions_total": 121,
+          "functions_covered": 83,
+          "function_pct": 68.6,
+          "regions_total": 2875,
+          "regions_covered": 1580,
+          "region_pct": 54.96,
+          "branches_total": 2246,
+          "branches_covered": 1009,
+          "branch_pct": 44.92
+        }
+      ],
+      "kept_as_best": true,
+      "notes": ""
+    },
+    {
+      "iteration": 2,
+      "compile_first_try_ok": false,
+      "final_smoke_ok": false,
+      "repair_attempts": [
+        {
+          "attempt": 1,
+          "failure_kind": "COMPILE_ERROR",
+          "diagnostics_excerpt": "/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libxml2/fuzz/driver.c:150:17: warning: initializing 'xmlErrorPtr' (aka 'struct _xmlError *') with an expression of type 'const xmlError *' (aka 'const struct _xmlError *') discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]\n/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libxml2/fuzz/driver.c:156:5: error: unknown type name 'xmlErrorHandler'; did ",
+          "compile_sec": 0.054,
+          "llm_tokens": 23576,
+          "llm_latency_sec": 18.426
+        },
+        {
+          "attempt": 2,
+          "failure_kind": "COMPILE_ERROR",
+          "diagnostics_excerpt": "/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libxml2/fuzz/driver.c:154:46: warning: passing 'const xmlError *' (aka 'const struct _xmlError *') to parameter of type 'xmlTextReaderLocatorPtr' (aka 'void *') discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]\n/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libxml2/fuzz/driver.c:155:50: warning: passing 'const xmlError *' (aka 'const struct _xm",
+          "compile_sec": 0.302,
+          "llm_tokens": 20935,
+          "llm_latency_sec": 12.567
+        },
+        {
+          "attempt": 3,
+          "failure_kind": "HARNESS_LEAK",
+          "diagnostics_excerpt": "LeakSanitizer detected unfreed heap memory allocated via your fuzz driver:\nDirect leak of 48 byte(s) in 1 object(s) allocated from:\n    #0 0x5e19f08eaf53 in malloc (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/05_full_deepseek/iter_02/bin/libxml2-fuzz+0x255f53) (BuildId: 8ebfda67c97904f574d33ad5c4fcaece5ff412fb)\n    #1 0x5e19f0c20995 in xmlBufCreateMem agent_build_cache/buil",
+          "compile_sec": 0.525,
+          "llm_tokens": 20548,
+          "llm_latency_sec": 12.908
+        }
+      ],
+      "generated_seeds": 35,
+      "llm_prompt_tokens": 54252,
+      "llm_completion_tokens": 26961,
+      "llm_latency_sec": 64.945,
+      "fuzz_wall_sec": 0.0,
+      "max_cov_edges": 0,
+      "line_pct": 0.0,
+      "lines_covered": 0,
+      "lines_total": 0,
+      "function_pct": 0.0,
+      "functions_covered": 0,
+      "functions_total": 0,
+      "region_pct": 0.0,
+      "branch_pct": 0.0,
+      "branches_covered": 0,
+      "branches_total": 0,
+      "per_file": [],
+      "kept_as_best": false,
+      "notes": "Failed after 3 repair attempts (TARGET_CRASH)."
+    },
+    {
+      "iteration": 3,
+      "compile_first_try_ok": false,
+      "final_smoke_ok": true,
+      "repair_attempts": [
+        {
+          "attempt": 1,
+          "failure_kind": "TARGET_CRASH",
+          "diagnostics_excerpt": "d9d2c2a\n0xf7,0x1,0x1,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff",
+          "compile_sec": 0.495,
+          "llm_tokens": 23999,
+          "llm_latency_sec": 19.571
+        },
+        {
+          "attempt": 2,
+          "failure_kind": "TARGET_CRASH",
+          "diagnostics_excerpt": "00ed80: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd\n  0x51300000ee00: fa fa fa fa fa fa fa fa fd fd fd fd fd fd fd fd\n=>0x51300000ee80: fd fd fd fd fd fd fd fd fd fd fd fd fd[fd]fd fd\n  0x51300000ef00: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd\n  0x51300000ef80: fd fd fd fd fa fa fa fa fa fa fa fa fa fa fa fa\n  0x51300000f000: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x51300000f0",
+          "compile_sec": 0.494,
+          "llm_tokens": 23744,
+          "llm_latency_sec": 18.966
+        },
+        {
+          "attempt": 3,
+          "failure_kind": "HARNESS_LEAK",
+          "diagnostics_excerpt": "LeakSanitizer detected unfreed heap memory allocated via your fuzz driver:\nIndirect leak of 1048 byte(s) in 1 object(s) allocated from:\n    #0 0x574f3cb7cf63 in malloc (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/05_full_deepseek/iter_03/bin/libxml2-fuzz+0x255f63) (BuildId: 12ec1203b571d515f047a5716bfce26da77fc861)\n    #1 0x574f3cebb9c9 in xmlDictAddString agent_build_cache",
+          "compile_sec": 0.476,
+          "llm_tokens": 22852,
+          "llm_latency_sec": 16.57
+        }
+      ],
+      "generated_seeds": 35,
+      "llm_prompt_tokens": 56104,
+      "llm_completion_tokens": 30645,
+      "llm_latency_sec": 76.59,
+      "fuzz_wall_sec": 0.165,
+      "max_cov_edges": 4052,
+      "line_pct": 0.0,
+      "lines_covered": 0,
+      "lines_total": 0,
+      "function_pct": 0.0,
+      "functions_covered": 0,
+      "functions_total": 0,
+      "region_pct": 0.0,
+      "branch_pct": 0.0,
+      "branches_covered": 0,
+      "branches_total": 0,
+      "per_file": [],
+      "kept_as_best": false,
+      "notes": ""
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+
+Dictionary: 76 entries
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 17
+INFO: Loaded 1 modules   (44291 inline 8-bit counters): 44291 [0x5cebb5682518, 0x5cebb568d21b), 
+INFO: Loaded 1 PC tables (44291 PCs): 44291 [0x5cebb568d220,0x5cebb573a250), 
+INFO:       38 files found in /home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/02_oneshot_deepseek/iter_01/smoke_corpus
+INFO: seed corpus: files: 38 min: 23b max: 75b total: 1474b rss: 81Mb
+#41	INITED cov: 1939 ft: 4944 corp: 36/1405b exec/s: 0 rss: 81Mb
+#42	NEW    cov: 1940 ft: 4954 corp: 37/1429b lim: 75 exec/s: 0 rss: 81Mb L: 24/75 MS: 1 InsertByte-
+#45	REDUCE cov: 1940 ft: 4954 corp: 37/1426b lim: 75 exec/s: 0 rss: 81Mb L: 21/75 MS: 3 EraseBytes-ShuffleBytes-ChangeASCIIInt-
+#47	NEW    cov: 1948 ft: 5011 corp: 38/1453b lim: 75 exec/s: 0 rss: 81Mb L: 27/75 MS: 1 ChangeBinInt-
+	NEW_FUNC[1/2]: 0x5cebb54a4920 in xmlErrString agent_build_cache/build/./libxml2/error.c:1012
+	NEW_FUNC[2/2]: 0x5cebb5516d10 in xmlFatalErr agent_build_cache/build/./libxml2/parserInternals.c:481
+#48	NEW    cov: 1958 ft: 5024 corp: 39/1472b lim: 75 exec/s: 0 rss: 81Mb L: 19/75 MS: 1 EraseBytes-
+#50	NEW    cov: 1975 ft: 5089 corp: 40/1519b lim: 75 exec/s: 0 rss: 81Mb L: 47/75 MS: 1 ChangeBit-
+	NEW_FUNC[1/1]: 0x5cebb54b7640 in xmlIsNameStartChar agent_build_cache/build/./libxml2/parser.c:3060
+#51	NEW    cov: 2000 ft: 5132 corp: 41/1576b lim: 75 exec/s: 0 rss: 81Mb L: 57/75 MS: 1 InsertByte-
+	NEW_FUNC[1/2]: 0x5cebb54c71d0 in xmlFatalErrMsgStr agent_build_cache/build/./libxml2/parser.c:348
+	NEW_FUNC[2/2]: 0x5cebb54ed870 in xmlFatalErrMsgStrIntStr agent_build_cache/build/./libxml2/parser.c:332
+#52	NEW    cov: 2029 ft: 5191 corp: 42/1635b lim: 75 exec/s: 0 rss: 81Mb L: 59/75 MS: 1 ShuffleBytes-
+#53	NEW    cov: 2029 ft: 5192 corp: 43/1658b lim: 75 exec/s: 0 rss: 81Mb L: 23/75 MS: 1 EraseBytes-
+#54	NEW    cov: 2031 ft: 5206 corp: 44/1727b lim: 75 exec/s: 0 rss: 81Mb L: 69/75 MS: 1 InsertRepeatedBytes-
+#56	NEW    cov: 2031 ft: 5208 corp: 45/1783b lim: 75 exec/s: 0 rss: 81Mb L: 56/75 MS: 2 ChangeBit-ShuffleBytes-
+	NEW_FUNC[1/1]: 0x5cebb5506f30 in xmlSBufAddString agent_build_cache/build/./libxml2/parser.c:719
+#58	NEW    cov: 2068 ft: 5246 corp: 46/1806b lim: 75 exec/s: 0 rss: 81Mb L: 23/75 MS: 1 ChangeBit-
+#66	NEW    cov: 2068 ft: 5247 corp: 47/1876b lim: 75 exec/s: 0 rss: 81Mb L: 70/75 MS: 2 EraseBytes-InsertRepeatedBytes-
+#67	NEW    cov: 2069 ft: 5248 corp: 48/1903b lim: 75 exec/s: 0 rss: 81Mb L: 27/75 MS: 1 ChangeBit-
+#73	NEW    cov: 2069 ft: 5250 corp: 49/1930b lim: 75 exec/s: 0 rss: 81Mb L: 27/75 MS: 1 ChangeASCIIInt-
+#74	NEW    cov: 2069 ft: 5253 corp: 50/1965b lim: 75 exec/s: 0 rss: 81Mb L: 35/75 MS: 1 InsertByte-
+	NEW_FUNC[1/2]: 0x5cebb54b68e0 in xmlIsNameChar agent_build_cache/build/./libxml2/parser.c:3068
+	NEW_FUNC[2/2]: 0x5cebb5515940 in xmlCtxtErrIO agent_build_cache/build/./libxml2/parserInternals.c:221
+#75	NEW    cov: 2121 ft: 5310 corp: 51/2023b lim: 75 exec/s: 0 rss: 81Mb L: 58/75 MS: 1 InsertRepeatedBytes-
+#76	NEW    cov: 2123 ft: 5312 corp: 52/2072b lim: 75 exec/s: 0 rss: 81Mb L: 49/75 MS: 1 CrossOver-
+#80	NEW    cov: 2123 ft: 5314 corp: 53/2088b lim: 75 exec/s: 0 rss: 81Mb L: 16/75 MS: 4 ShuffleBytes-CrossOver-CrossOver-EraseBytes-
+#81	NEW    cov: 2123 ft: 5315 corp: 54/2138b lim: 75 exec/s: 0 rss: 81Mb L: 50/75 MS: 1 InsertByte-
+#82	NEW    cov: 2125 ft: 5317 corp: 55/2167b lim: 75 exec/s: 0 rss: 81Mb L: 29/75 MS: 1 CrossOver-
+#89	NEW    cov: 2127 ft: 5322 corp: 56/2210b lim: 75 exec/s: 0 rss: 81Mb L: 43/75 MS: 1 ChangeBit-
+#90	NEW    cov: 2128 ft: 5325 corp: 57/2254b lim: 75 exec/s: 0 rss: 81Mb L: 44/75 MS: 1 InsertRepeatedBytes-
+#91	NEW    cov: 2136 ft: 5351 corp: 58/2317b lim: 75 exec/s: 0 rss: 81Mb L: 63/75 MS: 1 InsertRepeatedBytes-
+#93	NEW    cov: 2142 ft: 5358 corp: 59/2371b lim: 75 exec/s: 0 rss: 81Mb L: 54/75 MS: 2 ChangeASCIIInt-ManualDict- DE: "]]>"-
+#99	NEW    cov: 2144 ft: 5360 corp: 60/2438b lim: 75 exec/s: 0 rss: 81Mb L: 67/75 MS: 1 InsertRepeatedBytes-
+#103	NEW    cov: 2151 ft: 5412 corp: 61/2466b lim: 75 exec/s: 0 rss: 81Mb L: 28/75 MS: 3 PersAutoDict-CMP-EraseBytes- DE: "]]>"-"\023\000\000\000\000\000\000\000"-
+#106	NEW    cov: 2151 ft: 5413 corp: 62/2517b lim: 75 exec/s: 0 rss: 81Mb L: 51/75 MS: 3 InsertByte-InsertByte-InsertRepeatedBytes-
+#111	NEW    cov: 2151 ft: 5414 corp: 63/2544b lim: 75 exec/s: 0 rss: 81Mb L: 27/75 MS: 5 ManualDict-CMP-CMP-ShuffleBytes-ChangeBit- DE: "<?xml"-"]]>"-"\001\000\000\000\000\000\000\000"-
+#119	NEW    cov: 2151 ft: 5415 corp: 64/2614b lim: 75 exec/s: 0 rss: 81Mb L: 70/75 MS: 2 ShuffleBytes-CrossOver-
+#121	NEW    cov: 2153 ft: 5417 corp: 65/2637b lim: 75 exec/s: 0 rss: 81Mb L: 23/75 MS: 1 ChangeByte-
+#122	NEW    cov: 2159 ft: 5427 corp: 66/2680b lim: 75 exec/s: 0 rss: 81Mb L: 43/75 MS: 1 InsertByte-
+#123	NEW    cov: 2160 ft: 5428 corp: 67/2728b lim: 75 exec/s: 0 rss: 81Mb L: 48/75 MS: 1 CrossOver-
+	NEW_FUNC[1/2]: 0x5cebb52256f0 in xmlNodeParseAttValue agent_build_cache/build/./libxml2/tree.c:998
+	NEW_FUNC[2/2]: 0x5cebb548a4f0 in xmlBufIsEmpty agent_build_cache/build/./libxml2/buf.c:444
+#136	NEW    cov: 2183 ft: 5453 corp: 68/2759b lim: 75 exec/s: 0 rss: 81Mb L: 31/75 MS: 2 ChangeBit-ManualDict- DE: "&lt;"-
+#141	NEW    cov: 2184 ft: 5454 corp: 69/2817b lim: 75 exec/s: 0 rss: 81Mb L: 58/75 MS: 4 CrossOver-PersAutoDict-ChangeByte-ChangeByte- DE: "\001\000\000\000\000\000\000\000"-
+#144	NEW    cov: 2189 ft: 5462 corp: 70/2853b lim: 75 exec/s: 0 rss: 81Mb L: 36/75 MS: 3 EraseBytes-PersAutoDict-CrossOver- DE: "\023\000\000\000\000\000\000\000"-
+#145	NEW    cov: 2190 ft: 5463 corp: 71/2895b lim: 75 exec/s: 0 rss: 81Mb L: 42/75 MS: 1 CMP- DE: "\002\000\000\000"-
+#146	NEW    cov: 2199 ft: 5492 corp: 72/2923b lim: 75 exec/s: 0 rss: 81Mb L: 28/75 MS: 1 InsertByte-
+#147	NEW    cov: 2199 ft: 5506 corp: 73/2969b lim: 75 exec/s: 0 rss: 81Mb L: 46/75 MS: 1 InsertRepeatedBytes-
+#149	NEW    cov: 2199 ft: 5556 corp: 74/3011b lim: 75 exec/s: 0 rss: 81Mb L: 42/75 MS: 1 PersAutoDict- DE: "\023\000\000\000\000\000\000\000"-
+#154	NEW    cov: 2199 ft: 5557 corp: 75/3026b lim: 75 exec/s: 0 rss: 81Mb L: 15/75 MS: 5 ChangeASCIIInt-PersAutoDict-ManualDict-InsertByte-CrossOver- DE: "]]>"-"<root>"-
+#160	NEW    cov: 2199 ft: 5558 corp: 76/3082b lim: 75 exec/s: 0 rss: 81Mb L: 56/75 MS: 1 ChangeBit-
+#161	NEW    cov: 2199 ft: 5619 corp: 77/3110b lim: 75 exec/s: 0 rss: 81Mb L: 28/75 MS: 1 CrossOver-
+#163	NEW    cov: 2199 ft: 5620 corp: 78/3137b lim: 75 exec/s: 0 rss: 81Mb L: 27/75 MS: 1 ChangeBinInt-
+#164	NEW    cov: 2199 ft: 5621 corp: 79/3166b lim: 75 exec/s: 0 rss: 81Mb L: 29/75 MS: 1 InsertByte-
+	NEW_FUNC[1/1]: 0x5cebb55069e0 in xmlUTF8MultibyteLen agent_build_cache/build/./libxml2/parser.c:818
+#166	NEW    cov: 2205 ft: 5630 corp: 80/3216b lim: 75 exec/s: 0 rss: 81Mb L: 50/75 MS: 1 CrossOver-
+#167	NEW    cov: 2207 ft: 5645 corp: 81/3290b lim: 75 exec/s: 0 rss: 81Mb L: 74/75 MS: 1 CrossOver-
+#174	NEW    cov: 2207 ft: 5646 corp: 82/3347b lim: 75 exec/s: 0 rss: 81Mb L: 57/75 MS: 2 PersAutoDict-CrossOver- DE: "<?xml"-
+#177	NEW    cov: 2207 ft: 5647 corp: 83/3401b lim: 75 exec/s: 0 rss: 81Mb L: 54/75 MS: 2 CrossOver-CopyPart-
+#179	NEW    cov: 2210 ft: 5655 corp: 84/3443b lim: 75 exec/s: 0 rss: 81Mb L: 42/75 MS: 1 CopyPart-
+#180	NEW    cov: 2210 ft: 5662 corp: 85/3487b lim: 75 exec/s: 0 rss: 81Mb L: 44/75 MS: 1 InsertByte-
+#188	NEW    cov: 2214 ft: 5666 corp: 86/3526b lim: 75 exec/s: 0 rss: 81Mb L: 39/75 MS: 2 ChangeASCIIInt-CopyPart-
+#190	NEW    cov: 2233 ft: 5687 corp: 87/3595b lim: 75 exec/s: 0 rss: 81Mb L: 69/75 MS: 1 CrossOver-
+#193	NEW    cov: 2233 ft: 5688 corp: 88/3649b lim: 75 exec/s: 0 rss: 81Mb L: 54/75 MS: 3 ManualDict-ChangeByte-InsertRepeatedBytes- DE: "<b "-
+#195	NEW    cov: 2236 ft: 5692 corp: 89/3697b lim: 75 exec/s: 0 rss: 81Mb L: 48/75 MS: 1 CMP- DE: "D\027\000\000\000\000\000\000"-
+#196	NEW    cov: 2236 ft: 5693 corp: 90/3737b lim: 75 exec/s: 0 rss: 81Mb L: 40/75 MS: 1 ChangeByte-
+#199	NEW    cov: 2243 ft: 5706 corp: 91/3796b lim: 75 exec/s: 0 rss: 81Mb L: 59/75 MS: 2 InsertRepeatedBytes-ShuffleBytes-
+#211	NEW    cov: 2249 ft: 5722 corp: 92/3836b lim: 75 exec/s: 0 rss: 81Mb L: 40/75 MS: 5 ManualDict-InsertByte-ChangeByte-InsertByte-ShuffleBytes- DE: "&amp;"-
+#219	NEW    cov: 2250 ft: 5723 corp: 93/3905b lim: 75 exec/s: 0 rss: 81Mb L: 69/75 MS: 3 InsertByte-CMP-CopyPart- DE: "\001\000"-
+#220	NEW    cov: 2250 ft: 5725 corp: 94/3956b lim: 75 exec/s: 0 rss: 81Mb L: 51/75 MS: 1 CMP- DE: "]]>"-
+#222	NEW    cov: 2250 ft: 5734 corp: 95/4009b lim: 75 exec/s: 0 rss: 81Mb L: 53/75 MS: 1 ChangeByte-
+#223	NEW    cov: 2253 ft: 5770 corp: 96/4017b lim: 75 exec/s: 0 rss: 81Mb L: 8/75 MS: 1 CrossOver-
+#239	NEW    cov: 2253 ft: 5771 corp: 97/4034b lim: 75 exec/s: 0 rss: 81Mb L: 17/75 MS: 5 ChangeBit-ChangeASCIIInt-InsertByte-ChangeASCIIInt-EraseBytes-
+#241	NEW    cov: 2253 ft: 5773 corp: 98/4103b lim: 75 exec/s: 0 rss: 81Mb L: 69/75 MS: 1 ManualDict- DE: "/>"-
+#247	NEW    cov: 2254 ft: 5774 corp: 99/4123b lim: 75 exec/s: 0 rss: 81Mb L: 20/75 MS: 1 CrossOver-
+#267	NEW    cov: 2257 ft: 5791 corp: 100/4179b lim: 75 exec/s: 0 rss: 81Mb L: 56/75 MS: 2 CopyPart-PersAutoDict- DE: "D\027\000\000\000\000\000\000"-
+#275	NEW    cov: 2257 ft: 5793 corp: 101/4234b lim: 75 exec/s: 0 rss: 81Mb L: 55/75 MS: 2 PersAutoDict-ChangeBit- DE: "&amp;"-
+#292	NEW    cov: 2262 ft: 5811 corp: 102/4293b lim: 75 exec/s: 0 rss: 81Mb L: 59/75 MS: 1 ChangeBinInt-
+#294	NEW    cov: 2262 ft: 5819 corp: 103/4360b lim: 75 exec/s: 0 rss: 81Mb L: 67/75 MS: 1 ChangeBinInt-
+#295	REDUCE cov: 2262 ft: 5819 corp: 103/4344b lim: 75 exec/s: 0 rss: 81Mb L: 41/75 MS: 1 EraseBytes-
+#300	DONE   cov: 2262 ft: 5819 corp: 103/4344b lim: 75 exec/s: 0 rss: 81Mb
+###### Recommended dictionary. ######
+"\023\000\000\000\000\000\000\000" # Uses: 3
+"\001\000\000\000\000\000\000\000" # Uses: 3
+"\002\000\000\000" # Uses: 0
+"D\027\000\000\000\000\000\000" # Uses: 1
+"\001\000" # Uses: 0
+###### End of recommended dictionary. ######
+Done 300 runs in 0 second(s)

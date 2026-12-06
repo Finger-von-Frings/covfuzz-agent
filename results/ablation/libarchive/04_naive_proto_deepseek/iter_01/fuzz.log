@@ -1,0 +1,86 @@
+
+Dictionary: 5 entries
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 17
+INFO: Loaded 1 modules   (13396 inline 8-bit counters): 13396 [0x55f86f239cc8, 0x55f86f23d11c), 
+INFO: Loaded 1 PC tables (13396 PCs): 13396 [0x55f86f23d120,0x55f86f271660), 
+INFO:        3 files found in /home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libarchive/04_naive_proto_deepseek/iter_01/eval_corpus
+INFO: seed corpus: files: 3 min: 10240b max: 10240b total: 30720b rss: 90Mb
+#4	INITED cov: 450 ft: 517 corp: 3/12288b exec/s: 0 rss: 90Mb
+#14	REDUCE cov: 450 ft: 517 corp: 3/10780b lim: 4096 exec/s: 0 rss: 90Mb L: 2588/4096 MS: 5 ShuffleBytes-ChangeBit-ChangeBinInt-ManualDict-EraseBytes- DE: "0000644"-
+#16	REDUCE cov: 450 ft: 517 corp: 3/7719b lim: 4096 exec/s: 0 rss: 90Mb L: 1035/4096 MS: 2 ChangeBit-CrossOver-
+#24	REDUCE cov: 455 ft: 522 corp: 4/8393b lim: 4096 exec/s: 0 rss: 90Mb L: 674/4096 MS: 3 InsertByte-InsertRepeatedBytes-EraseBytes-
+#29	REDUCE cov: 455 ft: 523 corp: 5/9451b lim: 4096 exec/s: 0 rss: 90Mb L: 1058/4096 MS: 5 InsertRepeatedBytes-InsertByte-ChangeASCIIInt-InsertByte-CopyPart-
+#30	NEW    cov: 455 ft: 527 corp: 6/9995b lim: 4096 exec/s: 0 rss: 90Mb L: 544/4096 MS: 1 EraseBytes-
+#33	NEW    cov: 456 ft: 528 corp: 7/11580b lim: 4096 exec/s: 0 rss: 90Mb L: 1585/4096 MS: 3 ManualDict-ChangeASCIIInt-CrossOver- DE: "ustar\000"-
+#35	REDUCE cov: 456 ft: 528 corp: 7/11306b lim: 4096 exec/s: 0 rss: 90Mb L: 784/4096 MS: 2 ChangeByte-EraseBytes-
+#41	REDUCE cov: 456 ft: 528 corp: 7/11122b lim: 4096 exec/s: 0 rss: 90Mb L: 600/4096 MS: 1 EraseBytes-
+#46	REDUCE cov: 456 ft: 528 corp: 7/10665b lim: 4096 exec/s: 0 rss: 90Mb L: 3639/3639 MS: 5 ChangeByte-CrossOver-CrossOver-ShuffleBytes-EraseBytes-
+#47	NEW    cov: 456 ft: 531 corp: 8/13927b lim: 4096 exec/s: 0 rss: 90Mb L: 3262/3639 MS: 1 CrossOver-
+#49	REDUCE cov: 456 ft: 531 corp: 8/11815b lim: 4096 exec/s: 0 rss: 90Mb L: 1150/3639 MS: 2 ManualDict-CrossOver- DE: "0000755"-
+#84	REDUCE cov: 459 ft: 535 corp: 9/12001b lim: 4096 exec/s: 0 rss: 90Mb L: 186/3639 MS: 5 CrossOver-ChangeASCIIInt-CrossOver-ChangeByte-CrossOver-
+#90	REDUCE cov: 459 ft: 535 corp: 9/11423b lim: 4096 exec/s: 0 rss: 90Mb L: 3061/3061 MS: 1 CrossOver-
+	NEW_FUNC[1/8]: 0x55f86f076b60 in archive_read_set_format_option agent_build_cache/build/./libarchive/libarchive/archive_read_set_options.c:41
+	NEW_FUNC[2/8]: 0x55f86f128840 in get_sconv_object agent_build_cache/build/./libarchive/libarchive/archive_string.c:1711
+#105	NEW    cov: 497 ft: 579 corp: 10/13015b lim: 4096 exec/s: 0 rss: 90Mb L: 1592/3061 MS: 5 ChangeBit-ManualDict-PersAutoDict-ChangeByte-CMP- DE: "0000644"-"ustar\000"-"\012\000\000\000"-
+... (687 lines omitted) ...
+"read_concat" # Uses: 24
+"\376\377\377\377" # Uses: 30
+"\004\"M\030" # Uses: 20
+"\001\000\000\000\000\000\000\020" # Uses: 16
+"GRZipII\000\002\004:)" # Uses: 11
+"\000\001" # Uses: 14
+"\001\000\000\000\000\000\000i" # Uses: 15
+"\354\377\377\377" # Uses: 9
+"\355\377\377\377" # Uses: 19
+"ANSI_" # Uses: 5
+"\377\377\377\377\377\377\377?" # Uses: 9
+"\377\377\377\377\377\377\377\023" # Uses: 11
+"\001\000\000\000\000\000\000n" # Uses: 13
+"\000\000\000\000\000\000\000\007" # Uses: 14
+"\001\000\000\010" # Uses: 15
+"PK\005\006" # Uses: 12
+"'\000\000\000" # Uses: 3
+"\001\000\000\000\000\000\000\021" # Uses: 7
+"\032\000\000\000\000\000\000\000" # Uses: 10
+"#mtree" # Uses: 13
+"\020\000\000\000\000\000\000\000" # Uses: 9
+"070707" # Uses: 7
+"\012\000\000\000\000\000\000\000" # Uses: 5
+"\261\000" # Uses: 8
+"\211LZO\000\015\012\032\012" # Uses: 10
+"\001\004xt" # Uses: 10
+"\377\377\377\377\377\377\377\002" # Uses: 5
+"\000\000\000\000\000\000\000\030" # Uses: 4
+"\010\000\000\000\000\000\000\000" # Uses: 4
+"\001\000\000\000\000\000\000@" # Uses: 6
+"070702" # Uses: 4
+"Rar!\032\007\000" # Uses: 10
+"\000\000\000\000\000\000\000\025" # Uses: 3
+"7\000" # Uses: 9
+"\000\000\000\000" # Uses: 8
+"compat-2x" # Uses: 11
+"\001\000\000\000\000\000\000\013" # Uses: 6
+"BZh" # Uses: 6
+"\026\000\000\000\000\000\000\000" # Uses: 10
+"ignorecrc" # Uses: 7
+"@\000\000\000\000\000\000\000" # Uses: 7
+"\017\000\000\000" # Uses: 7
+"\001\000\000\000\0006\000\000" # Uses: 6
+"\000\000\000\000\000\000\000@" # Uses: 7
+"!<arch>\012" # Uses: 3
+"\377\377\377\377\377\377\377\003" # Uses: 3
+"tar" # Uses: 5
+".t\005\005\005\005\005" # Uses: 4
+"?\000\000\000\000\000\000\000" # Uses: 3
+"0707" # Uses: 3
+"1\015\000\000\000\000\000\000" # Uses: 2
+"\016\000\000\000\000\000\000\000" # Uses: 4
+"070727" # Uses: 2
+"\365\377\377\377" # Uses: 4
+"\377\377\377\377\377\377\377\020" # Uses: 0
+")\265/\375" # Uses: 0
+"LZIP" # Uses: 0
+"\024\025\000\000" # Uses: 0
+###### End of recommended dictionary. ######
+Done 15000 runs in 3 second(s)

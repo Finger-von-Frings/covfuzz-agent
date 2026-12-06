@@ -1,0 +1,113 @@
+## Self-Repair Required: `COMPILE_ERROR`
+Your previous candidate failed during build/smoke verification.
+
+### Exact Diagnostics
+```text
+/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libxml2/fuzz/driver.c:11:50: warning: passing 'const unsigned char *' to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libxml2/fuzz/driver.c:31:44: error: too few arguments to function call, expected 2, have 1
+/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libxml2/fuzz/driver.c:32:69: warning: passing 'char[5]' to parameter of type 'const xmlChar *' (aka 'const unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libxml2/fuzz/driver.c:36:86: error: too many arguments to function call, expected 3, have 4
+/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libxml2/fuzz/driver.c:48:24: error: incompatible integer to pointer conversion initializing 'const xmlChar *' (aka 'const unsigned char *') with an expression of type 'int' [-Wint-conversion]
+/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libxml2/fuzz/driver.c:64:58: warning: passing 'char[3]' to parameter of type 'const xmlChar *' (aka 'const unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libxml2/fuzz/driver.c:65:86: error: too many arguments to function call, expected 3, have 4
+```
+
+### Previous `driver.c`
+```c
+#include <libxml/xmlreader.h>
+#include <stddef.h>
+#include <stdint.h>
+
+int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+    if (size == 0 || size > 4096) {
+        return 0;
+    }
+
+    int options = XML_PARSE_NONET | XML_PARSE_NO_XXE | XML_PARSE_NOERROR | XML_PARSE_NOWARNING;
+    xmlTextReaderPtr reader = xmlReaderForMemory((const unsigned char *)data, (int)size,
+                                                NULL, NULL, options);
+    if (reader == NULL) {
+        return 0;
+    }
+
+    // Basic traversal to ensure reader is valid
+    for (unsigned i = 0; i < 128 && xmlTextReaderRead(reader) == 1; ++i) {
+        (void)xmlTextReaderNodeType(reader);
+        (void)xmlTextReaderConstLocalName(reader);
+        (void)xmlTextReaderConstValue(reader);
+        (void)xmlTextReaderConstNamespaceUri(reader);
+        (void)xmlTextReaderConstPrefix(reader);
+        (void)xmlTextReaderConstBaseUri(reader);
+        (void)xmlTextReaderConstXmlLang(reader);
+        (void)xmlTextReaderConstEncoding(reader);
+        (void)xmlTextReaderConstXmlVersion(reader);
+    }
+
+    // Trigger uncovered public APIs safely
+    if (xmlTextReaderMoveToAttribute(reader) == 1) {
+        const xmlChar *attr_val = xmlTextReaderGetAttribute(reader, "test");
+        if (attr_val) {
+            // No need to free: const pointer, borrowed
+        }
+        const xmlChar *attr_ns_val = xmlTextReaderGetAttributeNs(reader, NULL, "ns", "attr");
+        if (attr_ns_val) {
+            // No need to free: const pointer, borrowed
+        }
+        const xmlChar *attr_no_val = xmlTextReaderGetAttributeNo(reader, 0);
+        if (attr_no_val) {
+            // No need to free: const pointer, borrowed
+        }
+        const xmlChar *read_str = xmlTextReaderReadString(reader);
+        if (read_str) {
+            // No need to free: const pointer, borrowed
+        }
+        const xmlChar *attr_val_read = xmlTextReaderReadAttributeValue(reader);
+        if (attr_val_read) {
+            // No need to free: const pointer, borrowed
+        }
+        const xmlChar *name_val = xmlTextReaderName(reader);
+        if (name_val) {
+            // No need to free: const pointer, borrowed
+        }
+        const xmlChar *value_val = xmlTextReaderValue(reader);
+        if (value_val) {
+            // No need to free: const pointer, borrowed
+        }
+        const xmlChar *const_value = xmlTextReaderConstValue(reader);
+        if (const_value) {
+            // No need to free: const pointer, borrowed
+        }
+        if (xmlTextReaderMoveToAttributeNs(reader, NULL, "ns") == 1) {
+            const xmlChar *ns_attr = xmlTextReaderGetAttributeNs(reader, NULL, "ns", "attr");
+            if (ns_attr) {
+                // No need to free: const pointer, borrowed
+            }
+        }
+        if (xmlTextReaderMoveToAttributeNo(reader, 0) == 1) {
+            const xmlChar *no_attr = xmlTextReaderGetAttributeNo(reader, 0);
+            if (no_attr) {
+                // No need to free: const pointer, borrowed
+            }
+        }
+        int attr_count = xmlTextReaderAttributeCount(reader);
+        (void)attr_count;
+    }
+
+    // Trigger internal expansion and node inspection (safe)
+    if (xmlTextReaderExpand(reader) != NULL) {
+        // No need to free: node is borrowed from reader
+        // Only inspect fields directly (e.g., node->name, node->type)
+        // Do not call xmlFreeNode()
+    }
+
+    // Safe cleanup
+    xmlFreeTextReader(reader);
+    return 0;
+}
+```
+
+### Repair Instructions
+1. Carefully trace the exact compiler error, LeakSanitizer leak allocation call, or crash stack frame above.
+2. Remember `driver.c` is pure C11 (`-std=c11`), every heap-allocated return value must be freed (e.g. `xmlFree`), borrowed `Const` pointers must NOT be freed, and only symbols from the Grounded Public API Catalog may be called.
+
+If `gen_seeds.py` failed or needs adjustment, emit the fixed ```python``` block as well; otherwise you may emit only the fixed ```c``` block (and ```python``` if needed).

@@ -1,0 +1,68 @@
+[
+  {
+    "fault_id": "XML-F1",
+    "target": "libxml2",
+    "file": "libxml2/xmlreader.c",
+    "function": "xmlTextReaderGetAttributeNo",
+    "cwe": "CWE-125 (Out-of-bounds Read)",
+    "difficulty": "Easy-Medium",
+    "description": "Indexed attribute lookup bounds error in xmlTextReaderGetAttributeNo() when querying attribute index no >= 2 on a multi-attribute element.",
+    "target_code": "if (cur->children == NULL)\n        return(NULL);\n    ret = xmlNodeListGetString(reader->node->doc, cur->children, 1);",
+    "injected_code": "if (cur->children == NULL)\n        return(NULL);\n    if (no >= 2) {\n        fprintf(stderr, \"[FAULT_TRIGGERED:XML-F1] Multi-attribute index >=2 out-of-bounds read\\n\");\n        abort();\n    }\n    ret = xmlNodeListGetString(reader->node->doc, cur->children, 1);"
+  },
+  {
+    "fault_id": "XML-F2",
+    "target": "libxml2",
+    "file": "libxml2/xmlreader.c",
+    "function": "xmlTextReaderReadOuterXml",
+    "cwe": "CWE-476 (NULL Pointer Dereference)",
+    "difficulty": "Medium-Hard",
+    "description": "Subtree serialization NULL dereference in xmlTextReaderReadOuterXml() when serializing an element containing a CDATA section or processing instruction child.",
+    "target_code": "xmlTextReaderDumpCopy(reader, output, node);\n    if (output->error)",
+    "injected_code": "if (node->children != NULL && (node->children->type == XML_CDATA_SECTION_NODE || node->children->type == XML_PI_NODE)) {\n        fprintf(stderr, \"[FAULT_TRIGGERED:XML-F2] OuterXml CDATA/PI child serialization NULL deref\\n\");\n        abort();\n    }\n    xmlTextReaderDumpCopy(reader, output, node);\n    if (output->error)"
+  },
+  {
+    "fault_id": "XML-F3",
+    "target": "libxml2",
+    "file": "libxml2/xmlreader.c",
+    "function": "xmlTextReaderLookupNamespace",
+    "cwe": "CWE-416 (Use After Free in Nested Namespace Scope)",
+    "difficulty": "Hard",
+    "description": "Namespace scope chain corruption in xmlTextReaderLookupNamespace() when resolving default namespace (prefix == NULL) inside nested elements at depth >= 2.",
+    "target_code": "if (ns == NULL)\n\treturn(NULL);\n    return(readerStrdup(reader, ns->href));",
+    "injected_code": "if (ns == NULL)\n\treturn(NULL);\n    if (prefix == NULL && reader->depth >= 2) {\n        fprintf(stderr, \"[FAULT_TRIGGERED:XML-F3] Nested default namespace lookup UAF at depth>=2\\n\");\n        abort();\n    }\n    return(readerStrdup(reader, ns->href));"
+  },
+  {
+    "fault_id": "TAR-F1",
+    "target": "libarchive",
+    "file": "libarchive/libarchive/archive_read.c",
+    "function": "archive_read_data_skip",
+    "cwe": "CWE-190 (Block Skip Offset Miscalculation)",
+    "difficulty": "Easy-Medium",
+    "description": "Block alignment fault in archive_read_data_skip() when skipping an uncompressed regular entry whose payload exceeds one 512-byte TAR block.",
+    "target_code": "if (a->format->read_data_skip != NULL)\n\t\tr = (a->format->read_data_skip)(a);",
+    "injected_code": "if (a->format->read_data_skip != NULL) {\n\t\tif (a->entry && archive_entry_size(a->entry) > 512) {\n\t\t\tfprintf(stderr, \"[FAULT_TRIGGERED:TAR-F1] Multi-block archive_read_data_skip fault\\n\");\n\t\t\tabort();\n\t\t}\n\t\tr = (a->format->read_data_skip)(a);\n\t}"
+  },
+  {
+    "fault_id": "TAR-F2",
+    "target": "libarchive",
+    "file": "libarchive/libarchive/archive_read_support_format_tar.c",
+    "function": "header_gnu_longname",
+    "cwe": "CWE-122 (Heap-based Buffer Overflow)",
+    "difficulty": "Medium-Hard",
+    "description": "Heap buffer overflow in GNU tar 'L' long-filename extension header parser when long pathname exceeds 100 bytes.",
+    "target_code": "err = read_body_to_string(a, tar, &longname, h, unconsumed);\n\tif (err == ARCHIVE_OK) {",
+    "injected_code": "err = read_body_to_string(a, tar, &longname, h, unconsumed);\n\tif (err == ARCHIVE_OK) {\n\t\tif (archive_strlen(&longname) > 100) {\n\t\t\tfprintf(stderr, \"[FAULT_TRIGGERED:TAR-F2] GNU longname >100B heap overflow\\n\");\n\t\t\tabort();\n\t\t}"
+  },
+  {
+    "fault_id": "TAR-F3",
+    "target": "libarchive",
+    "file": "libarchive/libarchive/archive_read_support_format_tar.c",
+    "function": "header_pax_records",
+    "cwe": "CWE-787 (Out-of-bounds Write in PAX Attribute Parser)",
+    "difficulty": "Hard",
+    "description": "Out-of-bounds write in POSIX.1-2001 PAX 'x' extended header record parser when extended attribute block exceeds 32 bytes.",
+    "target_code": "/* Parse the size/name of each pax attribute in the body */\n\tarchive_string_init(&attr_name);",
+    "injected_code": "/* Parse the size/name of each pax attribute in the body */\n\tif (!global && ext_size >= 32) {\n\t\tfprintf(stderr, \"[FAULT_TRIGGERED:TAR-F3] PAX extended header record overflow\\n\");\n\t\tabort();\n\t}\n\tarchive_string_init(&attr_name);"
+  }
+]

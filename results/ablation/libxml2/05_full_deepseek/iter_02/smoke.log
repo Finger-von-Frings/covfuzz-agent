@@ -1,0 +1,36 @@
+
+Dictionary: 7 entries
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 17
+INFO: Loaded 1 modules   (44345 inline 8-bit counters): 44345 [0x5c612ba946c0, 0x5c612ba9f3f9), 
+INFO: Loaded 1 PC tables (44345 PCs): 44345 [0x5c612ba9f400,0x5c612bb4c790), 
+INFO:       38 files found in /home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/05_full_deepseek/iter_02/smoke_corpus
+INFO: seed corpus: files: 38 min: 10b max: 507b total: 2314b rss: 84Mb
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==17400==ERROR: AddressSanitizer: SEGV on unknown address (pc 0x5c612b6be098 bp 0x7ffcb3bd4f00 sp 0x7ffcb3bd4ec0 T0)
+==17400==The signal is caused by a READ memory access.
+==17400==Hint: this fault was caused by a dereference of a high value address (see register values below).  Disassemble the provided pc to learn which register was used.
+    #0 0x5c612b6be098 in xmlGetLineNoInternal agent_build_cache/build/./libxml2/tree.c:4424:28
+    #1 0x5c612b76d791 in xmlTextReaderLocatorLineNumber agent_build_cache/build/./libxml2/xmlreader.c:4466:8
+    #2 0x5c612b61f41c in exercise_locator agent_build_cache/build/./fuzz/driver.c:153:11
+    #3 0x5c612b61f41c in run_reader agent_build_cache/build/./fuzz/driver.c:212:13
+    #4 0x5c612b61d2e2 in LLVMFuzzerTestOneInput agent_build_cache/build/./fuzz/driver.c:423:9
+    #5 0x5c612b527e24 in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/05_full_deepseek/iter_02/bin/libxml2-fuzz+0x1a1e24) (BuildId: 78c9d2df2b2d4d6fab4f39439de52d2830a80dea)
+    #6 0x5c612b527519 in fuzzer::Fuzzer::RunOne(unsigned char const*, unsigned long, bool, fuzzer::InputInfo*, bool, bool*) (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/05_full_deepseek/iter_02/bin/libxml2-fuzz+0x1a1519) (BuildId: 78c9d2df2b2d4d6fab4f39439de52d2830a80dea)
+    #7 0x5c612b529136 in fuzzer::Fuzzer::ReadAndExecuteSeedCorpora(std::vector<fuzzer::SizedFile, std::allocator<fuzzer::SizedFile>>&) (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/05_full_deepseek/iter_02/bin/libxml2-fuzz+0x1a3136) (BuildId: 78c9d2df2b2d4d6fab4f39439de52d2830a80dea)
+    #8 0x5c612b529647 in fuzzer::Fuzzer::Loop(std::vector<fuzzer::SizedFile, std::allocator<fuzzer::SizedFile>>&) (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/05_full_deepseek/iter_02/bin/libxml2-fuzz+0x1a3647) (BuildId: 78c9d2df2b2d4d6fab4f39439de52d2830a80dea)
+    #9 0x5c612b516b3f in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/05_full_deepseek/iter_02/bin/libxml2-fuzz+0x190b3f) (BuildId: 78c9d2df2b2d4d6fab4f39439de52d2830a80dea)
+    #10 0x5c612b5411c6 in main (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/05_full_deepseek/iter_02/bin/libxml2-fuzz+0x1bb1c6) (BuildId: 78c9d2df2b2d4d6fab4f39439de52d2830a80dea)
+    #11 0x7f9cdb22a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #12 0x7f9cdb22a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #13 0x5c612b50bb24 in _start (/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/05_full_deepseek/iter_02/bin/libxml2-fuzz+0x185b24) (BuildId: 78c9d2df2b2d4d6fab4f39439de52d2830a80dea)
+
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV agent_build_cache/build/./libxml2/tree.c:4424:28 in xmlGetLineNoInternal
+==17400==ABORTING
+MS: 0 ; base unit: 0000000000000000000000000000000000000000
+0x3c,0x72,0x3e,0x20,0x20,0x3c,0x61,0x3e,0x20,0x20,0x3c,0x2f,0x61,0x3e,0x20,0x20,0x3c,0x62,0x3e,0x74,0x65,0x78,0x74,0x3c,0x2f,0x62,0x3e,0x20,0x20,0x3c,0x2f,0x72,0x3e,
+<r>  <a>  </a>  <b>text</b>  </r>
+artifact_prefix='./'; Test unit written to ./crash-e2bc133f1e62d186c87a6c6a8a7c57a5cce14e44
+Base64: PHI+ICA8YT4gIDwvYT4gIDxiPnRleHQ8L2I+ICA8L3I+

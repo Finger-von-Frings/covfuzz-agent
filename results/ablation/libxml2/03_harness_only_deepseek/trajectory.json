@@ -1,0 +1,193 @@
+{
+  "target": "libxml2",
+  "mode": "harness_only",
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "runs_per_eval": 15000,
+  "seed": 17,
+  "max_iterations": 3,
+  "total_wall_sec": 115.44,
+  "total_llm_tokens": 119050,
+  "baseline_line_pct": 21.6,
+  "baseline_function_pct": 19.01,
+  "baseline_branch_pct": 18.92,
+  "final_line_pct": 42.06,
+  "final_lines_covered": 1441,
+  "final_lines_total": 3426,
+  "final_function_pct": 66.94,
+  "final_functions_covered": 81,
+  "final_functions_total": 121,
+  "final_region_pct": 44.87,
+  "final_branch_pct": 33.75,
+  "final_branches_covered": 758,
+  "final_branches_total": 2246,
+  "final_per_file": [
+    {
+      "filename": "xmlreader.c",
+      "lines_total": 3426,
+      "lines_covered": 1441,
+      "line_pct": 42.06,
+      "functions_total": 121,
+      "functions_covered": 81,
+      "function_pct": 66.94,
+      "regions_total": 2875,
+      "regions_covered": 1290,
+      "region_pct": 44.87,
+      "branches_total": 2246,
+      "branches_covered": 758,
+      "branch_pct": 33.75
+    }
+  ],
+  "best_artifact_dir": "/home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/03_harness_only_deepseek/best_suite",
+  "iterations": [
+    {
+      "iteration": 1,
+      "compile_first_try_ok": true,
+      "final_smoke_ok": true,
+      "repair_attempts": [],
+      "generated_seeds": 0,
+      "llm_prompt_tokens": 4371,
+      "llm_completion_tokens": 2945,
+      "llm_latency_sec": 7.533,
+      "fuzz_wall_sec": 0.81,
+      "max_cov_edges": 2019,
+      "line_pct": 35.58,
+      "lines_covered": 1219,
+      "lines_total": 3426,
+      "function_pct": 64.46,
+      "functions_covered": 78,
+      "functions_total": 121,
+      "region_pct": 37.74,
+      "branch_pct": 28.27,
+      "branches_covered": 635,
+      "branches_total": 2246,
+      "per_file": [
+        {
+          "filename": "xmlreader.c",
+          "lines_total": 3426,
+          "lines_covered": 1219,
+          "line_pct": 35.58,
+          "functions_total": 121,
+          "functions_covered": 78,
+          "function_pct": 64.46,
+          "regions_total": 2875,
+          "regions_covered": 1085,
+          "region_pct": 37.74,
+          "branches_total": 2246,
+          "branches_covered": 635,
+          "branch_pct": 28.27
+        }
+      ],
+      "kept_as_best": true,
+      "notes": ""
+    },
+    {
+      "iteration": 2,
+      "compile_first_try_ok": false,
+      "final_smoke_ok": false,
+      "repair_attempts": [
+        {
+          "attempt": 1,
+          "failure_kind": "COMPILE_ERROR",
+          "diagnostics_excerpt": "/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libxml2/fuzz/driver.c:194:35: error: call to undeclared function 'xmlTextReaderLocator'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]\n/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libxml2/fuzz/driver.c:194:35: note: did you mean 'xmlTextReaderLocalName'?\n/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libxml2/fuzz/drive",
+          "compile_sec": 0.053,
+          "llm_tokens": 17244,
+          "llm_latency_sec": 12.934
+        },
+        {
+          "attempt": 2,
+          "failure_kind": "COMPILE_ERROR",
+          "diagnostics_excerpt": "/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libxml2/fuzz/driver.c:195:35: error: call to undeclared function 'xmlTextReaderLocator'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]\n/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libxml2/fuzz/driver.c:195:35: note: did you mean 'xmlTextReaderLocalName'?\n/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libxml2/fuzz/drive",
+          "compile_sec": 0.05,
+          "llm_tokens": 17197,
+          "llm_latency_sec": 12.05
+        },
+        {
+          "attempt": 3,
+          "failure_kind": "COMPILE_ERROR",
+          "diagnostics_excerpt": "/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libxml2/fuzz/driver.c:195:35: error: call to undeclared function 'xmlTextReaderLocator'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]\n/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libxml2/fuzz/driver.c:195:35: note: did you mean 'xmlTextReaderLocalName'?\n/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libxml2/fuzz/drive",
+          "compile_sec": 0.053,
+          "llm_tokens": 16722,
+          "llm_latency_sec": 11.988
+        }
+      ],
+      "generated_seeds": 0,
+      "llm_prompt_tokens": 40072,
+      "llm_completion_tokens": 21051,
+      "llm_latency_sec": 50.672,
+      "fuzz_wall_sec": 0.0,
+      "max_cov_edges": 0,
+      "line_pct": 0.0,
+      "lines_covered": 0,
+      "lines_total": 0,
+      "function_pct": 0.0,
+      "functions_covered": 0,
+      "functions_total": 0,
+      "region_pct": 0.0,
+      "branch_pct": 0.0,
+      "branches_covered": 0,
+      "branches_total": 0,
+      "per_file": [],
+      "kept_as_best": false,
+      "notes": "Failed after 3 repair attempts (TARGET_CRASH)."
+    },
+    {
+      "iteration": 3,
+      "compile_first_try_ok": false,
+      "final_smoke_ok": true,
+      "repair_attempts": [
+        {
+          "attempt": 1,
+          "failure_kind": "COMPILE_ERROR",
+          "diagnostics_excerpt": "/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libxml2/fuzz/driver.c:205:35: error: call to undeclared function 'xmlTextReaderLocator'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]\n/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libxml2/fuzz/driver.c:205:35: note: did you mean 'xmlTextReaderLocalName'?\n/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libxml2/fuzz/drive",
+          "compile_sec": 0.052,
+          "llm_tokens": 19762,
+          "llm_latency_sec": 15.203
+        },
+        {
+          "attempt": 2,
+          "failure_kind": "COMPILE_ERROR",
+          "diagnostics_excerpt": "/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libxml2/fuzz/driver.c:378:28: warning: incompatible pointer types passing 'xmlDocPtr' (aka 'struct _xmlDoc *') to parameter of type 'const xmlChar *' (aka 'const unsigned char *') [-Wincompatible-pointer-types]\n/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libxml2/fuzz/driver.c:631:42: error: incompatible function pointer types passing 'void (void *, const char *,",
+          "compile_sec": 0.046,
+          "llm_tokens": 19393,
+          "llm_latency_sec": 15.151
+        }
+      ],
+      "generated_seeds": 0,
+      "llm_prompt_tokens": 30557,
+      "llm_completion_tokens": 20054,
+      "llm_latency_sec": 46.948,
+      "fuzz_wall_sec": 0.357,
+      "max_cov_edges": 2815,
+      "line_pct": 42.06,
+      "lines_covered": 1441,
+      "lines_total": 3426,
+      "function_pct": 66.94,
+      "functions_covered": 81,
+      "functions_total": 121,
+      "region_pct": 44.87,
+      "branch_pct": 33.75,
+      "branches_covered": 758,
+      "branches_total": 2246,
+      "per_file": [
+        {
+          "filename": "xmlreader.c",
+          "lines_total": 3426,
+          "lines_covered": 1441,
+          "line_pct": 42.06,
+          "functions_total": 121,
+          "functions_covered": 81,
+          "function_pct": 66.94,
+          "regions_total": 2875,
+          "regions_covered": 1290,
+          "region_pct": 44.87,
+          "branches_total": 2246,
+          "branches_covered": 758,
+          "branch_pct": 33.75
+        }
+      ],
+      "kept_as_best": true,
+      "notes": "Discovered TARGET_CRASH while improving coverage!"
+    }
+  ]
+}

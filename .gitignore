@@ -1,0 +1,27 @@
+# Secrets & local env
+.env*
+*.env*
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+
+# Local heavy build/fuzz workspaces
+workspaces/
+build/
+build_*/
+agent_build_cache/
+*.profraw
+*.profdata
+*.o
+*.a
+*.so
+*.dll
+*.exe
+crash-*
+leak-*
+oom-*
+timeout-*

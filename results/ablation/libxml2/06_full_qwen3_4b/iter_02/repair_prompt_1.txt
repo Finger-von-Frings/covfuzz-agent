@@ -1,0 +1,79 @@
+## Self-Repair Required: `COMPILE_ERROR`
+Your previous candidate failed during build/smoke verification.
+
+### Exact Diagnostics
+```text
+/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libxml2/fuzz/driver.c:24:44: error: too few arguments to function call, expected 2, have 1
+/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libxml2/fuzz/driver.c:25:49: warning: passing 'char[5]' to parameter of type 'const xmlChar *' (aka 'const unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libxml2/fuzz/driver.c:26:63: error: too many arguments to function call, expected 3, have 4
+/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libxml2/fuzz/driver.c:33:60: warning: passing 'char[3]' to parameter of type 'const xmlChar *' (aka 'const unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libxml2/fuzz/driver.c:38:56: error: too few arguments to function call, expected 3, have 2
+/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libxml2/fuzz/driver.c:39:66: error: too few arguments to function call, expected 3, have 2
+/home/mr/src/软件测试/软件测试理论课大作业/workspaces/libxml2/fuzz/driver.c:41:56: error: too few arguments to function call, expected 3, have 2
+```
+
+### Previous `driver.c`
+```c
+#include <libxml/xmlreader.h>
+#include <stddef.h>
+#include <stdint.h>
+
+int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+    if (size == 0 || size > 4096) {
+        return 0;
+    }
+
+    int options = XML_PARSE_NONET | XML_PARSE_NO_XXE | XML_PARSE_NOERROR | XML_PARSE_NOWARNING;
+    xmlTextReaderPtr reader = xmlReaderForMemory((const char *)data, (int)size,
+                                                NULL, NULL, options);
+    if (reader == NULL) {
+        return 0;
+    }
+
+    // Basic traversal to ensure reader is valid
+    for (unsigned i = 0; i < 128 && xmlTextReaderRead(reader) == 1; ++i) {
+        (void)xmlTextReaderNodeType(reader);
+        (void)xmlTextReaderConstLocalName(reader);
+    }
+
+    // Trigger uncovered public APIs
+    if (xmlTextReaderMoveToAttribute(reader) == 1) {
+        (void)xmlTextReaderGetAttribute(reader, "test");
+        (void)xmlTextReaderGetAttributeNs(reader, NULL, "ns", "attr");
+        (void)xmlTextReaderGetAttributeNo(reader, 0);
+        (void)xmlTextReaderReadString(reader);
+        (void)xmlTextReaderReadAttributeValue(reader);
+        (void)xmlTextReaderName(reader);
+        (void)xmlTextReaderValue(reader);
+        (void)xmlTextReaderConstValue(reader);
+        (void)xmlTextReaderMoveToAttributeNs(reader, NULL, "ns");
+        (void)xmlTextReaderMoveToAttributeNo(reader, 0);
+        (void)xmlTextReaderAttributeCount(reader);
+        (void)xmlTextReaderSetSchema(reader, NULL);
+        (void)xmlTextReaderSetParserProp(reader, XML_PARSE_DTDLOAD, 0);
+        (void)xmlTextReaderSetErrorHandler(reader, NULL);
+        (void)xmlTextReaderSetStructuredErrorHandler(reader, NULL);
+        (void)xmlTextReaderRelaxNGSetSchema(reader, NULL);
+        (void)xmlTextReaderPreservePattern(reader, NULL);
+    }
+
+    // Trigger file-based reader (requires valid filename or file descriptor)
+    // Use memory-based input only; avoid file I/O
+    // xmlReaderNewFile, xmlNewTextReaderFilename are not triggered via memory input
+    // So we skip them unless we simulate file-like input (not feasible here)
+
+    // Trigger internal functions via parser state (indirectly via deep parsing)
+    // We rely on parser internals being hit via complex XML constructs
+    // e.g., DTD, entities, namespaces, CDATA, comments, processing instructions
+
+    // Safe cleanup
+    xmlFreeTextReader(reader);
+    return 0;
+}
+```
+
+### Repair Instructions
+1. Carefully trace the exact compiler error, LeakSanitizer leak allocation call, or crash stack frame above.
+2. Remember `driver.c` is pure C11 (`-std=c11`), every heap-allocated return value must be freed (e.g. `xmlFree`), borrowed `Const` pointers must NOT be freed, and only symbols from the Grounded Public API Catalog may be called.
+
+If `gen_seeds.py` failed or needs adjustment, emit the fixed ```python``` block as well; otherwise you may emit only the fixed ```c``` block (and ```python``` if needed).

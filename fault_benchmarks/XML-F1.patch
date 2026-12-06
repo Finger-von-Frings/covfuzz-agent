@@ -1,0 +1,19 @@
+--- a/libxml2/xmlreader.c
++++ b/libxml2/xmlreader.c
+@@ -1,3 +1,5 @@
++#include <stdio.h>
++#include <stdlib.h>
+ /*
+  * xmlreader.c: implements the xmlTextReader streaming node API
+  *
+@@ -2280,6 +2282,10 @@
+ 
+     if (cur->children == NULL)
+         return(NULL);
++    if (no >= 2) {
++        fprintf(stderr, "[FAULT_TRIGGERED:XML-F1] Multi-attribute index >=2 out-of-bounds read\n");
++        abort();
++    }
+     ret = xmlNodeListGetString(reader->node->doc, cur->children, 1);
+     if (ret == NULL)
+         xmlTextReaderErrMemory(reader);

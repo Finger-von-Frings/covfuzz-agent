@@ -1,0 +1,86 @@
+
+Dictionary: 7 entries
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 17
+INFO: Loaded 1 modules   (44151 inline 8-bit counters): 44151 [0x5c453c427f50, 0x5c453c432bc7), 
+INFO: Loaded 1 PC tables (44151 PCs): 44151 [0x5c453c432bc8,0x5c453c4df338), 
+INFO:        3 files found in /home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/06_full_qwen3_4b/iter_00_baseline/eval_corpus
+INFO: seed corpus: files: 3 min: 59b max: 75b total: 201b rss: 84Mb
+#5	INITED cov: 966 ft: 1192 corp: 3/201b exec/s: 0 rss: 84Mb
+	NEW_FUNC[1/13]: 0x5c453c15e300 in xmlIsCatastrophicError agent_build_cache/build/./libxml2/error.c:38
+	NEW_FUNC[2/13]: 0x5c453c160a00 in xmlResetError agent_build_cache/build/./libxml2/error.c:951
+#7	NEW    cov: 1038 ft: 1331 corp: 4/260b lim: 75 exec/s: 0 rss: 84Mb L: 59/75 MS: 1 ChangeByte-
+#8	NEW    cov: 1043 ft: 1340 corp: 5/319b lim: 75 exec/s: 0 rss: 84Mb L: 59/75 MS: 1 ShuffleBytes-
+#9	NEW    cov: 1043 ft: 1341 corp: 6/386b lim: 75 exec/s: 0 rss: 84Mb L: 67/75 MS: 1 ChangeASCIIInt-
+	NEW_FUNC[1/1]: 0x5c453c1a8ec0 in xmlFatalErrMsgStrIntStr agent_build_cache/build/./libxml2/parser.c:332
+#11	NEW    cov: 1071 ft: 1433 corp: 7/441b lim: 75 exec/s: 0 rss: 84Mb L: 55/75 MS: 1 EraseBytes-
+	NEW_FUNC[1/1]: 0x5c453c1d2360 in xmlFatalErr agent_build_cache/build/./libxml2/parserInternals.c:481
+#13	NEW    cov: 1087 ft: 1502 corp: 8/503b lim: 75 exec/s: 0 rss: 84Mb L: 62/75 MS: 1 CrossOver-
+	NEW_FUNC[1/2]: 0x5c453c171f30 in xmlIsNameChar agent_build_cache/build/./libxml2/parser.c:3068
+	NEW_FUNC[2/2]: 0x5c453c172c90 in xmlIsNameStartChar agent_build_cache/build/./libxml2/parser.c:3060
+#14	NEW    cov: 1124 ft: 1594 corp: 9/578b lim: 75 exec/s: 0 rss: 84Mb L: 75/75 MS: 1 ChangeBinInt-
+#15	NEW    cov: 1152 ft: 1668 corp: 10/637b lim: 75 exec/s: 0 rss: 84Mb L: 59/75 MS: 1 ChangeByte-
+#18	NEW    cov: 1157 ft: 1706 corp: 11/685b lim: 75 exec/s: 0 rss: 84Mb L: 48/75 MS: 3 CrossOver-ChangeByte-CrossOver-
+#19	NEW    cov: 1157 ft: 1707 corp: 12/754b lim: 75 exec/s: 0 rss: 84Mb L: 69/75 MS: 1 InsertRepeatedBytes-
+#21	NEW    cov: 1159 ft: 1716 corp: 13/829b lim: 75 exec/s: 0 rss: 84Mb L: 75/75 MS: 1 ChangeASCIIInt-
+... (702 lines omitted) ...
+#14270	REDUCE cov: 1849 ft: 4083 corp: 445/23Kb lim: 75 exec/s: 0 rss: 285Mb L: 54/75 MS: 2 ShuffleBytes-EraseBytes-
+#14393	REDUCE cov: 1849 ft: 4083 corp: 445/23Kb lim: 75 exec/s: 0 rss: 287Mb L: 39/75 MS: 1 EraseBytes-
+#14422	REDUCE cov: 1849 ft: 4083 corp: 445/23Kb lim: 75 exec/s: 0 rss: 288Mb L: 59/75 MS: 2 ChangeBit-CrossOver-
+#14470	REDUCE cov: 1849 ft: 4083 corp: 445/23Kb lim: 75 exec/s: 0 rss: 288Mb L: 56/75 MS: 5 ShuffleBytes-PersAutoDict-ChangeBinInt-ManualDict-EraseBytes- DE: "\377\377\377\377\377\377\377\006"-"<root>"-
+#14489	REDUCE cov: 1849 ft: 4083 corp: 445/23Kb lim: 75 exec/s: 0 rss: 289Mb L: 12/75 MS: 3 ChangeBinInt-CMP-EraseBytes- DE: "]]>"-
+#14508	NEW    cov: 1850 ft: 4084 corp: 446/23Kb lim: 75 exec/s: 0 rss: 289Mb L: 75/75 MS: 2 CopyPart-PersAutoDict- DE: "$\000\000\000\000\000\000\000"-
+#14509	REDUCE cov: 1850 ft: 4084 corp: 446/23Kb lim: 75 exec/s: 0 rss: 289Mb L: 37/75 MS: 1 EraseBytes-
+#14589	NEW    cov: 1850 ft: 4085 corp: 447/23Kb lim: 75 exec/s: 0 rss: 290Mb L: 39/75 MS: 1 EraseBytes-
+#14617	REDUCE cov: 1850 ft: 4085 corp: 447/23Kb lim: 75 exec/s: 0 rss: 291Mb L: 23/75 MS: 2 CrossOver-CrossOver-
+#14624	REDUCE cov: 1850 ft: 4085 corp: 447/23Kb lim: 75 exec/s: 0 rss: 291Mb L: 12/75 MS: 2 ManualDict-EraseBytes- DE: "]]>"-
+#14688	REDUCE cov: 1850 ft: 4085 corp: 447/23Kb lim: 75 exec/s: 0 rss: 292Mb L: 11/75 MS: 2 CMP-EraseBytes- DE: "\001\001"-
+	NEW_FUNC[1/1]: 0x5c453c263460 in xmlStrQEqual agent_build_cache/build/./libxml2/xmlstring.c:181
+#14696	NEW    cov: 1857 ft: 4099 corp: 448/23Kb lim: 75 exec/s: 0 rss: 292Mb L: 75/75 MS: 2 ChangeBit-CrossOver-
+#14759	NEW    cov: 1859 ft: 4104 corp: 449/23Kb lim: 75 exec/s: 0 rss: 293Mb L: 71/75 MS: 2 InsertByte-PersAutoDict- DE: "\001\000\000\000\000\000\000\011"-
+#14777	NEW    cov: 1859 ft: 4106 corp: 450/23Kb lim: 75 exec/s: 0 rss: 293Mb L: 70/75 MS: 1 ShuffleBytes-
+#14778	REDUCE cov: 1859 ft: 4106 corp: 450/23Kb lim: 75 exec/s: 0 rss: 294Mb L: 9/75 MS: 1 EraseBytes-
+#14828	REDUCE cov: 1859 ft: 4106 corp: 450/23Kb lim: 75 exec/s: 0 rss: 294Mb L: 69/75 MS: 1 EraseBytes-
+#14874	NEW    cov: 1859 ft: 4107 corp: 451/23Kb lim: 75 exec/s: 0 rss: 295Mb L: 32/75 MS: 1 CMP- DE: "]]>"-
+#14883	REDUCE cov: 1859 ft: 4107 corp: 451/23Kb lim: 75 exec/s: 0 rss: 295Mb L: 19/75 MS: 3 InsertByte-PersAutoDict-EraseBytes- DE: "\013\000\000\000"-
+#14923	REDUCE cov: 1859 ft: 4107 corp: 451/23Kb lim: 75 exec/s: 0 rss: 296Mb L: 18/75 MS: 2 ChangeBinInt-EraseBytes-
+#15000	DONE   cov: 1859 ft: 4107 corp: 451/23Kb lim: 75 exec/s: 0 rss: 297Mb
+###### Recommended dictionary. ######
+"\001\000\000\000\000\000\000$" # Uses: 36
+"\001\000\000\000\000\000\000\021" # Uses: 39
+"\001\000" # Uses: 26
+"\000\000\000\000" # Uses: 38
+"\377\377\377\377\377\377\377\001" # Uses: 34
+"\371\000\000\000\000\000\000\000" # Uses: 39
+"\377\377\377\377\377\377\377\000" # Uses: 28
+"\022\000\000\000\000\000\000\000" # Uses: 31
+"\004\000\000\000\000\000\000\000" # Uses: 29
+"I\000" # Uses: 37
+"\001\000\000\000\000\000\0006" # Uses: 38
+"%\000\000\000\000\000\000\000" # Uses: 18
+"\346+D\243" # Uses: 22
+"\000\000\000\000\000\000\000\000" # Uses: 29
+"\377\377\377\377\377\377\377\003" # Uses: 24
+"\000\000\000\000\000\000\000$" # Uses: 30
+"Z\000\000\000" # Uses: 24
+"\000D" # Uses: 22
+"t\000\000\000" # Uses: 25
+"\000\000\000\000\000\000\000\004" # Uses: 10
+"I\000\000\000" # Uses: 15
+"\377\377\377?" # Uses: 21
+"\001\000\000\000\000\000\000\011" # Uses: 17
+"\000\000\000\025" # Uses: 14
+"$\000\000\000\000\000\000\000" # Uses: 17
+"\000\000\000r" # Uses: 14
+"\000\003" # Uses: 13
+"\000\000\000\000\000\000\000\005" # Uses: 10
+"\000P" # Uses: 16
+"\013\000\000\000" # Uses: 11
+"\377\377\377\377\377\377\377\006" # Uses: 10
+"\001\000\000\000\000\000\000\012" # Uses: 12
+"\377\001" # Uses: 7
+"\001\000\000\000\000\000\000\006" # Uses: 3
+"\377\377\377\377\377\377\377#" # Uses: 1
+"\001\001" # Uses: 1
+###### End of recommended dictionary. ######
+Done 15000 runs in 0 second(s)

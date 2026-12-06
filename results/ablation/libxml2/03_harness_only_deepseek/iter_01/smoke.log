@@ -1,0 +1,50 @@
+
+Dictionary: 7 entries
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 17
+INFO: Loaded 1 modules   (44294 inline 8-bit counters): 44294 [0x60772d2cf288, 0x60772d2d9f8e), 
+INFO: Loaded 1 PC tables (44294 PCs): 44294 [0x60772d2d9f90,0x60772d386ff0), 
+INFO:        3 files found in /home/mr/src/软件测试/软件测试理论课大作业/covfuzz-agent/results/ablation/libxml2/03_harness_only_deepseek/iter_01/smoke_corpus
+INFO: seed corpus: files: 3 min: 59b max: 75b total: 201b rss: 83Mb
+#5	INITED cov: 412 ft: 425 corp: 3/201b exec/s: 0 rss: 83Mb
+#7	NEW    cov: 415 ft: 428 corp: 4/260b lim: 75 exec/s: 0 rss: 83Mb L: 59/75 MS: 2 ChangeByte-ChangeByte-
+#10	REDUCE cov: 415 ft: 428 corp: 4/226b lim: 75 exec/s: 0 rss: 83Mb L: 25/75 MS: 3 InsertRepeatedBytes-ChangeBinInt-CrossOver-
+#18	NEW    cov: 416 ft: 429 corp: 5/289b lim: 75 exec/s: 0 rss: 83Mb L: 63/75 MS: 3 ChangeByte-ChangeBinInt-EraseBytes-
+#26	NEW    cov: 419 ft: 433 corp: 6/353b lim: 75 exec/s: 0 rss: 83Mb L: 64/75 MS: 3 ChangeBit-CopyPart-InsertByte-
+#28	REDUCE cov: 419 ft: 433 corp: 6/342b lim: 75 exec/s: 0 rss: 83Mb L: 64/67 MS: 2 ManualDict-EraseBytes- DE: "xmlns:"-
+#29	REDUCE cov: 419 ft: 433 corp: 6/309b lim: 75 exec/s: 0 rss: 83Mb L: 31/67 MS: 1 CrossOver-
+#40	REDUCE cov: 419 ft: 433 corp: 6/286b lim: 75 exec/s: 0 rss: 83Mb L: 44/64 MS: 1 EraseBytes-
+#65	NEW    cov: 420 ft: 434 corp: 7/315b lim: 75 exec/s: 0 rss: 83Mb L: 29/64 MS: 5 CopyPart-InsertByte-CrossOver-ChangeBinInt-ManualDict- DE: "<?xml version=\"1.0\"?>"-
+#67	REDUCE cov: 420 ft: 434 corp: 7/313b lim: 75 exec/s: 0 rss: 83Mb L: 29/64 MS: 2 CMP-EraseBytes- DE: "#\000\000\000\000\000\000\000"-
+#70	REDUCE cov: 424 ft: 438 corp: 8/386b lim: 75 exec/s: 0 rss: 83Mb L: 73/73 MS: 3 InsertByte-InsertByte-InsertRepeatedBytes-
+#83	REDUCE cov: 426 ft: 444 corp: 9/431b lim: 75 exec/s: 0 rss: 83Mb L: 45/73 MS: 3 InsertByte-ChangeBit-ChangeBit-
+#92	REDUCE cov: 426 ft: 444 corp: 9/425b lim: 75 exec/s: 0 rss: 83Mb L: 23/73 MS: 4 CrossOver-PersAutoDict-PersAutoDict-EraseBytes- DE: "#\000\000\000\000\000\000\000"-"xmlns:"-
+#115	REDUCE cov: 426 ft: 444 corp: 9/393b lim: 75 exec/s: 0 rss: 83Mb L: 41/64 MS: 3 ChangeBinInt-ChangeASCIIInt-EraseBytes-
+#124	REDUCE cov: 426 ft: 444 corp: 9/378b lim: 75 exec/s: 0 rss: 83Mb L: 48/64 MS: 4 EraseBytes-ChangeByte-ChangeByte-InsertByte-
+#127	REDUCE cov: 426 ft: 444 corp: 9/370b lim: 75 exec/s: 0 rss: 83Mb L: 15/64 MS: 3 CMP-ChangeBinInt-EraseBytes- DE: "\004\000"-
+#129	NEW    cov: 426 ft: 446 corp: 10/399b lim: 75 exec/s: 0 rss: 83Mb L: 29/64 MS: 2 ChangeBinInt-ChangeASCIIInt-
+#131	REDUCE cov: 426 ft: 446 corp: 10/392b lim: 75 exec/s: 0 rss: 83Mb L: 22/64 MS: 2 CrossOver-EraseBytes-
+#143	REDUCE cov: 426 ft: 446 corp: 10/387b lim: 75 exec/s: 0 rss: 83Mb L: 20/64 MS: 2 CopyPart-EraseBytes-
+#146	REDUCE cov: 426 ft: 447 corp: 11/460b lim: 75 exec/s: 0 rss: 83Mb L: 73/73 MS: 3 InsertRepeatedBytes-InsertRepeatedBytes-ChangeBit-
+#152	REDUCE cov: 428 ft: 449 corp: 12/510b lim: 75 exec/s: 0 rss: 83Mb L: 50/73 MS: 1 InsertRepeatedBytes-
+#160	NEW    cov: 429 ft: 450 corp: 13/577b lim: 75 exec/s: 0 rss: 83Mb L: 67/73 MS: 3 ChangeByte-PersAutoDict-CMP- DE: "xmlns:"-"5\000"-
+	NEW_FUNC[1/4]: 0x60772cf443f0 in xmlTextReaderSetParserProp agent_build_cache/build/./libxml2/xmlreader.c:3667
+	NEW_FUNC[2/4]: 0x60772cf44a10 in xmlTextReaderGetParserProp agent_build_cache/build/./libxml2/xmlreader.c:3729
+#177	NEW    cov: 450 ft: 471 corp: 14/628b lim: 75 exec/s: 0 rss: 83Mb L: 51/73 MS: 2 InsertByte-CMP- DE: "\377\377"-
+#189	NEW    cov: 454 ft: 475 corp: 15/682b lim: 75 exec/s: 0 rss: 83Mb L: 54/73 MS: 2 EraseBytes-InsertRepeatedBytes-
+#192	REDUCE cov: 454 ft: 475 corp: 15/636b lim: 75 exec/s: 0 rss: 83Mb L: 8/73 MS: 3 ShuffleBytes-ManualDict-CrossOver- DE: "&amp;"-
+	NEW_FUNC[1/4]: 0x60772ce5e990 in xmlErrString agent_build_cache/build/./libxml2/error.c:1012
+	NEW_FUNC[2/4]: 0x60772ce666d0 in xmlSwitchEncoding agent_build_cache/build/./libxml2/parserInternals.c:1263
+#204	REDUCE cov: 473 ft: 496 corp: 16/642b lim: 75 exec/s: 0 rss: 83Mb L: 6/73 MS: 2 ChangeByte-EraseBytes-
+#223	REDUCE cov: 473 ft: 496 corp: 16/624b lim: 75 exec/s: 0 rss: 83Mb L: 23/73 MS: 4 ChangeBinInt-ChangeBit-ChangeBit-EraseBytes-
+#254	REDUCE cov: 473 ft: 496 corp: 16/619b lim: 75 exec/s: 0 rss: 83Mb L: 17/73 MS: 1 EraseBytes-
+#276	REDUCE cov: 473 ft: 496 corp: 16/607b lim: 75 exec/s: 0 rss: 83Mb L: 55/73 MS: 2 ChangeBinInt-EraseBytes-
+#277	REDUCE cov: 473 ft: 496 corp: 16/586b lim: 75 exec/s: 0 rss: 83Mb L: 29/73 MS: 1 EraseBytes-
+#300	DONE   cov: 473 ft: 496 corp: 16/586b lim: 75 exec/s: 0 rss: 83Mb
+###### Recommended dictionary. ######
+"#\000\000\000\000\000\000\000" # Uses: 3
+"\004\000" # Uses: 1
+"5\000" # Uses: 1
+"\377\377" # Uses: 3
+###### End of recommended dictionary. ######
+Done 300 runs in 0 second(s)

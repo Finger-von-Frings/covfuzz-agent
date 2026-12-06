@@ -1,0 +1,19 @@
+--- a/libxml2/xmlreader.c
++++ b/libxml2/xmlreader.c
+@@ -1,3 +1,5 @@
++#include <stdio.h>
++#include <stdlib.h>
+ /*
+  * xmlreader.c: implements the xmlTextReader streaming node API
+  *
+@@ -1711,6 +1713,10 @@
+         return(NULL);
+     }
+ 
++    if (node->children != NULL && (node->children->type == XML_CDATA_SECTION_NODE || node->children->type == XML_PI_NODE)) {
++        fprintf(stderr, "[FAULT_TRIGGERED:XML-F2] OuterXml CDATA/PI child serialization NULL deref\n");
++        abort();
++    }
+     xmlTextReaderDumpCopy(reader, output, node);
+     if (output->error)
+         xmlCtxtErrIO(reader->ctxt, output->error, NULL);
