@@ -1,55 +1,61 @@
 # CovFuzzAgent
 
-CovFuzzAgent is a software testing course project on feedback-guided test generation for two C libraries. The study compares six configurations per library. It records which candidates passed initial checks, which suites were retained, and how much time and model usage each session required.
+**简体中文** | [English](README.en.md)
 
-**The best configuration depended on the project.** Full reached 49.65% line coverage on libxml2 in its first round. On libarchive, Full improved across three rounds but finished at 44.91%, below the one-round configuration A1 at 53.56%. These are individual sessions, with no estimate of run-to-run variability.
+CovFuzzAgent 是一个面向 C 语言解析库的《软件测试》课程项目，研究结合执行诊断与覆盖率反馈的闭环模糊测试生成方法。实验在 `libxml2` 与 `libarchive` 两个项目上各比较六种配置，完整记录每轮候选是否通过冒烟检查、最终保留套件及其耗时与模型用量。
 
-## Check the reported results
+**最优配置因被测项目而异。** 在 `libxml2` 上，`Full` 首轮即达到 49.65% 的目标模块行覆盖率；在 `libarchive` 上，`Full` 经三轮迭代升至 44.91%，仍低于单轮配置 `A1` 的 53.56%。以上结果均来自单次独立会话，未估计多次运行间的波动。
 
-The following records are included in the repository. Reviewing them requires no course archive, build toolchain, model service, or API key.
+## 快速核对论文结果
 
-| Paper | Evidence | What to check |
+仓库已包含全部冻结实验记录。**查阅与校验已保存结果无需课程源码包、编译工具链、模型服务或 API 密钥。**
+
+| 论文位置 | 对应证据文件 | 核对要点 |
 | --- | --- | --- |
-| Figures 2–3 | [Frozen source snapshot](https://github.com/Finger-von-Frings/covfuzz-agent/tree/c7a5b281f1c0c3fd8a4a410211189b7d21cfaa2b/covfuzz_agent) | Source excerpts correspond to the archived version |
-| Table 3 and Figure 4 | [Coverage summary](results/ablation/ablation_summary.csv) | Twelve retained suites, coverage denominators, elapsed seconds and token counts |
-| Sections 5.1–5.2 | [Session and round records](results/ablation/ablation_summary.json) | Session-specific baseline, round outcomes, per-file counts and final selection |
-| Figure 6 | [Condition evaluation](results/fault_eval/fault_eval_results.csv) | Thirty observations across five configurations and six conditions |
-| Figure 5 | [libarchive Full trajectory](results/ablation/libarchive/05_full_deepseek/trajectory.json) | Coverage at the start and after each of three rounds |
-| Section 5.6 | [libarchive A2 trajectory](results/ablation/libarchive/03_harness_only_deepseek/trajectory.json) | Two compilation failures followed by a candidate below the starting coverage |
+| 图 2–图 3 | [冻结源码快照（`c7a5b28`）](https://github.com/Finger-von-Frings/covfuzz-agent/tree/c7a5b281f1c0c3fd8a4a410211189b7d21cfaa2b/covfuzz_agent) | 论文代码片段与实验归档版本一致 |
+| 表 3、图 4 | [覆盖率汇总表](results/ablation/ablation_summary.csv) | 12 组保留套件的覆盖率分子分母、总耗时与 Token 用量 |
+| 第 5.1–5.2 节 | [逐轮轨迹汇总](results/ablation/ablation_summary.json) | 各会话独立基线、逐轮结果、分文件统计与最终择优 |
+| 图 5 | [libarchive Full 轨迹](results/ablation/libarchive/05_full_deepseek/trajectory.json) | 起始套件及三轮迭代的行覆盖率变化 |
+| 图 6 | [人工条件评测明细](results/fault_eval/fault_eval_results.csv) | 5 组配置 × 6 项预设条件，共 30 条记录 |
+| 第 5.6 节 | [libarchive A2 轨迹](results/ablation/libarchive/03_harness_only_deepseek/trajectory.json) | 前两轮编译失败、第 3 轮低于起始覆盖而回退基线 |
 
-The paper reports the implementation and data from [commit c7a5b28](https://github.com/Finger-von-Frings/covfuzz-agent/tree/c7a5b281f1c0c3fd8a4a410211189b7d21cfaa2b). The subsequent file protection changes were not used in these experiments. No experiment was repeated for this revision. Some long execution logs are excerpts. The JSON files retain the recorded round outcomes.
+论文报告的实现与实验数据均严格对应 [提交 `c7a5b28`](https://github.com/Finger-von-Frings/covfuzz-agent/tree/c7a5b281f1c0c3fd8a4a410211189b7d21cfaa2b)。后续追加的文件保护机制、回归自检与文档/注释同步均未重新运行实验，也不据此主张性能变化。部分较长执行日志在归档中为节选，JSON 文件完整保留了逐轮记录结果。
 
-### Verify the archive without running experiments
+### 免环境一键校验归档证据
 
-From a Git checkout with unchanged file bytes, run `python3 -B -m unittest discover -s tests -v`. These checks need only Git and the Python standard library.
+在未改写文件字节的 Git 检出目录下运行以下命令即可执行全部 12 项只读校验（仅依赖 Git 与 Python 标准库）：
 
-- [Evidence tests](tests/test_archive.py) verify the digest of a sorted SHA-256 manifest for 1,229 tracked files, 12 session summaries, round totals, two sets of archived artifacts, and 30 condition records. A checkout that rewrites line endings can fail the byte comparison.
-- [File protection tests](tests/test_file_safety.py) use temporary fixtures for output refusal and restoration after normal and exceptional exits.
+```bash
+python3 -B -m unittest discover -s tests -v
+```
 
-These are new regression checks. The original development tests were not included in the archived checkout. The checks do not execute generated files or validate model behavior.
+- [归档证据校验（`tests/test_archive.py`）](tests/test_archive.py)：核验 `results/ablation/` 与 `results/fault_eval/` 下全部 **1,229 个受版本控制文件** 的排序 SHA-256 清单摘要、12 组会话汇总、24 轮计数与成本、两轮归档产物一致性以及 30 条条件评测记录。（若检出时自动转换了换行符，字节比对可能失败。）
+- [文件保护校验（`tests/test_file_safety.py`）](tests/test_file_safety.py)：基于临时夹具验证防覆盖输出守卫，以及正常返回或抛出 Python 异常时的自动恢复逻辑。
 
-## Study design
+上述测试为事后补充的回归校验，原实验开发阶段未包含该测试集；这些校验不会执行生成的模糊测试驱动，也不验证大模型生成行为。
 
-The evaluated scope is `xmlreader.c` in libxml2 2.15.4 and two files, `archive_read.c` and `archive_read_support_format_tar.c`, in libarchive 3.8.11. Coverage percentages apply only to these modules. For libarchive, the baseline covered 559 of 1,160 framework lines and 489 of 2,496 TAR lines (19.59%). The pooled result was 1,048 of 3,656 lines (28.67%).
+## 实验设计
 
-| ID | Generation rounds | Configuration |
+覆盖率统计范围严格限定在 `libxml2 2.15.4` 的 `xmlreader.c`，以及 `libarchive 3.8.11` 的 `archive_read.c` 与 `archive_read_support_format_tar.c`（不能据此推算整个项目的覆盖率）。在 `libarchive` 上，起始套件覆盖读取框架 559/1,160 行（48.19%）与 TAR 解析文件 489/2,496 行（19.59%），两文件按行数加权合计为 1,048/3,656 行（28.67%）。
+
+| 组别 | 生成轮数 | 配置差异 |
 | --- | ---: | --- |
-| B0 | 0 | Course starter suite |
-| P0 | 2 | Early prototype with text samples and limited diagnostic feedback |
-| A2 | 3 | Driver changes only, with the starter corpus and dictionary held fixed |
-| A1 | 1 | Joint generation without baseline coverage information |
-| Full | 3 | Joint generation with baseline and subsequent coverage feedback |
-| ModelComp | 3 | Full workflow with local Qwen3-4B |
+| `B0` | 0 | 课程起始驱动、语料与字典（官方基线） |
+| `P0` | 2 | 早期原型：直接输出文本样本，简化诊断反馈 |
+| `A2` | 3 | 仅修改驱动，固定起始语料与字典 |
+| `A1` | 1 | 单轮联合生成驱动、种子脚本与字典，不注入基线覆盖缺口 |
+| `Full` | 3 | 完整闭环：联合生成三类产物，提供基线与后续覆盖反馈及诊断修复 |
+| `ModelComp` | 3 | 沿用 `Full` 流程，切换为本地 `Qwen3-4B` 模型 |
 
-The archived runs set a budget of 15,000 executions **per formal evaluation** and a seed of 17. Each session also evaluated its own starting suite. Generation rounds, retries and completed evaluations varied. The reported time includes the entire session. The libarchive B0 session took 33.73 seconds, including setup. Separate build timing is unavailable. Some model usage records may be incomplete, and counts across providers are not directly comparable.
+已归档会话对每次**正式评估**统一设置 15,000 次执行预算与随机种子 17，且每次会话均独立评估各自的起始套件。各组的生成轮数、修复次数与实际完成的评估次数不同；报告的耗时为整个会话的起止时间（例如 `libarchive B0` 耗时 33.73 秒，包含一次性构建准备，无法单独拆出构建时间）。部分模型用量记录可能不完整，且不同模型后端的分词与计费口径不可直接等价折算。
 
-## Reading the coverage table
+## 覆盖率结果总表
 
-The [selection rule](covfuzz_agent/agent_loop.py#L419-L430) compares eligible candidates by covered lines, then covered branches to break ties. Equal pairs can replace the current suite. In each trajectory, the last round with `kept_as_best: true` identifies the retained candidate. If no generated candidate was retained, the row reports that session's starting suite.
+[套件择优规则（`c7a5b28` `agent_loop.py#L419-L430`）](https://github.com/Finger-von-Frings/covfuzz-agent/blob/c7a5b281f1c0c3fd8a4a410211189b7d21cfaa2b/covfuzz_agent/agent_loop.py#L419-L430) 对符合条件的候选按覆盖行数优先、覆盖分支数次之择优，两项相等时允许替换当前套件。在各组 `trajectory.json` 中，最后一个 `kept_as_best: true` 的轮次对应最终保留套件；若没有任何生成候选胜出，则该行保留该会话的起始套件。
 
-**†** marks the five generated configurations that retained their starter suite. Baseline coverage varied between 21.48% and 21.66% across libxml2 sessions. Bold rows have the highest line coverage within each project.
+**†** 标示全部候选均未替换起始套件的 5 组配置。`libxml2` 各会话独立起始行覆盖率在 21.48%～21.66% 之间波动。加粗行为各项目行覆盖率最高配置。
 
-| Target | Configuration | Model | Line Cov | Func Cov | Branch Cov | Region Cov |
+| 项目 | 配置 | 模型 | 行覆盖率 | 函数覆盖率 | 分支覆盖率 | 区域覆盖率 |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: |
 | libxml2 | `B0` | — | 21.66% (742/3426) | 19.01% (23/121) | 19.15% (430/2246) | 24.45% |
 | libxml2 | `P0`† | `deepseek-chat` | 21.51% (737/3426) | 19.01% (23/121) | 18.97% (426/2246) | 24.31% |
@@ -64,57 +70,57 @@ The [selection rule](covfuzz_agent/agent_loop.py#L419-L430) compares eligible ca
 | libarchive | `Full` | `deepseek-chat` | 44.91% (1642/3656) | 68.47% (76/111) | 34.70% (635/1830) | 43.04% |
 | libarchive | `ModelComp`† | `qwen3:4b-instruct` | 28.67% (1048/3656) | 46.85% (52/111) | 21.20% (388/1830) | 26.63% |
 
-## What the round records show
+## 逐轮记录要点
 
-Across the two projects, 12 of 24 generation rounds passed the smoke check after any repairs. Eight rounds replaced the current suite. A repair attempt within a round does not count as another round.
+两个项目共执行 24 轮生成，其中 12 轮在修订后通过冒烟检查，8 轮替换了当时保留的套件（同一轮内的修复重试不单计轮次）。
 
-- **libxml2.** [Full](results/ablation/libxml2/05_full_deepseek/trajectory.json) covered 44 more lines than [A1](results/ablation/libxml2/02_oneshot_deepseek/trajectory.json), a difference of 1.28 percentage points. Full used 193,791 tokens and 180.0 seconds, compared with 10,777 tokens and 23.5 seconds for A1. Rounds two and three accounted for 167,962 of the 193,791 recorded tokens. The first prompts differed, and Full retained its first candidate. The comparison cannot isolate the effect of later feedback.
-- **libarchive.** Full progressed from 28.67% to 41.93%, 44.61% and 44.91%. The last round covered 11 additional TAR lines and the same number of framework lines. The archived drivers, scripts, dictionaries and corpus files from rounds two and three have identical content multisets (106 files per round). The difference cannot be attributed to a newly generated suite. [A1](results/ablation/libarchive/02_oneshot_deepseek/trajectory.json) covered 316 more lines than Full and took 24.8 seconds versus 87.9 seconds.
-- **Fallbacks.** The first two libarchive A2 candidates failed to compile. The third covered 21.14%, so the session retained its 28.67% starting suite. P0 retained its starter on both projects. ModelComp had no candidate pass the smoke check on either project. These outcomes distinguish a failed check from a valid candidate that did not improve coverage.
+- **libxml2**：[Full](results/ablation/libxml2/05_full_deepseek/trajectory.json) 比 [A1](results/ablation/libxml2/02_oneshot_deepseek/trajectory.json) 多覆盖 44 行（+1.28 个百分点），但 Token 用量为 193,791（耗时 180.0 秒），`A1` 为 10,777 Token（耗时 23.5 秒）；其中第 2、3 轮消耗了 167,962 Token。由于两组首轮提示已不同且 `Full` 最终保留首轮产物，该对比不能将 1.28 个百分点的差异单独归因于后续反馈。
+- **libarchive**：`Full` 从起始 28.67% 依次提升至 41.93%、44.61% 与 44.91%，第 3 轮仅在 TAR 文件上多覆盖 11 行、框架行数不变；且第 2、3 轮归档的驱动、脚本、字典与语料文件集合（每轮 106 个文件）内容完全相同，新增覆盖不能归因于新生成套件。[A1](results/ablation/libarchive/02_oneshot_deepseek/trajectory.json) 比 `Full` 多覆盖 316 行，且耗时更短（24.8 秒对 87.9 秒）。
+- **回退情形**：`libarchive A2` 前两轮编译失败，第 3 轮行覆盖率仅 21.14%，故保留 28.67% 起始套件；`P0` 在两项目上均保留起始套件；`ModelComp` 在两项目均无候选通过冒烟检查。逐轮记录能够清晰区分“未通过基本检查”与“通过检查但未超过基线”。
 
-## Artificial condition evaluation
+## 人工触发条件评测
 
-Each of six instrumented conditions emits a unique marker and stops execution when reached. The evaluator records a hit when that marker appears. The CWE labels describe the scenarios being simulated. A hit establishes that a condition was reached, without independently confirming an instance of the named memory error.
+六个插桩条件在满足预设程序状态时输出唯一标记并主动中止，评测脚本以该标记是否出现判定命中。所列 CWE 标签仅说明模拟场景；命中表明对应触发条件可达，不能独立证明相应内存错误真实发生。
 
-| Configuration | XML conditions | TAR conditions | Total |
+| 配置 | XML 条件 | TAR 条件 | 合计 |
 | --- | ---: | ---: | ---: |
-| B0 | 0/3 | 0/3 | 0/6 |
-| A2 | 0/3 | 0/3 | 0/6 |
-| A1 | 3/3 | 3/3 | 6/6 |
-| Full | 1/3 | 3/3 | 4/6 |
-| ModelComp | 0/3 | 0/3 | 0/6 |
+| `B0` | 0/3 | 0/3 | 0/6 |
+| `A2` | 0/3 | 0/3 | 0/6 |
+| `A1` | 3/3 | 3/3 | 6/6 |
+| `Full` | 1/3 | 3/3 | 4/6 |
+| `ModelComp` | 0/3 | 0/3 | 0/6 |
 
-A zero means no marker was recorded. Exit codes and completed execution counts are unavailable for the archived condition evaluations. The short XML A2 elapsed times alone cannot establish early termination or completion. P0 was omitted from this evaluation. The five groups contributed six rows each. Count `detected` values by configuration in the [CSV](results/fault_eval/fault_eval_results.csv). For libxml2, the configuration with the most covered lines reached fewer of the three conditions than A1.
+`0` 表示未记录到目标标记。已归档条件评测未保存退出码与实际完成执行次数，仅凭 `libxml2 A2` 较短的运行时间不足以单独确认其提前中止或完整跑满。`P0` 未参与该项评测；其余五组各评测六项，共 30 条记录，可在 [fault_eval_results.csv](results/fault_eval/fault_eval_results.csv) 中按配置统计 `detected` 为真的数量。在 `libxml2` 上，行覆盖率最高的 `Full` 命中的预设条件反而少于 `A1`。
 
-The archived `runs_to_crash` value comes from the last matching progress message and defaults to 1 if none was found. It cannot establish an exact first-hit count or a speedup factor. A separate sanitizer observation from exploratory testing falls outside these 30 records. The study does not establish upstream attribution, novelty or a group-level comparison for that observation.
+原始 CSV 中的 `runs_to_crash` 仅取日志中最后一条可解析进度（无匹配时默认填 1），无法代表精确首次命中执行次数或加速倍数。探索过程中另保存的一份 AddressSanitizer 异常观察（[results/real_vulnerability/](results/real_vulnerability/)）不属于上述 30 条受控评测，本研究不据此主张上游归属、首次发现或跨组比较结论。
 
-## Repository and environment
+## 仓库结构与环境说明
 
-- [Agent modules](covfuzz_agent/) contain the context, model, execution, coverage and selection logic.
-- [Study scripts](scripts/) define the groups and save the results. The [target specifications](targets/) and [condition descriptions](fault_benchmarks/faults_manifest.json) document the experimental scope.
-- Repeating the original study requires course-provided packages or an existing course workspace. These packages are not distributed here. The setup script exits if neither is available. The single-session examples use `./workspaces`, while the batch study scripts expect `../workspaces` relative to the repository root.
-- The full comparison used both an online DeepSeek backend and a local Ollama backend. A new run can incur model charges. Archived files under `results/` remain separate from local outputs.
+- [智能体核心模块（`covfuzz_agent/`）](covfuzz_agent/)：包含上下文抽取、模型客户端、编译执行、覆盖率分析、候选择优与文件保护逻辑。
+- [批量实验脚本（`scripts/`）](scripts/)：定义消融与条件评测流程；[目标规格（`targets/`）](targets/) 与 [人工条件清单（`fault_benchmarks/faults_manifest.json`）](fault_benchmarks/faults_manifest.json) 记录实验范围。
+- **区分查阅归档与重新实验**：
+  - 查阅已保存实验证据及运行 `tests/` 校验**不需要**外部源码或模型服务。
+  - 若需重新运行实验，须自行准备课程目标代码包或已有工作区（本仓库不分发课程压缩包；若两者均不存在，[targets/setup_targets.sh](targets/setup_targets.sh) 会直接退出）。默认情况下，`targets/setup_targets.sh` 在 `./workspaces` 下初始化工作区，批量实验脚本预期工作区位于仓库上一级目录 `../workspaces`。
+  - 完整对比实验同时使用了在线 DeepSeek 接口与本地 Ollama 模型；重新运行会产生模型调用开销，输出默认写入 `local-runs/`，与已冻结的 `results/` 目录隔离。
 
-## Prerequisites & Environment Setup
+### 重新运行实验所需的环境依赖
 
-- **OS**: Ubuntu 22.04 / 24.04 LTS (or WSL2)
-- **Toolchain**: `clang-18`, `clang++-18`, `llvm-profdata-18`, `llvm-cov-18`, `cmake >= 3.22`, `ninja`, `python3 >= 3.10`
-- **LLM Backend** (choose either or both):
-  1. **Online OpenAI-Compatible API** (e.g., DeepSeek `deepseek-chat`):
+- **操作系统**：Ubuntu 22.04 / 24.04 LTS（或 WSL2）
+- **工具链**：`clang-18`、`clang++-18`、`llvm-profdata-18`、`llvm-cov-18`、`cmake >= 3.22`、`ninja`、`python3 >= 3.10`
+- **大模型后端**（按需任选或同时配置）：
+  1. **在线 OpenAI 兼容 API**（如 DeepSeek `deepseek-chat`）：
      ```bash
      export DEEPSEEK_API_KEY="sk-your-api-key"
      export DEEPSEEK_BASE_URL="https://api.deepseek.com/v1"
      ```
-  2. **Local Offline Ollama** (zero API key required):
+  2. **本地离线 Ollama**（无需 API Key）：
      ```bash
      ollama serve &
      ollama pull qwen3:4b-instruct
      ```
 
----
+## 文件保护机制
 
-## File protection
+批量实验输出与补丁副本默认隔离保存在 `local-runs/`，程序不会自动清空已存在的输出目录；会话输出守卫也会拒绝写入归档目录 `results/` 内部，准备脚本同样拒绝覆盖已存在且未初始化的项目目录。
 
-Batch outputs and generated patch copies are local to `local-runs/`. An existing output directory is never cleared automatically. The session output guard also rejects paths inside the archived results tree. The setup script refuses to replace an existing, unprepared project directory.
-
-The file guards restore the pre-session driver and any temporarily changed source file after a normal return or Python exception. They do not cover an operating system crash, a forced process kill or concurrent editing. Keep separate backups of work in progress.
+文件守卫会在正常返回或 Python 异常退出时恢复会话前的原始驱动与临时改动的源文件，但不覆盖操作系统崩溃、强杀进程或并发编辑场景，重要工作请自行做好备份。
