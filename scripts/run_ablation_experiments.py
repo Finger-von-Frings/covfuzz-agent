@@ -12,6 +12,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT))
 
+from covfuzz_agent.file_safety import new_output  # noqa: E402
 from covfuzz_agent.agent_loop import run_agent_session  # noqa: E402
 
 
@@ -28,8 +29,7 @@ EXPERIMENTS = [
 
 def main() -> None:
     ws_root = REPO_ROOT.parent / "workspaces"
-    results_root = REPO_ROOT / "results" / "ablation"
-    results_root.mkdir(parents=True, exist_ok=True)
+    results_root = new_output(REPO_ROOT / "local-runs" / "ablation")
 
     all_rows = []
     for target in ("libxml2", "libarchive"):

@@ -15,10 +15,11 @@ setup_from_course_zip() {
     local dest="$WS_ROOT/$proj"
     if [ -f "$zip_path" ]; then
         echo "[setup] Extracting $proj from local course package: $zip_path"
-        rm -rf "$dest"
-        mkdir -p "$dest"
+        if ! mkdir -- "$dest"; then
+            echo "Refusing to replace an existing workspace: $dest" >&2
+            exit 1
+        fi
         unzip -q -o "$zip_path" -d "$dest"
-        rm -rf "$dest/fuzz/bin/windows-x86_64"
         chmod +x "$dest"/*.sh
         mkdir -p "$dest/starter_backup"
         cp -a "$dest/fuzz/driver.c" "$dest/fuzz/target.dict" "$dest/fuzz/corpus" "$dest/starter_backup/"

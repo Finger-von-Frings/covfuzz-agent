@@ -25,3 +25,9 @@ crash-*
 leak-*
 oom-*
 timeout-*
+/local-runs/
+/seeds/
+/test_vectors/
+/seeds.bin
+/seeds.xml
+/test_xml_seeds.txt

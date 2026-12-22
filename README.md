@@ -10,13 +10,23 @@ The following records are included in the repository. Reviewing them requires no
 
 | Paper | Evidence | What to check |
 | --- | --- | --- |
+| Figures 2–3 | [Frozen source snapshot](https://github.com/Finger-von-Frings/covfuzz-agent/tree/c7a5b281f1c0c3fd8a4a410211189b7d21cfaa2b/covfuzz_agent) | Source excerpts correspond to the archived version |
 | Table 3 and Figure 4 | [Coverage summary](results/ablation/ablation_summary.csv) | Twelve retained suites, coverage denominators, elapsed seconds and token counts |
 | Sections 5.1–5.2 | [Session and round records](results/ablation/ablation_summary.json) | Session-specific baseline, round outcomes, per-file counts and final selection |
-| Figure 5(a) | [Condition evaluation](results/fault_eval/fault_eval_results.csv) | Thirty observations across five configurations and six conditions |
-| Figure 5(b) | [libarchive Full trajectory](results/ablation/libarchive/05_full_deepseek/trajectory.json) | Coverage at the start and after each of three rounds |
+| Figure 6 | [Condition evaluation](results/fault_eval/fault_eval_results.csv) | Thirty observations across five configurations and six conditions |
+| Figure 5 | [libarchive Full trajectory](results/ablation/libarchive/05_full_deepseek/trajectory.json) | Coverage at the start and after each of three rounds |
 | Section 5.6 | [libarchive A2 trajectory](results/ablation/libarchive/03_harness_only_deepseek/trajectory.json) | Two compilation failures followed by a candidate below the starting coverage |
 
-The archived implementation and data correspond to [commit c7a5b28](https://github.com/Finger-von-Frings/covfuzz-agent/tree/c7a5b281f1c0c3fd8a4a410211189b7d21cfaa2b). Some long execution logs are excerpts. The JSON files retain the recorded round outcomes.
+The paper reports the implementation and data from [commit c7a5b28](https://github.com/Finger-von-Frings/covfuzz-agent/tree/c7a5b281f1c0c3fd8a4a410211189b7d21cfaa2b). The subsequent file protection changes were not used in these experiments. No experiment was repeated for this revision. Some long execution logs are excerpts. The JSON files retain the recorded round outcomes.
+
+### Verify the archive without running experiments
+
+From a Git checkout with unchanged file bytes, run `python3 -B -m unittest discover -s tests -v`. These checks need only Git and the Python standard library.
+
+- [Evidence tests](tests/test_archive.py) verify the digest of a sorted SHA-256 manifest for 1,229 tracked files, 12 session summaries, round totals, two sets of archived artifacts, and 30 condition records. A checkout that rewrites line endings can fail the byte comparison.
+- [File protection tests](tests/test_file_safety.py) use temporary fixtures for output refusal and restoration after normal and exceptional exits.
+
+These are new regression checks. The original development tests were not included in the archived checkout. The checks do not execute generated files or validate model behavior.
 
 ## Study design
 
@@ -31,7 +41,7 @@ The evaluated scope is `xmlreader.c` in libxml2 2.15.4 and two files, `archive_r
 | Full | 3 | Joint generation with baseline and subsequent coverage feedback |
 | ModelComp | 3 | Full workflow with local Qwen3-4B |
 
-The archived runs set a budget of 15,000 executions **per formal evaluation** and a seed of 17. Each session also evaluated its own starting suite. Generation rounds, retries and completed evaluations varied. The reported time includes the entire session. Token counts from different model families need not represent the same cost.
+The archived runs set a budget of 15,000 executions **per formal evaluation** and a seed of 17. Each session also evaluated its own starting suite. Generation rounds, retries and completed evaluations varied. The reported time includes the entire session. The libarchive B0 session took 33.73 seconds, including setup. Separate build timing is unavailable. Some model usage records may be incomplete, and counts across providers are not directly comparable.
 
 ## Reading the coverage table
 
@@ -58,8 +68,8 @@ The [selection rule](covfuzz_agent/agent_loop.py#L419-L430) compares eligible ca
 
 Across the two projects, 12 of 24 generation rounds passed the smoke check after any repairs. Eight rounds replaced the current suite. A repair attempt within a round does not count as another round.
 
-- **libxml2.** [Full](results/ablation/libxml2/05_full_deepseek/trajectory.json) covered 44 more lines than [A1](results/ablation/libxml2/02_oneshot_deepseek/trajectory.json), a difference of 1.28 percentage points. Full used 193,791 tokens and 180.0 seconds, compared with 10,777 tokens and 23.5 seconds for A1. The first prompts differed, and Full retained its first candidate. The comparison cannot isolate the effect of later feedback.
-- **libarchive.** Full progressed from 28.67% to 41.93%, 44.61% and 44.91%. Its last round added 11 TAR lines and no framework lines. [A1](results/ablation/libarchive/02_oneshot_deepseek/trajectory.json) covered 316 more lines than Full and took 24.8 seconds versus 87.9 seconds.
+- **libxml2.** [Full](results/ablation/libxml2/05_full_deepseek/trajectory.json) covered 44 more lines than [A1](results/ablation/libxml2/02_oneshot_deepseek/trajectory.json), a difference of 1.28 percentage points. Full used 193,791 tokens and 180.0 seconds, compared with 10,777 tokens and 23.5 seconds for A1. Rounds two and three accounted for 167,962 of the 193,791 recorded tokens. The first prompts differed, and Full retained its first candidate. The comparison cannot isolate the effect of later feedback.
+- **libarchive.** Full progressed from 28.67% to 41.93%, 44.61% and 44.91%. The last round covered 11 additional TAR lines and the same number of framework lines. The archived drivers, scripts, dictionaries and corpus files from rounds two and three have identical content multisets (106 files per round). The difference cannot be attributed to a newly generated suite. [A1](results/ablation/libarchive/02_oneshot_deepseek/trajectory.json) covered 316 more lines than Full and took 24.8 seconds versus 87.9 seconds.
 - **Fallbacks.** The first two libarchive A2 candidates failed to compile. The third covered 21.14%, so the session retained its 28.67% starting suite. P0 retained its starter on both projects. ModelComp had no candidate pass the smoke check on either project. These outcomes distinguish a failed check from a valid candidate that did not improve coverage.
 
 ## Artificial condition evaluation
@@ -74,7 +84,7 @@ Each of six instrumented conditions emits a unique marker and stops execution wh
 | Full | 1/3 | 3/3 | 4/6 |
 | ModelComp | 0/3 | 0/3 | 0/6 |
 
-P0 was omitted from this evaluation. The five groups contributed six rows each. Count `detected` values by configuration in the [CSV](results/fault_eval/fault_eval_results.csv). For libxml2, the configuration with the most covered lines reached fewer of the three conditions than A1.
+A zero means no marker was recorded. Exit codes and completed execution counts are unavailable for the archived condition evaluations. The short XML A2 elapsed times alone cannot establish early termination or completion. P0 was omitted from this evaluation. The five groups contributed six rows each. Count `detected` values by configuration in the [CSV](results/fault_eval/fault_eval_results.csv). For libxml2, the configuration with the most covered lines reached fewer of the three conditions than A1.
 
 The archived `runs_to_crash` value comes from the last matching progress message and defaults to 1 if none was found. It cannot establish an exact first-hit count or a speedup factor. A separate sanitizer observation from exploratory testing falls outside these 30 records. The study does not establish upstream attribution, novelty or a group-level comparison for that observation.
 
@@ -83,7 +93,7 @@ The archived `runs_to_crash` value comes from the last matching progress message
 - [Agent modules](covfuzz_agent/) contain the context, model, execution, coverage and selection logic.
 - [Study scripts](scripts/) define the groups and save the results. The [target specifications](targets/) and [condition descriptions](fault_benchmarks/faults_manifest.json) document the experimental scope.
 - Repeating the original study requires course-provided packages or an existing course workspace. These packages are not distributed here. The setup script exits if neither is available. The single-session examples use `./workspaces`, while the batch study scripts expect `../workspaces` relative to the repository root.
-- The full comparison used both an online DeepSeek backend and a local Ollama backend. A new run can incur model charges and change files under `results/`. Keep the archived snapshot separate from any new results.
+- The full comparison used both an online DeepSeek backend and a local Ollama backend. A new run can incur model charges. Archived files under `results/` remain separate from local outputs.
 
 ## Prerequisites & Environment Setup
 
@@ -103,31 +113,8 @@ The archived `runs_to_crash` value comes from the last matching progress message
 
 ---
 
-## Archived single-session examples
+## File protection
 
-```bash
-# Prepare target workspaces
-bash targets/setup_targets.sh ./workspaces
+Batch outputs and generated patch copies are local to `local-runs/`. An existing output directory is never cleared automatically. The session output guard also rejects paths inside the archived results tree. The setup script refuses to replace an existing, unprepared project directory.
 
-# Run Full CovFuzzAgent (3 feedback iterations) on libxml2 with DeepSeek-Chat
-CC=clang-18 CXX=clang++-18 LLVM_PROFDATA=llvm-profdata-18 LLVM_COV=llvm-cov-18 \
-python3 -m covfuzz_agent.cli \
-  --target libxml2 \
-  --mode full \
-  --provider deepseek \
-  --workspace-root ./workspaces \
-  --output-dir ./results/demo_libxml2 \
-  --iterations 3 \
-  --runs 15000 \
-  --seed 17
-
-# Or run offline with local Ollama (qwen3:4b-instruct)
-CC=clang-18 CXX=clang++-18 LLVM_PROFDATA=llvm-profdata-18 LLVM_COV=llvm-cov-18 \
-python3 -m covfuzz_agent.cli \
-  --target libarchive \
-  --mode full \
-  --provider ollama \
-  --model qwen3:4b-instruct \
-  --workspace-root ./workspaces \
-  --output-dir ./results/demo_libarchive
-```
+The file guards restore the pre-session driver and any temporarily changed source file after a normal return or Python exception. They do not cover an operating system crash, a forced process kill or concurrent editing. Keep separate backups of work in progress.

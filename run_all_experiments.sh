@@ -19,4 +19,4 @@ python3 -u scripts/run_ablation_experiments.py
 echo "=== [3/3] Running 6-Fault Seeded Vulnerability Effectiveness Evaluation ==="
 python3 -u scripts/run_fault_evaluation.py
 
-echo "=== All experiments complete! Results saved under results/ ==="
+echo "=== All experiments complete! Results saved under local-runs/ ==="

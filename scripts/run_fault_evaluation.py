@@ -11,10 +11,15 @@ import re
 import shutil
 import subprocess
 import time
+import sys
+import tempfile
 from pathlib import Path
 from typing import Dict, List
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+
+sys.path.insert(0, str(REPO_ROOT))
+from covfuzz_agent.file_safety import new_output, preserve_file  # noqa: E402
 
 METHODS_TO_EVAL = [
     ("01_baseline", "B0: Starter Baseline"),
@@ -47,9 +52,10 @@ def main() -> None:
     manifest_path = REPO_ROOT / "fault_benchmarks" / "faults_manifest.json"
     faults: List[Dict[str, str]] = json.loads(manifest_path.read_text(encoding="utf-8"))
     ws_root = REPO_ROOT.parent / "workspaces"
-    ablation_root = REPO_ROOT / "results" / "ablation"
-    out_root = REPO_ROOT / "results" / "fault_eval"
-    out_root.mkdir(parents=True, exist_ok=True)
+    ablation_root = REPO_ROOT / "local-runs" / "ablation"
+    if not (ablation_root / "ablation_summary.json").is_file():
+        raise FileNotFoundError("Missing local results. The frozen archive is read-only.")
+    out_root = new_output(REPO_ROOT / "local-runs" / "fault_eval")
 
     cc = os.environ.get("CC", "clang-18")
     cxx = os.environ.get("CXX", "clang++-18")
@@ -77,93 +83,86 @@ def main() -> None:
             fromfile=f"a/{fault['file']}",
             tofile=f"b/{fault['file']}",
         )
-        (REPO_ROOT / "fault_benchmarks" / f"{fid}.patch").write_text("".join(diff_lines), encoding="utf-8")
+        (out_root / f"{fid}.patch").write_text("".join(diff_lines), encoding="utf-8")
 
         print(f"\n=== Evaluating Fault {fid} ({target}: {fault['function']}) ===", flush=True)
         build_dir = ws_dir / "agent_build_cache" / "build"
         bin_path = ws_dir / "agent_build_cache" / "bin" / f"{target}-fuzz"
 
         try:
-            src_path.write_text(patched_src, encoding="utf-8")
-            for exp_id, label in METHODS_TO_EVAL:
-                suite_dir = ablation_root / target / exp_id / "best_suite"
-                if not suite_dir.is_dir():
-                    suite_dir = ablation_root / target / exp_id / "iter_00_baseline"
-                if not suite_dir.is_dir():
-                    print(f"  [skip] {exp_id} suite not found at {suite_dir}")
-                    continue
+            with preserve_file(src_path), preserve_file(ws_dir / "fuzz" / "driver.c"):
+                src_path.write_text(patched_src, encoding="utf-8")
+                for exp_id, label in METHODS_TO_EVAL:
+                    suite_dir = ablation_root / target / exp_id / "best_suite"
+                    if not suite_dir.is_dir():
+                        suite_dir = ablation_root / target / exp_id / "iter_00_baseline"
+                    if not suite_dir.is_dir():
+                        print(f"  [skip] {exp_id} suite not found at {suite_dir}")
+                        continue
 
-                driver_c = (suite_dir / "driver.c").read_text(encoding="utf-8")
-                (ws_dir / "fuzz" / "driver.c").write_text(driver_c, encoding="utf-8")
+                    driver_c = (suite_dir / "driver.c").read_text(encoding="utf-8")
+                    (ws_dir / "fuzz" / "driver.c").write_text(driver_c, encoding="utf-8")
 
-                # Incremental rebuild (recompiles only the 1 patched C file + driver.c)
-                subprocess.run(
-                    ["cmake", "--build", str(build_dir), "--target", "fuzz_driver", "--parallel", "16"],
-                    check=True,
-                    capture_output=True,
-                    text=True,
-                    timeout=120,
-                )
+                    # Incremental rebuild (recompiles only the 1 patched C file + driver.c)
+                    subprocess.run(
+                        ["cmake", "--build", str(build_dir), "--target", "fuzz_driver", "--parallel", "16"],
+                        check=True,
+                        capture_output=True,
+                        text=True,
+                        timeout=120,
+                    )
 
-                run_tmp = Path(f"/tmp/covfuzz_fault_{fid}_{exp_id}")
-                if run_tmp.exists():
-                    shutil.rmtree(run_tmp)
-                run_tmp.mkdir(parents=True, exist_ok=True)
-                shutil.copytree(suite_dir / "corpus", run_tmp / "corpus")
-                shutil.copy2(suite_dir / "target.dict", run_tmp / "target.dict")
+                    run_tmp = Path(tempfile.mkdtemp(prefix="course-eval-"))
+                    shutil.copytree(suite_dir / "corpus", run_tmp / "corpus")
+                    shutil.copy2(suite_dir / "target.dict", run_tmp / "target.dict")
 
-                env = os.environ.copy()
-                env["LLVM_PROFILE_FILE"] = "/dev/null"
-                env["ASAN_OPTIONS"] = "detect_leaks=0:symbolize=1"
+                    env = os.environ.copy()
+                    env["LLVM_PROFILE_FILE"] = "/dev/null"
+                    env["ASAN_OPTIONS"] = "detect_leaks=0:symbolize=1"
 
-                t0 = time.monotonic()
-                proc = subprocess.run(
-                    [
-                        str(bin_path),
-                        "-runs=15000",
-                        "-seed=17",
-                        "-max_len=4096",
-                        "-timeout=5",
-                        f"-artifact_prefix={run_tmp}/",
-                        f"-dict={run_tmp / 'target.dict'}",
-                        str(run_tmp / "corpus"),
-                    ],
-                    cwd=str(run_tmp),
-                    env=env,
-                    capture_output=True,
-                    text=True,
-                    check=False,
-                    timeout=120,
-                )
-                dt = round(time.monotonic() - t0, 3)
-                log_out = (proc.stdout or "") + "\n" + (proc.stderr or "")
+                    t0 = time.monotonic()
+                    proc = subprocess.run(
+                        [
+                            str(bin_path),
+                            "-runs=15000",
+                            "-seed=17",
+                            "-max_len=4096",
+                            "-timeout=5",
+                            f"-artifact_prefix={run_tmp}/",
+                            f"-dict={run_tmp / 'target.dict'}",
+                            str(run_tmp / "corpus"),
+                        ],
+                        cwd=str(run_tmp),
+                        env=env,
+                        capture_output=True,
+                        text=True,
+                        check=False,
+                        timeout=120,
+                    )
+                    dt = round(time.monotonic() - t0, 3)
+                    log_out = (proc.stdout or "") + "\n" + (proc.stderr or "")
 
-                marker = f"[FAULT_TRIGGERED:{fid}]"
-                detected = marker in log_out
-                runs_to_crash = parse_runs_from_libfuzzer_log(log_out) if detected else -1
+                    marker = f"[FAULT_TRIGGERED:{fid}]"
+                    detected = marker in log_out
+                    runs_to_crash = parse_runs_from_libfuzzer_log(log_out) if detected else -1
 
-                rec = {
-                    "fault_id": fid,
-                    "target": target,
-                    "function": fault["function"],
-                    "cwe": fault["cwe"],
-                    "difficulty": fault["difficulty"],
-                    "exp_id": exp_id,
-                    "label": label,
-                    "detected": detected,
-                    "runs_to_crash": runs_to_crash,
-                    "time_sec": dt,
-                }
-                results.append(rec)
-                status_str = f"DETECTED (runs={runs_to_crash}, {dt}s)" if detected else f"MISSED (15000 runs, {dt}s)"
-                print(f"  {exp_id:26s} -> {status_str}", flush=True)
-                shutil.rmtree(run_tmp, ignore_errors=True)
+                    rec = {
+                        "fault_id": fid,
+                        "target": target,
+                        "function": fault["function"],
+                        "cwe": fault["cwe"],
+                        "difficulty": fault["difficulty"],
+                        "exp_id": exp_id,
+                        "label": label,
+                        "detected": detected,
+                        "runs_to_crash": runs_to_crash,
+                        "time_sec": dt,
+                    }
+                    results.append(rec)
+                    status_str = f"DETECTED (runs={runs_to_crash}, {dt}s)" if detected else f"NO MARKER (completion unknown, {dt}s)"
+                    print(f"  {exp_id:26s} -> {status_str}", flush=True)
+                    shutil.rmtree(run_tmp, ignore_errors=True)
         finally:
-            # Always restore clean upstream source & starter driver and recompile clean object
-            src_path.write_text(orig_src, encoding="utf-8")
-            starter_drv = ws_dir / "starter_backup" / "driver.c"
-            if starter_drv.is_file():
-                shutil.copy2(starter_drv, ws_dir / "fuzz" / "driver.c")
             subprocess.run(
                 ["cmake", "--build", str(build_dir), "--target", "fuzz_driver", "--parallel", "16"],
                 check=False,

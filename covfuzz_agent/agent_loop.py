@@ -9,6 +9,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Dict, List, Optional
 
+from .file_safety import new_output, preserve_workspace_driver
 from .context_extractor import TargetContext, build_target_context
 from .executor import FuzzEvalResult, TargetExecutor
 from .llm_client import LLMClient
@@ -87,6 +88,7 @@ class AgentRunSummary:
     iterations: List[IterationRecord] = field(default_factory=list)
 
 
+@preserve_workspace_driver
 def run_agent_session(
     spec_path: Path,
     workspace_dir: Path,
@@ -101,10 +103,7 @@ def run_agent_session(
 ) -> AgentRunSummary:
     """Execute a complete CovFuzzAgent session and persist artifacts + trajectory.json."""
     t_start = time.monotonic()
-    output_dir = output_dir.resolve()
-    if output_dir.exists():
-        shutil.rmtree(output_dir)
-    output_dir.mkdir(parents=True, exist_ok=True)
+    output_dir = new_output(output_dir)
 
     ctx: TargetContext = build_target_context(spec_path, workspace_dir)
     executor = TargetExecutor(workspace_dir=workspace_dir, project_name=ctx.name, max_len=ctx.max_len)
