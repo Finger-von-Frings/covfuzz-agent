@@ -1,43 +1,89 @@
-# CovFuzzAgent: Closed-Loop Coverage & Sanitizer Guided Fuzzing Agent
+# CovFuzzAgent
 
-**CovFuzzAgent** is an automated white-box fuzzing AI agent for enterprise C/C++ software projects, built for the SYSU *Software Testing* Final Research Paper (Topic 1: *Building a Software Testing Agent*).
+CovFuzzAgent is a software testing course project on feedback-guided test generation for two C libraries. The study compares six configurations per library. It records which candidates passed initial checks, which suites were retained, and how much time and model usage each session required.
 
-Given a target C library, public header files, and an initial starter harness, **CovFuzzAgent** closes the loop across:
-1. **Static Symbol-Grounded Context Extraction**: Parses public C headers (`xmlreader.h`, `archive.h`, `archive_entry.h`) and cross-filters declarations against compiled static archive symbol tables (`nm --defined-only`) to eliminate `#ifdef` dead-symbol hallucinations.
-2. **Tri-Artifact Co-Generation (`driver.c` + `gen_seeds.py` + `target.dict`)**: Synthesizes multi-path C11 LibFuzzer drivers alongside programmatic Python binary seed generators (capable of computing valid 512-byte TAR octal header checksums, PAX extended records, GNU longname blocks, and namespaced XML trees) and lexical fuzzer dictionaries.
-3. **Incremental Compilation & Sanitizer Stack-Frame Triage**: Compiles candidates incrementally with `Clang-18` (`-fsanitize=fuzzer,address` + `LeakSanitizer` + `-fprofile-instr-generate -fcoverage-mapping`), runs a 300-exec smoke check, attributes LSan/ASan failures between **harness bugs** (e.g., unfreed `xmlChar*` return values vs. borrowed `Const` pointers) and **target library crashes**, and drives automated self-repair.
-4. **Fine-Grained `llvm-cov` Feedback Evolution**: Executes controlled fixed-budget LibFuzzer campaigns (`-runs=15000 -seed=17`), extracts uncovered public APIs, uncovered internal static parser functions, and partially-covered branch hotspots from `llvm-cov export` JSON, and iteratively evolves the test suite.
+**The best configuration depended on the project.** Full reached 49.65% line coverage on libxml2 in its first round. On libarchive, Full improved across three rounds but finished at 44.91%, below the one-round configuration A1 at 53.56%. These are individual sessions, with no estimate of run-to-run variability.
 
----
+## Check the reported results
 
-## Repository Structure
+The following records are included in the repository. Reviewing them requires no course archive, build toolchain, model service, or API key.
 
-```text
-covfuzz-agent/
-├── covfuzz_agent/
-│   ├── cli.py                  # Unified CLI entry point
-│   ├── agent_loop.py           # Closed-loop state machine, monotonic selection & trajectory logger
-│   ├── context_extractor.py    # Tool 1: Header parser + static library nm symbol cross-filter
-│   ├── executor.py             # Tools 2 & 3: Incremental CMake/Ninja builder, seed runner & Sanitizer triage
-│   ├── coverage_analyzer.py    # Tool 4: llvm-profdata/llvm-cov JSON hotspot & gap extractor
-│   ├── prompts.py              # Grounded system, repair, and coverage-evolution prompt templates
-│   └── llm_client.py           # Dependency-free OpenAI/DeepSeek & local Ollama HTTP client
-├── targets/
-│   ├── setup_targets.sh        # Automated workspace builder for libxml2 2.15.4 & libarchive 3.8.11
-│   ├── libxml2_spec.json       # Target specification & API ownership rules for libxml2
-│   └── libarchive_spec.json    # Target specification & format rules for libarchive
-├── fault_benchmarks/
-│   ├── faults_manifest.json    # 6 stratified realistic C defects (CWE-125/476/416/190/122/787)
-│   └── *.patch                 # Standard unified diff patches for fault-injection verification
-├── scripts/
-│   ├── run_ablation_experiments.py  # Controlled 6-mode ablation & cross-model benchmark runner
-│   └── run_fault_evaluation.py      # Automated fault detection rate & runs-to-crash evaluator
-├── results/                    # Preserved real experiment trajectories, generated drivers, seeds & coverage
-├── requirements.txt            # Zero third-party deps required for core agent execution
-└── run_all_experiments.sh      # One-click full reproduction script
-```
+| Paper | Evidence | What to check |
+| --- | --- | --- |
+| Table 3 and Figure 4 | [Coverage summary](results/ablation/ablation_summary.csv) | Twelve retained suites, coverage denominators, elapsed seconds and token counts |
+| Sections 5.1–5.2 | [Session and round records](results/ablation/ablation_summary.json) | Session-specific baseline, round outcomes, per-file counts and final selection |
+| Figure 5(a) | [Condition evaluation](results/fault_eval/fault_eval_results.csv) | Thirty observations across five configurations and six conditions |
+| Figure 5(b) | [libarchive Full trajectory](results/ablation/libarchive/05_full_deepseek/trajectory.json) | Coverage at the start and after each of three rounds |
+| Section 5.6 | [libarchive A2 trajectory](results/ablation/libarchive/03_harness_only_deepseek/trajectory.json) | Two compilation failures followed by a candidate below the starting coverage |
 
----
+The archived implementation and data correspond to [commit c7a5b28](https://github.com/Finger-von-Frings/covfuzz-agent/tree/c7a5b281f1c0c3fd8a4a410211189b7d21cfaa2b). Some long execution logs are excerpts. The JSON files retain the recorded round outcomes.
+
+## Study design
+
+The evaluated scope is `xmlreader.c` in libxml2 2.15.4 and two files, `archive_read.c` and `archive_read_support_format_tar.c`, in libarchive 3.8.11. Coverage percentages apply only to these modules. For libarchive, the baseline covered 559 of 1,160 framework lines and 489 of 2,496 TAR lines (19.59%). The pooled result was 1,048 of 3,656 lines (28.67%).
+
+| ID | Generation rounds | Configuration |
+| --- | ---: | --- |
+| B0 | 0 | Course starter suite |
+| P0 | 2 | Early prototype with text samples and limited diagnostic feedback |
+| A2 | 3 | Driver changes only, with the starter corpus and dictionary held fixed |
+| A1 | 1 | Joint generation without baseline coverage information |
+| Full | 3 | Joint generation with baseline and subsequent coverage feedback |
+| ModelComp | 3 | Full workflow with local Qwen3-4B |
+
+The archived runs set a budget of 15,000 executions **per formal evaluation** and a seed of 17. Each session also evaluated its own starting suite. Generation rounds, retries and completed evaluations varied. The reported time includes the entire session. Token counts from different model families need not represent the same cost.
+
+## Reading the coverage table
+
+The [selection rule](covfuzz_agent/agent_loop.py#L419-L430) compares eligible candidates by covered lines, then covered branches to break ties. Equal pairs can replace the current suite. In each trajectory, the last round with `kept_as_best: true` identifies the retained candidate. If no generated candidate was retained, the row reports that session's starting suite.
+
+**†** marks the five generated configurations that retained their starter suite. Baseline coverage varied between 21.48% and 21.66% across libxml2 sessions. Bold rows have the highest line coverage within each project.
+
+| Target | Configuration | Model | Line Cov | Func Cov | Branch Cov | Region Cov |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: |
+| libxml2 | `B0` | — | 21.66% (742/3426) | 19.01% (23/121) | 19.15% (430/2246) | 24.45% |
+| libxml2 | `P0`† | `deepseek-chat` | 21.51% (737/3426) | 19.01% (23/121) | 18.97% (426/2246) | 24.31% |
+| libxml2 | `A2` | `deepseek-chat` | 42.06% (1441/3426) | 66.94% (81/121) | 33.75% (758/2246) | 44.87% |
+| libxml2 | `A1` | `deepseek-chat` | 48.37% (1657/3426) | 66.94% (81/121) | 43.19% (970/2246) | 53.77% |
+| **libxml2** | `Full` | **`deepseek-chat`** | **49.65% (1701/3426)** | **68.60% (83/121)** | **44.92% (1009/2246)** | **54.96%** |
+| libxml2 | `ModelComp`† | `qwen3:4b-instruct` | 21.48% (736/3426) | 19.01% (23/121) | 18.79% (422/2246) | 24.24% |
+| libarchive | `B0` | — | 28.67% (1048/3656) | 46.85% (52/111) | 21.20% (388/1830) | 26.63% |
+| libarchive | `P0`† | `deepseek-chat` | 28.67% (1048/3656) | 46.85% (52/111) | 21.20% (388/1830) | 26.63% |
+| libarchive | `A2`† | `deepseek-chat` | 28.67% (1048/3656) | 46.85% (52/111) | 21.20% (388/1830) | 26.63% |
+| **libarchive** | `A1` | **`deepseek-chat`** | **53.56% (1958/3656)** | **73.87% (82/111)** | **45.30% (829/1830)** | **54.60%** |
+| libarchive | `Full` | `deepseek-chat` | 44.91% (1642/3656) | 68.47% (76/111) | 34.70% (635/1830) | 43.04% |
+| libarchive | `ModelComp`† | `qwen3:4b-instruct` | 28.67% (1048/3656) | 46.85% (52/111) | 21.20% (388/1830) | 26.63% |
+
+## What the round records show
+
+Across the two projects, 12 of 24 generation rounds passed the smoke check after any repairs. Eight rounds replaced the current suite. A repair attempt within a round does not count as another round.
+
+- **libxml2.** [Full](results/ablation/libxml2/05_full_deepseek/trajectory.json) covered 44 more lines than [A1](results/ablation/libxml2/02_oneshot_deepseek/trajectory.json), a difference of 1.28 percentage points. Full used 193,791 tokens and 180.0 seconds, compared with 10,777 tokens and 23.5 seconds for A1. The first prompts differed, and Full retained its first candidate. The comparison cannot isolate the effect of later feedback.
+- **libarchive.** Full progressed from 28.67% to 41.93%, 44.61% and 44.91%. Its last round added 11 TAR lines and no framework lines. [A1](results/ablation/libarchive/02_oneshot_deepseek/trajectory.json) covered 316 more lines than Full and took 24.8 seconds versus 87.9 seconds.
+- **Fallbacks.** The first two libarchive A2 candidates failed to compile. The third covered 21.14%, so the session retained its 28.67% starting suite. P0 retained its starter on both projects. ModelComp had no candidate pass the smoke check on either project. These outcomes distinguish a failed check from a valid candidate that did not improve coverage.
+
+## Artificial condition evaluation
+
+Each of six instrumented conditions emits a unique marker and stops execution when reached. The evaluator records a hit when that marker appears. The CWE labels describe the scenarios being simulated. A hit establishes that a condition was reached, without independently confirming an instance of the named memory error.
+
+| Configuration | XML conditions | TAR conditions | Total |
+| --- | ---: | ---: | ---: |
+| B0 | 0/3 | 0/3 | 0/6 |
+| A2 | 0/3 | 0/3 | 0/6 |
+| A1 | 3/3 | 3/3 | 6/6 |
+| Full | 1/3 | 3/3 | 4/6 |
+| ModelComp | 0/3 | 0/3 | 0/6 |
+
+P0 was omitted from this evaluation. The five groups contributed six rows each. Count `detected` values by configuration in the [CSV](results/fault_eval/fault_eval_results.csv). For libxml2, the configuration with the most covered lines reached fewer of the three conditions than A1.
+
+The archived `runs_to_crash` value comes from the last matching progress message and defaults to 1 if none was found. It cannot establish an exact first-hit count or a speedup factor. A separate sanitizer observation from exploratory testing falls outside these 30 records. The study does not establish upstream attribution, novelty or a group-level comparison for that observation.
+
+## Repository and environment
+
+- [Agent modules](covfuzz_agent/) contain the context, model, execution, coverage and selection logic.
+- [Study scripts](scripts/) define the groups and save the results. The [target specifications](targets/) and [condition descriptions](fault_benchmarks/faults_manifest.json) document the experimental scope.
+- Repeating the original study requires course-provided packages or an existing course workspace. These packages are not distributed here. The setup script exits if neither is available. The single-session examples use `./workspaces`, while the batch study scripts expect `../workspaces` relative to the repository root.
+- The full comparison used both an online DeepSeek backend and a local Ollama backend. A new run can incur model charges and change files under `results/`. Keep the archived snapshot separate from any new results.
 
 ## Prerequisites & Environment Setup
 
@@ -57,9 +103,7 @@ covfuzz-agent/
 
 ---
 
-## Quick Start
-
-### 1. Run a Single Closed-Loop Agent Task
+## Archived single-session examples
 
 ```bash
 # Prepare target workspaces
@@ -87,41 +131,3 @@ python3 -m covfuzz_agent.cli \
   --workspace-root ./workspaces \
   --output-dir ./results/demo_libarchive
 ```
-
-### 2. One-Click Full Experiment Reproduction
-
-```bash
-chmod +x run_all_experiments.sh
-./run_all_experiments.sh
-```
-
-All generated C harnesses (`driver.c`), programmatic seed generators (`gen_seeds.py`), dictionaries (`target.dict`), Sanitizer repair logs, `llvm-cov` reports (`coverage.txt`), and JSON trajectories (`trajectory.json`) are saved under `results/`.
-
----
-
-## Key Experimental Results (`-runs=15000 -seed=17`, Clang/LLVM 18)
-
-### 1. Coverage & Ablation Benchmark (`libxml2 2.15.4` & `libarchive 3.8.11`)
-
-| Target | Configuration | Model | Line Cov | Func Cov | Branch Cov | Region Cov |
-| :--- | :--- | :--- | :---: | :---: | :---: | :---: |
-| **libxml2** | `B0`: Course Starter Baseline | — | 21.66% (742/3426) | 19.01% (23/121) | 19.15% (430/2246) | 24.45% |
-| **libxml2** | `P0`: Naive Prototype (Raw Seeds / No Triage) | `deepseek-chat` | 21.51% (737/3426) | 19.01% (23/121) | 18.97% (426/2246) | 24.31% |
-| **libxml2** | `A2`: Iterative Harness-Only (No Seed/Dict) | `deepseek-chat` | 42.06% (1441/3426) | 66.94% (81/121) | 33.75% (758/2246) | 44.87% |
-| **libxml2** | `A1`: One-Shot Co-Gen (No Cov Feedback) | `deepseek-chat` | 48.37% (1657/3426) | 66.94% (81/121) | 43.19% (970/2246) | 53.77% |
-| **libxml2** | **`Full`: CovFuzzAgent (Closed-Loop)** | **`deepseek-chat`** | **49.65% (1701/3426)** | **68.60% (83/121)** | **44.92% (1009/2246)** | **54.96%** |
-| **libxml2** | `ModelComp`: Local Small Model | `qwen3:4b-instruct` | 21.48% (736/3426) | 19.01% (23/121) | 18.79% (422/2246) | 24.24% |
-| **libarchive** | `B0`: Course Starter Baseline | — | 28.67% (1048/3656) | 46.85% (52/111) | 21.20% (388/1830) | 26.63% |
-| **libarchive** | `P0`: Naive Prototype (Raw Seeds / No Triage) | `deepseek-chat` | 28.67% (1048/3656) | 46.85% (52/111) | 21.20% (388/1830) | 26.63% |
-| **libarchive** | `A2`: Iterative Harness-Only (No Seed/Dict) | `deepseek-chat` | 28.67% (1048/3656) | 46.85% (52/111) | 21.20% (388/1830) | 26.63% |
-| **libarchive** | **`A1`: One-Shot Co-Gen (Programmatic TAR)** | **`deepseek-chat`** | **53.56% (1958/3656)** | **73.87% (82/111)** | **45.30% (829/1830)** | **54.60%** |
-| **libarchive** | `Full`: CovFuzzAgent (3-Iter Monotonic) | `deepseek-chat` | 44.91% (1642/3656) | 68.47% (76/111) | 34.70% (635/1830) | 43.04% |
-| **libarchive** | `ModelComp`: Local Small Model | `qwen3:4b-instruct` | 28.67% (1048/3656) | 46.85% (52/111) | 21.20% (388/1830) | 26.63% |
-
-### 2. Fault-Injection Vulnerability Detection (`fault_benchmarks/`) & Real Upstream Bug Discovery
-
-- **Real Upstream Bug Discovered in `libxml2 2.15.4`**: During unconstrained exploration, `CovFuzzAgent` autonomously discovered a real **Heap-Use-After-Free (`CWE-416`)** in `libxml2/xmlreader.c:2451` (`xmlTextReaderGetRemainder` freeing `reader->ctxt->myDoc` while `reader->faketext->doc` remains dangling into `xmlTextReaderClose -> xmlFreeNode` at `tree.c:3444`). Standalone reproducer and 128-byte PoC are archived in [`results/real_vulnerability/`](./results/real_vulnerability/).
-- **6-Fault Seeded Benchmark (`XML-F1..F3`, `TAR-F1..F3`)**:
-  - `B0 (Starter Baseline)`, `A2 (Harness-Only)`, and `Qwen3-4B`: **0 / 6** faults detected.
-  - `CovFuzzAgent (DeepSeek)`: Detects **all 3 checksum-gated TAR faults (`TAR-F1..F3`)** on initial seed replay (`runs=1`) and exposes `XML-F2` **11,228× faster** (`runs=1` in `Full` vs. `runs=11,228` in `A1`), while revealing state-interference trade-offs (`MoveToAttributeNo` cursor mutation before `GetAttributeNo` in `XML-F1`).
-
