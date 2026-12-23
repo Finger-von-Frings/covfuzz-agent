@@ -68,7 +68,7 @@ The [selection rule (`c7a5b28` `agent_loop.py#L419-L430`)](https://github.com/Fi
 
 ## What the round records show
 
-Across the two projects, 12 of 24 generation rounds passed the smoke check after any repairs. Eight rounds replaced the current suite. A repair attempt within a round does not count as another round.
+Across the two projects, 12 of 24 generation rounds passed the smoke check (6 on the first try and 6 after repairs). Eight rounds replaced the current suite. A repair attempt within a round does not count as another round.
 
 - **libxml2.** [Full](results/ablation/libxml2/05_full_deepseek/trajectory.json) covered 44 more lines than [A1](results/ablation/libxml2/02_oneshot_deepseek/trajectory.json), a difference of 1.28 percentage points. Full used 193,791 tokens and 180.0 seconds, compared with 10,777 tokens and 23.5 seconds for A1. Rounds two and three accounted for 167,962 of the 193,791 recorded tokens. The first prompts differed, and Full retained its first candidate. The comparison cannot isolate the effect of later feedback.
 - **libarchive.** Full progressed from 28.67% to 41.93%, 44.61% and 44.91%. The last round covered 11 additional TAR lines and the same number of framework lines. The archived drivers, scripts, dictionaries and corpus files from rounds two and three have identical content multisets (106 files per round). The difference cannot be attributed to a newly generated suite. [A1](results/ablation/libarchive/02_oneshot_deepseek/trajectory.json) covered 316 more lines than Full and took 24.8 seconds versus 87.9 seconds.

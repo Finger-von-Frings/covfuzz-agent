@@ -72,7 +72,7 @@ python3 -B -m unittest discover -s tests -v
 
 ## 逐轮记录要点
 
-两个项目共执行 24 轮生成，其中 12 轮在修订后通过冒烟检查，8 轮替换了当时保留的套件（同一轮内的修复重试不单计轮次）。
+两个项目共执行 24 轮生成，其中 12 轮最终通过冒烟检查（6 轮首次通过，6 轮经修订后通过），8 轮替换了当时保留的套件（同一轮内的修复重试不单独计入生成轮次）。
 
 - **libxml2**：[Full](results/ablation/libxml2/05_full_deepseek/trajectory.json) 比 [A1](results/ablation/libxml2/02_oneshot_deepseek/trajectory.json) 多覆盖 44 行（+1.28 个百分点），但 Token 用量为 193,791（耗时 180.0 秒），`A1` 为 10,777 Token（耗时 23.5 秒）；其中第 2、3 轮消耗了 167,962 Token。由于两组首轮提示已不同且 `Full` 最终保留首轮产物，该对比不能将 1.28 个百分点的差异单独归因于后续反馈。
 - **libarchive**：`Full` 从起始 28.67% 依次提升至 41.93%、44.61% 与 44.91%，第 3 轮仅在 TAR 文件上多覆盖 11 行、框架行数不变；且第 2、3 轮归档的驱动、脚本、字典与语料文件集合（每轮 106 个文件）内容完全相同，新增覆盖不能归因于新生成套件。[A1](results/ablation/libarchive/02_oneshot_deepseek/trajectory.json) 比 `Full` 多覆盖 316 行，且耗时更短（24.8 秒对 87.9 秒）。
